@@ -1,0 +1,624 @@
+{
+ "n_batter_seasons": 525,
+ "pool_per_season": [
+  20.0,
+  27.0,
+  37.0
+ ],
+ "component_corr": [
+  [
+   1.0,
+   0.41,
+   0.4,
+   0.86
+  ],
+  [
+   0.41,
+   1.0,
+   0.65,
+   0.32
+  ],
+  [
+   0.4,
+   0.65,
+   1.0,
+   0.29
+  ],
+  [
+   0.86,
+   0.32,
+   0.29,
+   1.0
+  ]
+ ],
+ "pca_explained": [
+  0.619,
+  0.26,
+  0.089,
+  0.032
+ ],
+ "no_death_balls": 0,
+ "death_balls_lt30": 83,
+ "sensitivity": {
+  "drop mean_rpi": {
+   "same_top": 15,
+   "mean_rho": 0.963,
+   "changed": [
+    "2013: DA Miller -> AB de Villiers",
+    "2018: KD Karthik -> K Gowtham",
+    "2023: H Klaasen -> V Shankar",
+    "2026: H Klaasen -> SN Khan"
+   ]
+  },
+  "drop sr": {
+   "same_top": 15,
+   "mean_rho": 0.95,
+   "changed": [
+    "2012: AB de Villiers -> JP Duminy",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2022: TH David -> AK Markram",
+    "2024: T Stubbs -> R Parag"
+   ]
+  },
+  "drop death_sr": {
+   "same_top": 16,
+   "mean_rho": 0.953,
+   "changed": [
+    "2012: AB de Villiers -> SPD Smith",
+    "2022: TH David -> LS Livingstone",
+    "2024: T Stubbs -> N Pooran"
+   ]
+  },
+  "drop median_rpi": {
+   "same_top": 15,
+   "mean_rho": 0.953,
+   "changed": [
+    "2010: RV Uthappa -> YK Pathan",
+    "2017: GJ Maxwell -> RR Pant",
+    "2018: KD Karthik -> AD Russell",
+    "2026: H Klaasen -> SN Khan"
+   ]
+  },
+  "pos 3.5-7": {
+   "same_top": 13,
+   "mean_rho": 0.996,
+   "changed": [
+    "2009: A Symonds -> AB de Villiers",
+    "2012: AB de Villiers -> CL White",
+    "2018: KD Karthik -> RR Pant",
+    "2022: TH David -> SA Yadav",
+    "2025: H Klaasen -> SA Yadav",
+    "2026: H Klaasen -> RM Patidar"
+   ]
+  },
+  "pos 3.75-7": {
+   "same_top": 16,
+   "mean_rho": 0.998,
+   "changed": [
+    "2018: KD Karthik -> RR Pant",
+    "2022: TH David -> SA Yadav",
+    "2026: H Klaasen -> RM Patidar"
+   ]
+  },
+  "pos 4-6": {
+   "same_top": 18,
+   "mean_rho": 0.997,
+   "changed": [
+    "2018: KD Karthik -> MS Dhoni"
+   ]
+  },
+  "min 5 innings": {
+   "same_top": 18,
+   "mean_rho": 0.997,
+   "changed": [
+    "2025: H Klaasen -> D Brevis"
+   ]
+  },
+  "min 8 innings": {
+   "same_top": 19,
+   "mean_rho": 0.999,
+   "changed": []
+  },
+  "min 10 innings": {
+   "same_top": 16,
+   "mean_rho": 0.996,
+   "changed": [
+    "2009: A Symonds -> LRPL Taylor",
+    "2016: KH Pandya -> YK Pathan",
+    "2022: TH David -> LS Livingstone"
+   ]
+  },
+  "innings-weighted position": {
+   "same_top": 19,
+   "mean_rho": 0.999,
+   "changed": []
+  }
+ },
+ "dirichlet_top_share": {
+  "2008": 0.921,
+  "2009": 0.744,
+  "2010": 0.533,
+  "2011": 0.986,
+  "2012": 0.686,
+  "2013": 0.814,
+  "2014": 0.992,
+  "2015": 0.968,
+  "2016": 0.855,
+  "2017": 0.44,
+  "2018": 0.495,
+  "2019": 1.0,
+  "2020": 0.821,
+  "2021": 0.794,
+  "2022": 0.493,
+  "2023": 0.721,
+  "2024": 0.473,
+  "2025": 0.83,
+  "2026": 0.654
+ },
+ "dirichlet_mean": 0.749,
+ "bootstrap": {
+  "p_top1": 0.419,
+  "p_top3": 0.716,
+  "p_top5": 0.839,
+  "seasons_p_top1_ge_half": 5
+ },
+ "split_half": {
+  "movi": 0.132,
+  "runs": 0.54,
+  "mean_rpi": 0.255,
+  "median_rpi": 0.192,
+  "sr": 0.109,
+  "death_sr": 0.029,
+  "rae": 0.127
+ },
+ "split_half_spearman_brown": {
+  "movi": 0.233,
+  "runs": 0.702,
+  "mean_rpi": 0.407,
+  "median_rpi": 0.322,
+  "sr": 0.197,
+  "death_sr": 0.055,
+  "rae": 0.226
+ },
+ "year_to_year": {
+  "n": 278,
+  "movi": 0.165,
+  "runs": 0.331,
+  "mean_rpi": 0.321,
+  "median_rpi": 0.158,
+  "sr": 0.196,
+  "death_sr": 0.086,
+  "rae": 0.159
+ },
+ "agreement": {
+  "runs": {
+   "rho": 0.735,
+   "same_top": 7,
+   "changed": [
+    "2008: MS Dhoni",
+    "2009: RG Sharma",
+    "2010: A Symonds",
+    "2012: DJ Hussey",
+    "2013: RG Sharma",
+    "2014: DA Miller",
+    "2015: KA Pollard",
+    "2016: YK Pathan",
+    "2017: MK Pandey",
+    "2022: DA Miller",
+    "2023: RK Singh",
+    "2024: R Parag"
+   ]
+  },
+  "mean_rpi": {
+   "rho": 0.827,
+   "same_top": 13,
+   "changed": [
+    "2010: PD Collingwood",
+    "2012: JP Duminy",
+    "2015: KA Pollard",
+    "2017: MK Pandey",
+    "2022: DJ Hooda",
+    "2024: R Parag"
+   ]
+  },
+  "sr": {
+   "rho": 0.732,
+   "same_top": 10,
+   "changed": [
+    "2008: Shahid Afridi",
+    "2009: WP Saha",
+    "2010: KA Pollard",
+    "2014: YK Pathan",
+    "2018: K Gowtham",
+    "2020: KA Pollard",
+    "2021: SO Hetmyer",
+    "2025: MP Stoinis",
+    "2026: Shashank Singh"
+   ]
+  },
+  "rae": {
+   "rho": 0.708,
+   "same_top": 14,
+   "changed": [
+    "2008: Yuvraj Singh",
+    "2009: DR Smith",
+    "2018: AD Russell",
+    "2022: LS Livingstone",
+    "2026: TH David"
+   ]
+  },
+  "rae_inn": {
+   "rho": 0.736,
+   "same_top": 13,
+   "changed": [
+    "2008: Yuvraj Singh",
+    "2009: DR Smith",
+    "2018: AD Russell",
+    "2020: KA Pollard",
+    "2022: LS Livingstone",
+    "2026: TH David"
+   ]
+  }
+ },
+ "movi_vs": {
+  "avg_pos": -0.296,
+  "innings": 0.369,
+  "balls": 0.588
+ },
+ "position_split": {
+  "n_early": 217,
+  "n_late": 308,
+  "mean_early": 0.256,
+  "mean_late": -0.181,
+  "tops_early": 13
+ },
+ "vs_orange_cap": {
+  "sr": {
+   "higher_in": 17,
+   "mean_gap": 18.8,
+   "ci95": [
+    3.5,
+    34.1
+   ],
+   "wilcoxon_p": 0.005329132080078125
+  },
+  "over_adjusted_per100": {
+   "higher_in": 13,
+   "mean_gap": 7.5,
+   "ci95": [
+    -6.4,
+    21.4
+   ],
+   "wilcoxon_p": 0.08742904663085938
+  },
+  "pool_median_sr": {
+   "higher_in": 1,
+   "mean_gap": -16.6
+  },
+  "movi_run_rank": {
+   "2008": 11,
+   "2009": 21,
+   "2010": 11,
+   "2011": 14,
+   "2012": 25,
+   "2013": 14,
+   "2014": 11,
+   "2015": 22,
+   "2016": 26,
+   "2017": 22,
+   "2018": 9,
+   "2019": 5,
+   "2020": 10,
+   "2021": 5,
+   "2022": 51,
+   "2023": 12,
+   "2024": 22,
+   "2025": 13,
+   "2026": 5
+  },
+  "movi_balls_median": 249.0,
+  "oc_balls_median": 479.0,
+  "table": [
+   {
+    "season": 2008,
+    "oc": "SE Marsh",
+    "oc_runs": 616,
+    "oc_balls": 441,
+    "oc_sr": 139.7,
+    "movi": "RG Sharma",
+    "runs": 404,
+    "balls": 273,
+    "sr": 148.0
+   },
+   {
+    "season": 2009,
+    "oc": "ML Hayden",
+    "oc_runs": 572,
+    "oc_balls": 395,
+    "oc_sr": 144.8,
+    "movi": "A Symonds",
+    "runs": 249,
+    "balls": 166,
+    "sr": 150.0
+   },
+   {
+    "season": 2010,
+    "oc": "SR Tendulkar",
+    "oc_runs": 618,
+    "oc_balls": 466,
+    "oc_sr": 132.6,
+    "movi": "RV Uthappa",
+    "runs": 374,
+    "balls": 218,
+    "sr": 171.6
+   },
+   {
+    "season": 2011,
+    "oc": "CH Gayle",
+    "oc_runs": 608,
+    "oc_balls": 332,
+    "oc_sr": 183.1,
+    "movi": "MS Dhoni",
+    "runs": 392,
+    "balls": 247,
+    "sr": 158.7
+   },
+   {
+    "season": 2012,
+    "oc": "CH Gayle",
+    "oc_runs": 733,
+    "oc_balls": 456,
+    "oc_sr": 160.7,
+    "movi": "AB de Villiers",
+    "runs": 319,
+    "balls": 198,
+    "sr": 161.1
+   },
+   {
+    "season": 2013,
+    "oc": "MEK Hussey",
+    "oc_runs": 733,
+    "oc_balls": 566,
+    "oc_sr": 129.5,
+    "movi": "DA Miller",
+    "runs": 418,
+    "balls": 254,
+    "sr": 164.6
+   },
+   {
+    "season": 2014,
+    "oc": "RV Uthappa",
+    "oc_runs": 660,
+    "oc_balls": 479,
+    "oc_sr": 137.8,
+    "movi": "AB de Villiers",
+    "runs": 395,
+    "balls": 249,
+    "sr": 158.6
+   },
+   {
+    "season": 2015,
+    "oc": "DA Warner",
+    "oc_runs": 562,
+    "oc_balls": 359,
+    "oc_sr": 156.5,
+    "movi": "AD Russell",
+    "runs": 326,
+    "balls": 169,
+    "sr": 192.9
+   },
+   {
+    "season": 2016,
+    "oc": "V Kohli",
+    "oc_runs": 973,
+    "oc_balls": 640,
+    "oc_sr": 152.0,
+    "movi": "KH Pandya",
+    "runs": 237,
+    "balls": 124,
+    "sr": 191.1
+   },
+   {
+    "season": 2017,
+    "oc": "DA Warner",
+    "oc_runs": 641,
+    "oc_balls": 452,
+    "oc_sr": 141.8,
+    "movi": "GJ Maxwell",
+    "runs": 310,
+    "balls": 179,
+    "sr": 173.2
+   },
+   {
+    "season": 2018,
+    "oc": "KS Williamson",
+    "oc_runs": 735,
+    "oc_balls": 516,
+    "oc_sr": 142.4,
+    "movi": "KD Karthik",
+    "runs": 498,
+    "balls": 337,
+    "sr": 147.8
+   },
+   {
+    "season": 2019,
+    "oc": "DA Warner",
+    "oc_runs": 692,
+    "oc_balls": 481,
+    "oc_sr": 143.9,
+    "movi": "AD Russell",
+    "runs": 510,
+    "balls": 249,
+    "sr": 204.8
+   },
+   {
+    "season": 2020,
+    "oc": "KL Rahul",
+    "oc_runs": 670,
+    "oc_balls": 518,
+    "oc_sr": 129.3,
+    "movi": "AB de Villiers",
+    "runs": 454,
+    "balls": 286,
+    "sr": 158.7
+   },
+   {
+    "season": 2021,
+    "oc": "RD Gaikwad",
+    "oc_runs": 635,
+    "oc_balls": 466,
+    "oc_sr": 136.3,
+    "movi": "GJ Maxwell",
+    "runs": 513,
+    "balls": 356,
+    "sr": 144.1
+   },
+   {
+    "season": 2022,
+    "oc": "JC Buttler",
+    "oc_runs": 863,
+    "oc_balls": 579,
+    "oc_sr": 149.1,
+    "movi": "TH David",
+    "runs": 186,
+    "balls": 86,
+    "sr": 216.3
+   },
+   {
+    "season": 2023,
+    "oc": "Shubman Gill",
+    "oc_runs": 890,
+    "oc_balls": 564,
+    "oc_sr": 157.8,
+    "movi": "H Klaasen",
+    "runs": 448,
+    "balls": 253,
+    "sr": 177.1
+   },
+   {
+    "season": 2024,
+    "oc": "V Kohli",
+    "oc_runs": 741,
+    "oc_balls": 479,
+    "oc_sr": 154.7,
+    "movi": "T Stubbs",
+    "runs": 378,
+    "balls": 198,
+    "sr": 190.9
+   },
+   {
+    "season": 2025,
+    "oc": "B Sai Sudharsan",
+    "oc_runs": 759,
+    "oc_balls": 486,
+    "oc_sr": 156.2,
+    "movi": "H Klaasen",
+    "runs": 487,
+    "balls": 282,
+    "sr": 172.7
+   },
+   {
+    "season": 2026,
+    "oc": "V Suryavanshi",
+    "oc_runs": 776,
+    "oc_balls": 327,
+    "oc_sr": 237.3,
+    "movi": "H Klaasen",
+    "runs": 624,
+    "balls": 390,
+    "sr": 160.0
+   }
+  ]
+ },
+ "opportunity_openers": {
+  "n": 289,
+  "median_balls": 280.0,
+  "powerplay_run_share": 0.563
+ },
+ "opportunity_movi_pool": {
+  "n": 525,
+  "median_balls": 144.0,
+  "powerplay_run_share": 0.06
+ },
+ "max_oc_avg_pos": 2.85,
+ "held_out": {
+  "sr": {
+   "mean_gap": 3.8,
+   "higher_in": 9,
+   "ci95": [
+    -5.6,
+    13.2
+   ],
+   "wilcoxon_p": 0.465
+  },
+  "rae100": {
+   "mean_gap": -7.8,
+   "higher_in": 7,
+   "ci95": [
+    -16.4,
+    0.7
+   ],
+   "wilcoxon_p": 0.049
+  }
+ },
+ "design_reliability": {
+  "movi": {
+   "r": 0.127,
+   "ci95": [
+    0.062,
+    0.179
+   ],
+   "same_top": 19,
+   "mean_rho": 1.0,
+   "year_to_year": 0.165
+  },
+  "no death_sr": {
+   "r": 0.15,
+   "ci95": [
+    0.084,
+    0.204
+   ],
+   "same_top": 16,
+   "mean_rho": 0.953,
+   "year_to_year": 0.146
+  },
+  "no median": {
+   "r": 0.092,
+   "ci95": [
+    0.027,
+    0.149
+   ],
+   "same_top": 15,
+   "mean_rho": 0.953,
+   "year_to_year": 0.166
+  },
+  "mean_rpi + sr": {
+   "r": 0.12,
+   "ci95": [
+    0.055,
+    0.175
+   ],
+   "same_top": 17,
+   "mean_rho": 0.939,
+   "year_to_year": 0.162
+  },
+  "mean_rpi + rae100": {
+   "r": 0.168,
+   "ci95": [
+    0.1,
+    0.222
+   ],
+   "same_top": 16,
+   "mean_rho": 0.933,
+   "year_to_year": 0.211
+  }
+ },
+ "top_order": {
+  "n": 605,
+  "r": 0.172,
+  "ci95": [
+   0.118,
+   0.225
+  ]
+ }
+}

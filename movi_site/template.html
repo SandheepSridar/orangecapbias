@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVI: who was the best batter from number five?</title>
+<meta name="description" content="The Middle-Order Value Index names the best middle-order batter of every IPL season from {{first_season}} to {{last_season}}, and shows how sure we can be.">
+<meta property="og:title" content="Who was the best batter from number five?">
+<meta property="og:description" content="The best middle-order batter of every IPL season, and how sure we can be.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://movi-cricket.netlify.app/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b4a33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a href="#top" class="logo">MOVI</a>
+  <nav aria-label="Sections"><a href="#board">Leaders</a><a href="#explore">Seasons</a><a href="#sure">Certainty</a><a href="#paper">Paper</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Who was the best batter from number five?</h1>
+    <p class="lede">The IPL's Orange Cap goes to whoever scores the most runs. In {{seasons}} seasons, no winner has averaged a batting position below number three. The Middle-Order Value Index, MOVI, finds the best season from the batters it leaves out.</p>
+  </div>
+</section>
+
+<section class="wait" id="wait">
+  <div class="wrap">
+    <div class="wait-text">
+      <h2>One innings, 120 balls</h2>
+      <p class="score" aria-live="polite"><span>Number <b id="w-pos">5</b></span><span>first ball <b id="w-ball">{{arrive5}}</b></span><span>balls left <b id="w-left">{{left5}}</b></span></p>
+      <div class="picker" role="group" aria-label="Batting position" id="picker"></div>
+    </div>
+    <div class="pp" aria-hidden="true"><span>Powerplay</span></div>
+    <div class="overs" id="overs" aria-hidden="true"></div>
+    <p class="note">The typical (median) ball on which each position first faces, in innings where that position bats. Each column is an over.</p>
+  </div>
+</section>
+
+<section class="gap">
+  <div class="wrap two">
+    <div>
+      <h2>The run chart measures opportunity too</h2>
+      <p>A typical opener's season has {{balls_open}} balls. A typical middle-order season has {{balls_mid}}. Openers make {{pp_open}}% of their runs in the powerplay, when only two fielders may stand outside the ring. Middle-order batters make {{pp_mid}}% of theirs there.</p>
+      <p>So MOVI compares middle-order batters only with each other, within the same season. It covers anyone with an average position from four to seven and at least seven innings.</p>
+    </div>
+    <dl class="skills">
+      <div><dt>Volume</dt><dd>Runs per innings</dd></div>
+      <div><dt>Efficiency</dt><dd>Strike rate: runs per 100 balls</dd></div>
+      <div><dt>Finishing</dt><dd>Strike rate in overs 16 to 20</dd></div>
+      <div><dt>Consistency</dt><dd>The median score, so one big innings can't carry a season</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="honours" id="board">
+  <div class="wrap">
+    <h2>Middle-order batter of the season</h2>
+    <p class="sub">{{no_award}} of these {{seasons}} leaders won none of the main individual awards that year. The highest score belongs to {{best_name}} in {{best_season}}: {{best_runs}} runs at a strike rate of {{best_sr}}. Choose a season to see who ran them close.</p>
+    <div class="board"><table>
+      <thead><tr><th scope="col">Season</th><th scope="col">Leader</th><th scope="col" class="n">Runs</th><th scope="col" class="n">Strike rate</th><th scope="col" class="n">MOVI</th><th scope="col" class="aw">Award that season</th></tr></thead>
+      <tbody>{{board}}</tbody>
+    </table></div>
+    <p class="note">Awards checked: Most Valuable Player, Emerging Player, Super Striker, best catch and most sixes, compiled from Wikipedia. {{last_season}} awards are provisional.</p>
+  </div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="wrap">
+    <div class="head"><h2>Season by season</h2><label>Season <select id="season">{{options}}</select></label></div>
+    <div class="two">
+      <div><h3>Top eight by MOVI</h3><ol id="top8"></ol></div>
+      <div><h3 id="who"></h3><ul id="parts"></ul><p class="note">Distance from that season's middle-order average, in standard deviations. Zero is average.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sure" id="sure">
+  <div class="wrap">
+    <h2>How sure can we be?</h2>
+    <p class="sub">A season is short, and a few innings can decide it. We replayed each season 2,000 times by redrawing every batter's innings at random. On average the leader came first in {{p1}}% of replays and in the top three in {{p3}}%. That is why the paper recommends a shortlist, not a single winner.</p>
+    <p class="key"><span><i class="t1"></i>Came first</span><span><i class="t3"></i>Came in the top three</span></p>
+    <ul class="rows">{{sure}}</ul>
+    <p class="note">Changing the recipe matters less: across {{sens_n}} alternative definitions, the same player leads in {{sens_lo}} to {{sens_hi}} of the {{seasons}} seasons. MOVI describes a season. It is not a measure of underlying ability: scores from two random halves of the same season barely agree (correlation {{split_half}}).</p>
+  </div>
+</section>
+
+<section class="speed" id="speed">
+  <div class="wrap">
+    <h2>Are they faster than the Orange Cap winner?</h2>
+    <p class="sub">It looks that way. The MOVI leader had the higher strike rate in {{faster}} of {{seasons}} seasons, by {{gap}} runs per 100 balls on average.</p>
+    <p class="key"><span><i class="m"></i>MOVI leader</span><span><i class="o"></i>Orange Cap winner</span></p>
+    <ul class="rows pairs">{{speed}}</ul>
+    <div class="axis" aria-hidden="true"><span>120</span><span>160</span><span>200</span><span>240</span></div>
+    <div class="fair">
+      <h3>But strike rate is part of MOVI</h3>
+      <p>That means its leaders are partly picked for being fast. For a fair test we picked both players on a random half of the innings and compared them on the other half. The gap fell to {{gap_fair}}, and the middle-order leader was faster in only {{faster_fair}} of {{seasons}} seasons.</p>
+      <ul class="gaps">{{gaps}}</ul>
+      <div class="axis ci-axis" aria-hidden="true"><span>&minus;20</span><span>0</span><span>+20</span><span>+40</span></div>
+      <p class="note">MOVI leader minus run leader, in runs per 100 balls, with 95% intervals. Late overs are faster for everyone, so the adjusted rows compare each ball with the norm for its over.</p>
+      <p><strong>The case for a middle-order award is about role and opportunity.</strong> The data don't show that these batters are better, ball for ball, than the run leaders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="paper">
+  <div class="wrap two">
+    <div>
+      <h2>The paper</h2>
+      <p class="title">Who Was the Best Batter from Number Five? A Middle-Order Value Index for Twenty20 Cricket</p>
+      <p>Sandheep Sridar</p>
+      {{paper}}
+    </div>
+    <div>
+      <h3>Data</h3>
+      <p>{{deliveries}} deliveries from {{matches}} IPL matches, {{first_season}} to {{last_season}}, giving {{batter_seasons}} middle-order seasons. Ball-by-ball data from <a href="https://cricsheet.org/">Cricsheet</a>, used under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>.</p>
+      <h3>What it leaves out</h3>
+      <p>MOVI does not adjust for the ground, the opposition or the state of the match. An average position is only a rough guide to a batter's role.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">MOVI is an independent research project and is not affiliated with the IPL or BCCI.</div></footer>
+<script src="data.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

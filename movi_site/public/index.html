@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVI: who was the best batter from number five?</title>
+<meta name="description" content="The Middle-Order Value Index names the best middle-order batter of every IPL season from 2008 to 2026, and shows how sure we can be.">
+<meta property="og:title" content="Who was the best batter from number five?">
+<meta property="og:description" content="The best middle-order batter of every IPL season, and how sure we can be.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://movi-cricket.netlify.app/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b4a33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a href="#top" class="logo">MOVI</a>
+  <nav aria-label="Sections"><a href="#board">Leaders</a><a href="#explore">Seasons</a><a href="#sure">Certainty</a><a href="#paper">Paper</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Who was the best batter from number five?</h1>
+    <p class="lede">The IPL's Orange Cap goes to whoever scores the most runs. In 19 seasons, no winner has averaged a batting position below number three. The Middle-Order Value Index, MOVI, finds the best season from the batters it leaves out.</p>
+  </div>
+</section>
+
+<section class="wait" id="wait">
+  <div class="wrap">
+    <div class="wait-text">
+      <h2>One innings, 120 balls</h2>
+      <p class="score" aria-live="polite"><span>Number <b id="w-pos">5</b></span><span>first ball <b id="w-ball">65</b></span><span>balls left <b id="w-left">56</b></span></p>
+      <div class="picker" role="group" aria-label="Batting position" id="picker"></div>
+    </div>
+    <div class="pp" aria-hidden="true"><span>Powerplay</span></div>
+    <div class="overs" id="overs" aria-hidden="true"></div>
+    <p class="note">The typical (median) ball on which each position first faces, in innings where that position bats. Each column is an over.</p>
+  </div>
+</section>
+
+<section class="gap">
+  <div class="wrap two">
+    <div>
+      <h2>The run chart measures opportunity too</h2>
+      <p>A typical opener's season has 280 balls. A typical middle-order season has 144. Openers make 56% of their runs in the powerplay, when only two fielders may stand outside the ring. Middle-order batters make 6% of theirs there.</p>
+      <p>So MOVI compares middle-order batters only with each other, within the same season. It covers anyone with an average position from four to seven and at least seven innings.</p>
+    </div>
+    <dl class="skills">
+      <div><dt>Volume</dt><dd>Runs per innings</dd></div>
+      <div><dt>Efficiency</dt><dd>Strike rate: runs per 100 balls</dd></div>
+      <div><dt>Finishing</dt><dd>Strike rate in overs 16 to 20</dd></div>
+      <div><dt>Consistency</dt><dd>The median score, so one big innings can't carry a season</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="honours" id="board">
+  <div class="wrap">
+    <h2>Middle-order batter of the season</h2>
+    <p class="sub">15 of these 19 leaders won none of the main individual awards that year. The highest score belongs to Andre Russell in 2019: 510 runs at a strike rate of 204.8. Choose a season to see who ran them close.</p>
+    <div class="board"><table>
+      <thead><tr><th scope="col">Season</th><th scope="col">Leader</th><th scope="col" class="n">Runs</th><th scope="col" class="n">Strike rate</th><th scope="col" class="n">MOVI</th><th scope="col" class="aw">Award that season</th></tr></thead>
+      <tbody><tr data-season="2008"><th scope="row">2008</th><td class="who">Rohit Sharma<small>Deccan Chargers</small></td><td class="n">404</td><td class="n">148.0</td><td class="n score">1.65</td><td class="aw"><span>None</span></td></tr><tr data-season="2009"><th scope="row">2009</th><td class="who">Andrew Symonds<small>Deccan Chargers</small></td><td class="n">249</td><td class="n">150.0</td><td class="n score">1.59</td><td class="aw"><span>None</span></td></tr><tr data-season="2010"><th scope="row">2010</th><td class="who">Robin Uthappa<small>Royal Challengers Bangalore</small></td><td class="n">374</td><td class="n">171.6</td><td class="n score">1.43</td><td class="aw">Most sixes</td></tr><tr data-season="2011"><th scope="row">2011</th><td class="who">MS Dhoni<small>Chennai Super Kings</small></td><td class="n">392</td><td class="n">158.7</td><td class="n score">2.01</td><td class="aw"><span>None</span></td></tr><tr data-season="2012"><th scope="row">2012</th><td class="who">AB de Villiers<small>Royal Challengers Bangalore</small></td><td class="n">319</td><td class="n">161.1</td><td class="n score">1.55</td><td class="aw"><span>None</span></td></tr><tr data-season="2013"><th scope="row">2013</th><td class="who">David Miller<small>Kings XI Punjab</small></td><td class="n">418</td><td class="n">164.6</td><td class="n score">2.03</td><td class="aw"><span>None</span></td></tr><tr data-season="2014"><th scope="row">2014</th><td class="who">AB de Villiers<small>Royal Challengers Bangalore</small></td><td class="n">395</td><td class="n">158.6</td><td class="n score">1.63</td><td class="aw"><span>None</span></td></tr><tr data-season="2015"><th scope="row">2015</th><td class="who">Andre Russell<small>Kolkata Knight Riders</small></td><td class="n">326</td><td class="n">192.9</td><td class="n score">2.20</td><td class="aw">Most Valuable Player</td></tr><tr data-season="2016"><th scope="row">2016</th><td class="who">Krunal Pandya<small>Mumbai Indians</small></td><td class="n">237</td><td class="n">191.1</td><td class="n score">1.39</td><td class="aw"><span>None</span></td></tr><tr data-season="2017"><th scope="row">2017</th><td class="who">Glenn Maxwell<small>Kings XI Punjab</small></td><td class="n">310</td><td class="n">173.2</td><td class="n score">1.33</td><td class="aw">Most sixes (tied)</td></tr><tr data-season="2018"><th scope="row">2018</th><td class="who">Dinesh Karthik<small>Kolkata Knight Riders</small></td><td class="n">498</td><td class="n">147.8</td><td class="n score">1.33</td><td class="aw"><span>None</span></td></tr><tr data-season="2019"><th scope="row">2019</th><td class="who">Andre Russell<small>Kolkata Knight Riders</small></td><td class="n">510</td><td class="n">204.8</td><td class="n score">2.54</td><td class="aw">MVP + Super Striker + Most sixes</td></tr><tr data-season="2020"><th scope="row">2020</th><td class="who">AB de Villiers<small>Royal Challengers Bangalore</small></td><td class="n">454</td><td class="n">158.7</td><td class="n score">1.74</td><td class="aw"><span>None</span></td></tr><tr data-season="2021"><th scope="row">2021</th><td class="who">Glenn Maxwell<small>Royal Challengers Bangalore</small></td><td class="n">513</td><td class="n">144.1</td><td class="n score">2.09</td><td class="aw"><span>None</span></td></tr><tr data-season="2022"><th scope="row">2022</th><td class="who">Tim David<small>Mumbai Indians</small></td><td class="n">186</td><td class="n">216.3</td><td class="n score">1.34</td><td class="aw"><span>None</span></td></tr><tr data-season="2023"><th scope="row">2023</th><td class="who">Heinrich Klaasen<small>Sunrisers Hyderabad</small></td><td class="n">448</td><td class="n">177.1</td><td class="n score">1.80</td><td class="aw"><span>None</span></td></tr><tr data-season="2024"><th scope="row">2024</th><td class="who">Tristan Stubbs<small>Delhi Capitals</small></td><td class="n">378</td><td class="n">190.9</td><td class="n score">1.41</td><td class="aw"><span>None</span></td></tr><tr data-season="2025"><th scope="row">2025</th><td class="who">Heinrich Klaasen<small>Sunrisers Hyderabad</small></td><td class="n">487</td><td class="n">172.7</td><td class="n score">1.60</td><td class="aw"><span>None</span></td></tr><tr data-season="2026"><th scope="row">2026</th><td class="who">Heinrich Klaasen<small>Sunrisers Hyderabad</small></td><td class="n">624</td><td class="n">160.0</td><td class="n score">1.61</td><td class="aw"><span>None</span></td></tr></tbody>
+    </table></div>
+    <p class="note">Awards checked: Most Valuable Player, Emerging Player, Super Striker, best catch and most sixes, compiled from Wikipedia. 2026 awards are provisional.</p>
+  </div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="wrap">
+    <div class="head"><h2>Season by season</h2><label>Season <select id="season"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option></select></label></div>
+    <div class="two">
+      <div><h3>Top eight by MOVI</h3><ol id="top8"></ol></div>
+      <div><h3 id="who"></h3><ul id="parts"></ul><p class="note">Distance from that season's middle-order average, in standard deviations. Zero is average.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sure" id="sure">
+  <div class="wrap">
+    <h2>How sure can we be?</h2>
+    <p class="sub">A season is short, and a few innings can decide it. We replayed each season 2,000 times by redrawing every batter's innings at random. On average the leader came first in 42% of replays and in the top three in 72%. That is why the paper recommends a shortlist, not a single winner.</p>
+    <p class="key"><span><i class="t1"></i>Came first</span><span><i class="t3"></i>Came in the top three</span></p>
+    <ul class="rows"><li><b>2008</b><span class="names">Rohit Sharma</span><span class="bar" aria-hidden="true"><i class="t3" style="width:75.6%"></i><i class="t1" style="width:52.2%"></i></span><span class="val">52%<small>76%</small></span></li><li><b>2009</b><span class="names">Andrew Symonds</span><span class="bar" aria-hidden="true"><i class="t3" style="width:65.8%"></i><i class="t1" style="width:28.4%"></i></span><span class="val">28%<small>66%</small></span></li><li><b>2010</b><span class="names">Robin Uthappa</span><span class="bar" aria-hidden="true"><i class="t3" style="width:69.5%"></i><i class="t1" style="width:29.4%"></i></span><span class="val">29%<small>70%</small></span></li><li><b>2011</b><span class="names">MS Dhoni</span><span class="bar" aria-hidden="true"><i class="t3" style="width:89.6%"></i><i class="t1" style="width:59.1%"></i></span><span class="val">59%<small>90%</small></span></li><li><b>2012</b><span class="names">AB de Villiers</span><span class="bar" aria-hidden="true"><i class="t3" style="width:53.0%"></i><i class="t1" style="width:28.2%"></i></span><span class="val">28%<small>53%</small></span></li><li><b>2013</b><span class="names">David Miller</span><span class="bar" aria-hidden="true"><i class="t3" style="width:65.6%"></i><i class="t1" style="width:43.6%"></i></span><span class="val">44%<small>66%</small></span></li><li><b>2014</b><span class="names">AB de Villiers</span><span class="bar" aria-hidden="true"><i class="t3" style="width:65.2%"></i><i class="t1" style="width:34.6%"></i></span><span class="val">35%<small>65%</small></span></li><li><b>2015</b><span class="names">Andre Russell</span><span class="bar" aria-hidden="true"><i class="t3" style="width:76.8%"></i><i class="t1" style="width:56.0%"></i></span><span class="val">56%<small>77%</small></span></li><li><b>2016</b><span class="names">Krunal Pandya</span><span class="bar" aria-hidden="true"><i class="t3" style="width:66.6%"></i><i class="t1" style="width:33.8%"></i></span><span class="val">34%<small>67%</small></span></li><li><b>2017</b><span class="names">Glenn Maxwell</span><span class="bar" aria-hidden="true"><i class="t3" style="width:56.6%"></i><i class="t1" style="width:27.5%"></i></span><span class="val">28%<small>57%</small></span></li><li><b>2018</b><span class="names">Dinesh Karthik</span><span class="bar" aria-hidden="true"><i class="t3" style="width:74.8%"></i><i class="t1" style="width:29.2%"></i></span><span class="val">29%<small>75%</small></span></li><li><b>2019</b><span class="names">Andre Russell</span><span class="bar" aria-hidden="true"><i class="t3" style="width:97.3%"></i><i class="t1" style="width:84.7%"></i></span><span class="val">85%<small>97%</small></span></li><li><b>2020</b><span class="names">AB de Villiers</span><span class="bar" aria-hidden="true"><i class="t3" style="width:78.7%"></i><i class="t1" style="width:48.6%"></i></span><span class="val">49%<small>79%</small></span></li><li><b>2021</b><span class="names">Glenn Maxwell</span><span class="bar" aria-hidden="true"><i class="t3" style="width:88.0%"></i><i class="t1" style="width:61.9%"></i></span><span class="val">62%<small>88%</small></span></li><li><b>2022</b><span class="names">Tim David</span><span class="bar" aria-hidden="true"><i class="t3" style="width:53.6%"></i><i class="t1" style="width:26.4%"></i></span><span class="val">26%<small>54%</small></span></li><li><b>2023</b><span class="names">Heinrich Klaasen</span><span class="bar" aria-hidden="true"><i class="t3" style="width:71.3%"></i><i class="t1" style="width:31.4%"></i></span><span class="val">31%<small>71%</small></span></li><li><b>2024</b><span class="names">Tristan Stubbs</span><span class="bar" aria-hidden="true"><i class="t3" style="width:54.4%"></i><i class="t1" style="width:34.4%"></i></span><span class="val">34%<small>54%</small></span></li><li><b>2025</b><span class="names">Heinrich Klaasen</span><span class="bar" aria-hidden="true"><i class="t3" style="width:79.2%"></i><i class="t1" style="width:48.7%"></i></span><span class="val">49%<small>79%</small></span></li><li><b>2026</b><span class="names">Heinrich Klaasen</span><span class="bar" aria-hidden="true"><i class="t3" style="width:78.0%"></i><i class="t1" style="width:37.6%"></i></span><span class="val">38%<small>78%</small></span></li></ul>
+    <p class="note">Changing the recipe matters less: across 11 alternative definitions, the same player leads in 13 to 19 of the 19 seasons. MOVI describes a season. It is not a measure of underlying ability: scores from two random halves of the same season barely agree (correlation 0.13).</p>
+  </div>
+</section>
+
+<section class="speed" id="speed">
+  <div class="wrap">
+    <h2>Are they faster than the Orange Cap winner?</h2>
+    <p class="sub">It looks that way. The MOVI leader had the higher strike rate in 17 of 19 seasons, by 18.8 runs per 100 balls on average.</p>
+    <p class="key"><span><i class="m"></i>MOVI leader</span><span><i class="o"></i>Orange Cap winner</span></p>
+    <ul class="rows pairs"><li><b>2008</b><span class="names"><i class="m"></i>Rohit Sharma 148.0<br><i class="o"></i>Shaun Marsh 139.7</span><span class="track" aria-hidden="true"><u style="left:16.42%;width:6.91%"></u><i class="o" style="left:16.42%"></i><i class="m" style="left:23.33%"></i></span></li><li><b>2009</b><span class="names"><i class="m"></i>Andrew Symonds 150.0<br><i class="o"></i>Matthew Hayden 144.8</span><span class="track" aria-hidden="true"><u style="left:20.67%;width:4.33%"></u><i class="o" style="left:20.67%"></i><i class="m" style="left:25.0%"></i></span></li><li><b>2010</b><span class="names"><i class="m"></i>Robin Uthappa 171.6<br><i class="o"></i>Sachin Tendulkar 132.6</span><span class="track" aria-hidden="true"><u style="left:10.5%;width:32.50%"></u><i class="o" style="left:10.5%"></i><i class="m" style="left:43.0%"></i></span></li><li><b>2011</b><span class="names"><i class="m"></i>MS Dhoni 158.7<br><i class="o"></i>Chris Gayle 183.1</span><span class="track" aria-hidden="true"><u style="left:32.25%;width:20.33%"></u><i class="o" style="left:52.58%"></i><i class="m" style="left:32.25%"></i></span></li><li><b>2012</b><span class="names"><i class="m"></i>AB de Villiers 161.1<br><i class="o"></i>Chris Gayle 160.7</span><span class="track" aria-hidden="true"><u style="left:33.92%;width:0.33%"></u><i class="o" style="left:33.92%"></i><i class="m" style="left:34.25%"></i></span></li><li><b>2013</b><span class="names"><i class="m"></i>David Miller 164.6<br><i class="o"></i>Michael Hussey 129.5</span><span class="track" aria-hidden="true"><u style="left:7.92%;width:29.25%"></u><i class="o" style="left:7.92%"></i><i class="m" style="left:37.17%"></i></span></li><li><b>2014</b><span class="names"><i class="m"></i>AB de Villiers 158.6<br><i class="o"></i>Robin Uthappa 137.8</span><span class="track" aria-hidden="true"><u style="left:14.83%;width:17.34%"></u><i class="o" style="left:14.83%"></i><i class="m" style="left:32.17%"></i></span></li><li><b>2015</b><span class="names"><i class="m"></i>Andre Russell 192.9<br><i class="o"></i>David Warner 156.5</span><span class="track" aria-hidden="true"><u style="left:30.42%;width:30.33%"></u><i class="o" style="left:30.42%"></i><i class="m" style="left:60.75%"></i></span></li><li><b>2016</b><span class="names"><i class="m"></i>Krunal Pandya 191.1<br><i class="o"></i>Virat Kohli 152.0</span><span class="track" aria-hidden="true"><u style="left:26.67%;width:32.58%"></u><i class="o" style="left:26.67%"></i><i class="m" style="left:59.25%"></i></span></li><li><b>2017</b><span class="names"><i class="m"></i>Glenn Maxwell 173.2<br><i class="o"></i>David Warner 141.8</span><span class="track" aria-hidden="true"><u style="left:18.17%;width:26.16%"></u><i class="o" style="left:18.17%"></i><i class="m" style="left:44.33%"></i></span></li><li><b>2018</b><span class="names"><i class="m"></i>Dinesh Karthik 147.8<br><i class="o"></i>Kane Williamson 142.4</span><span class="track" aria-hidden="true"><u style="left:18.67%;width:4.50%"></u><i class="o" style="left:18.67%"></i><i class="m" style="left:23.17%"></i></span></li><li><b>2019</b><span class="names"><i class="m"></i>Andre Russell 204.8<br><i class="o"></i>David Warner 143.9</span><span class="track" aria-hidden="true"><u style="left:19.92%;width:50.75%"></u><i class="o" style="left:19.92%"></i><i class="m" style="left:70.67%"></i></span></li><li><b>2020</b><span class="names"><i class="m"></i>AB de Villiers 158.7<br><i class="o"></i>KL Rahul 129.3</span><span class="track" aria-hidden="true"><u style="left:7.75%;width:24.50%"></u><i class="o" style="left:7.75%"></i><i class="m" style="left:32.25%"></i></span></li><li><b>2021</b><span class="names"><i class="m"></i>Glenn Maxwell 144.1<br><i class="o"></i>Ruturaj Gaikwad 136.3</span><span class="track" aria-hidden="true"><u style="left:13.58%;width:6.50%"></u><i class="o" style="left:13.58%"></i><i class="m" style="left:20.08%"></i></span></li><li><b>2022</b><span class="names"><i class="m"></i>Tim David 216.3<br><i class="o"></i>Jos Buttler 149.1</span><span class="track" aria-hidden="true"><u style="left:24.25%;width:56.00%"></u><i class="o" style="left:24.25%"></i><i class="m" style="left:80.25%"></i></span></li><li><b>2023</b><span class="names"><i class="m"></i>Heinrich Klaasen 177.1<br><i class="o"></i>Shubman Gill 157.8</span><span class="track" aria-hidden="true"><u style="left:31.5%;width:16.08%"></u><i class="o" style="left:31.5%"></i><i class="m" style="left:47.58%"></i></span></li><li><b>2024</b><span class="names"><i class="m"></i>Tristan Stubbs 190.9<br><i class="o"></i>Virat Kohli 154.7</span><span class="track" aria-hidden="true"><u style="left:28.92%;width:30.16%"></u><i class="o" style="left:28.92%"></i><i class="m" style="left:59.08%"></i></span></li><li><b>2025</b><span class="names"><i class="m"></i>Heinrich Klaasen 172.7<br><i class="o"></i>Sai Sudharsan 156.2</span><span class="track" aria-hidden="true"><u style="left:30.17%;width:13.75%"></u><i class="o" style="left:30.17%"></i><i class="m" style="left:43.92%"></i></span></li><li><b>2026</b><span class="names"><i class="m"></i>Heinrich Klaasen 160.0<br><i class="o"></i>Vaibhav Suryavanshi 237.3</span><span class="track" aria-hidden="true"><u style="left:33.33%;width:64.42%"></u><i class="o" style="left:97.75%"></i><i class="m" style="left:33.33%"></i></span></li></ul>
+    <div class="axis" aria-hidden="true"><span>120</span><span>160</span><span>200</span><span>240</span></div>
+    <div class="fair">
+      <h3>But strike rate is part of MOVI</h3>
+      <p>That means its leaders are partly picked for being fast. For a fair test we picked both players on a random half of the innings and compared them on the other half. The gap fell to 3.8, and the middle-order leader was faster in only 9 of 19 seasons.</p>
+      <ul class="gaps"><li><span class="lab">Whole season<small>Strike rate</small></span><span class="ci" aria-hidden="true"><u style="left:39.17%;width:51.00%"></u><i style="left:64.67%"></i></span><span class="val">+18.8<small>+3.5 to +34.1</small></span></li><li><span class="lab">Whole season<small>Adjusted for the over</small></span><span class="ci" aria-hidden="true"><u style="left:22.67%;width:46.33%"></u><i style="left:45.83%"></i></span><span class="val">+7.5<small>−6.4 to +21.4</small></span></li><li><span class="lab">Fair test<small>Strike rate</small></span><span class="ci" aria-hidden="true"><u style="left:24.0%;width:31.33%"></u><i style="left:39.67%"></i></span><span class="val">+3.8<small>−5.6 to +13.2</small></span></li><li><span class="lab">Fair test<small>Adjusted for the over</small></span><span class="ci" aria-hidden="true"><u style="left:6.0%;width:28.50%"></u><i style="left:20.33%"></i></span><span class="val">−7.8<small>−16.4 to +0.7</small></span></li></ul>
+      <div class="axis ci-axis" aria-hidden="true"><span>&minus;20</span><span>0</span><span>+20</span><span>+40</span></div>
+      <p class="note">MOVI leader minus run leader, in runs per 100 balls, with 95% intervals. Late overs are faster for everyone, so the adjusted rows compare each ball with the norm for its over.</p>
+      <p><strong>The case for a middle-order award is about role and opportunity.</strong> The data don't show that these batters are better, ball for ball, than the run leaders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="paper">
+  <div class="wrap two">
+    <div>
+      <h2>The paper</h2>
+      <p class="title">Who Was the Best Batter from Number Five? A Middle-Order Value Index for Twenty20 Cricket</p>
+      <p>Sandheep Sridar</p>
+      <p class="status">The paper is in preparation. It will be linked here when it is public.</p>
+    </div>
+    <div>
+      <h3>Data</h3>
+      <p>295,557 deliveries from 1,243 IPL matches, 2008 to 2026, giving 525 middle-order seasons. Ball-by-ball data from <a href="https://cricsheet.org/">Cricsheet</a>, used under the <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License</a>.</p>
+      <h3>What it leaves out</h3>
+      <p>MOVI does not adjust for the ground, the opposition or the state of the match. An average position is only a rough guide to a batter's role.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">MOVI is an independent research project and is not affiliated with the IPL or BCCI.</div></footer>
+<script src="data.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
