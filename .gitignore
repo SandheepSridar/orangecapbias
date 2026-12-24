@@ -2,6 +2,13 @@
 data/raw/
 data/processed/
 
+# TNPL: ESPN-sourced match data and scraper (local only, do not publish)
+TNPL/raw/
+TNPL/*bbb*.csv
+TNPL/*_matches.csv
+TNPL/tnpl_ball_by_ball.csv
+TNPL/scrape_*.py
+
 # claude code (local-only files)
 .claude/settings.local.json
 .claude/scheduled_tasks.lock

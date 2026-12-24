@@ -1,5 +1,10 @@
 # TNPL ball-by-ball data & full bias analysis
 
+> The match-level data (`raw/`, `*_bbb.csv`, `*_matches.csv`, `tnpl_ball_by_ball.csv`)
+> and the scraper came from or target ESPN's feed and are not distributed in this
+> repository. The scripts below need a local copy of that data; the app and website
+> run from the season tables.
+
 **All 9 seasons (2016–2025) are scraped, validated, and analysed.** The complete
 IPL Orange Cap bias pipeline + MOVI has been replicated on TNPL — findings in
 `tnpl_analysis.md`, tables in `tables/`, figures (fig1–fig7) in `figures/`,
