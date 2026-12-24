@@ -292,6 +292,47 @@ for d, comps in DESIGNS.items():
 topo = T[(T["avg_pos"] < 4) & (T["innings"] >= 7)]
 res["top_order"] = {"n": len(topo), **reliability(inn, topo[KEY], rng2, {"movi": COMPS})["movi"]}
 
+# 9. minimum balls per innings ---------------------------------------------------
+# Does ignoring short innings (under 6 balls), or requiring 7 longer ones to qualify,
+# make the leader less dependent on luck? Kept apart from the sensitivity table in 2.
+rng3 = np.random.default_rng(6)
+outs = set()                                 # who was dismissed is only in the raw match files
+for f in Path("data/raw/ipl_json").glob("*.json"):
+    for i in [i for i in json.loads(f.read_text())["innings"] if not i.get("super_over")][:2]:
+        for d in (d for over in i.get("overs", []) for d in over["deliveries"]):
+            outs |= {(f.stem, w["player_out"]) for w in d.get("wickets", []) if w["kind"] not in ("retired hurt", "retired not out")}
+mine = inn.merge(Q[KEY], on=KEY)
+short = mine[mine["balls"] < 6]
+dismissed = [(str(m), b) in outs for m, b in zip(short["match_id"], short["batter"])]
+long = inn[inn["balls"] >= 6]
+n6 = long.groupby(KEY).size()
+regular = T[pd.MultiIndex.from_frame(T[KEY]).isin(n6[n6 >= 7].index)]
+
+
+def ranked(q):
+    return q.assign(rank=q.groupby("season")["movi"].rank(ascending=False, method="min"))
+
+
+def p_first(d, q):
+    return round(float(bootstrap(d, q, top(q), np.random.default_rng(2026))["p_top1"].mean()), 3)
+
+
+ignore, require = ranked(score(pool(season_table(long)))), ranked(score(pool(regular)))
+size, fewer = require.groupby("season").size(), []
+for _ in range(20):                          # control: today's rule with as few rivals, dropped at random
+    u = pd.Series(rng3.random(len(Q)), index=Q.index).where(Q["rank"] > 1, -1)
+    fewer.append(p_first(inn, ranked(score(Q[u.groupby(Q["season"]).rank() <= Q["season"].map(size)]))))
+res["min_balls"] = {
+    "short_share": round(len(short) / len(mine), 3), "short_dismissed": round(float(np.mean(dismissed)), 3),
+    "current": {"n": len(Q), "p_top1": p_first(inn, Q)},
+    "random_smaller_pool_p_top1": round(float(np.mean(fewer)), 3),
+    "share_kept_by_require": {nm: round(float(g[KEY].merge(require[KEY], on=KEY).shape[0] / len(g)), 3)
+                              for nm, g in {"pos 4-5": Q[Q["avg_pos"] < 5], "pos 5-7": Q[Q["avg_pos"] >= 5]}.items()}}
+for nm, d, q in [("ignore_short", long, ignore), ("require_7_long", inn, require)]:
+    c = compare(q)
+    res["min_balls"][nm] = {"n": len(q), "same_top": c["same_top"], "changed": c["changed"], "p_top1": p_first(d, q),
+                            "split_half": reliability(d, q[KEY], rng3, {"movi": COMPS})["movi"]}
+
 (OUT / "movi_robustness.json").write_text(json.dumps(res, indent=1))
 print(json.dumps({k: v for k, v in res.items()}, indent=None))
 print(boot.to_string())

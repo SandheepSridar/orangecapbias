@@ -645,5 +645,53 @@
    0.118,
    0.225
   ]
+ },
+ "min_balls": {
+  "short_share": 0.239,
+  "short_dismissed": 0.751,
+  "current": {
+   "n": 525,
+   "p_top1": 0.414
+  },
+  "random_smaller_pool_p_top1": 0.488,
+  "share_kept_by_require": {
+   "pos 4-5": 0.82,
+   "pos 5-7": 0.617
+  },
+  "ignore_short": {
+   "n": 367,
+   "same_top": 14,
+   "changed": [
+    "2009: A Symonds -> LRPL Taylor",
+    "2016: KH Pandya -> AD Russell",
+    "2017: GJ Maxwell -> RR Pant",
+    "2018: KD Karthik -> AD Russell",
+    "2022: TH David -> AD Russell"
+   ],
+   "p_top1": 0.415,
+   "split_half": {
+    "r": 0.139,
+    "ci95": [
+     0.066,
+     0.21
+    ]
+   }
+  },
+  "require_7_long": {
+   "n": 368,
+   "same_top": 17,
+   "changed": [
+    "2016: KH Pandya -> AD Russell",
+    "2022: TH David -> LS Livingstone"
+   ],
+   "p_top1": 0.443,
+   "split_half": {
+    "r": 0.132,
+    "ci95": [
+     0.061,
+     0.198
+    ]
+   }
+  }
  }
 }
