@@ -39,7 +39,7 @@ def innings_table(bbb):
     bbb["exp"] *= bbb["legal"]
     bbb["pp_runs"] = bbb["runs_batter"] * (bbb["phase"] == "powerplay")
     return bbb.groupby(KEY + ["match_id"]).agg(
-        date=("date", "first"), runs=("runs_batter", "sum"), balls=("legal", "sum"),
+        date=("date", "first"), sixes=("runs_batter", lambda r: (r == 6).sum()), runs=("runs_batter", "sum"), balls=("legal", "sum"),
         druns=("death_runs", "sum"), dballs=("death", "sum"), exp=("exp", "sum"), pp_runs=("pp_runs", "sum"),
         pos=("batting_position", "first"), deliveries=("runs_batter", "size")).reset_index()
 
@@ -149,11 +149,14 @@ def bootstrap(inn, Q, base, rng):
         rk = (-idx).argsort(1).argsort(1) + 1
         j = names.index(base[s])
         p1 = (rk == 1).mean(0)
+        # does the published top k contain whoever wins the resample?
+        pub = Q[Q.season == s].set_index("batter")["rank"].reindex(names).to_numpy()
         k = np.argsort(-p1)
         ru = [i for i in k if i != j][0]
         lo, hi = np.percentile(idx[:, j], [2.5, 97.5])
         rows.append(dict(season=int(s), batter=base[s], movi=Q[(Q.season == s) & (Q.batter == base[s])]["movi"].iloc[0],
                          ci_lo=lo, ci_hi=hi, p_top1=p1[j], p_top3=(rk[:, j] <= 3).mean(), p_top5=(rk[:, j] <= 5).mean(),
+                         list3=p1[pub <= 3].sum(), list5=p1[pub <= 5].sum(),
                          challenger=names[ru], p_challenger=p1[ru], pool=len(names)))
     return pd.DataFrame(rows).round(3)
 
@@ -161,6 +164,7 @@ def bootstrap(inn, Q, base, rng):
 boot = bootstrap(inn, Q, base, rng)
 boot.to_csv(OUT / "movi_bootstrap.csv", index=False)
 res["bootstrap"] = {c: round(float(boot[c].mean()), 3) for c in ["p_top1", "p_top3", "p_top5"]}
+res["shortlist"] = {c: {"mean": round(float(boot[c].mean()), 3), "min": float(boot[c].min()), "max": float(boot[c].max())} for c in ["list3", "list5"]}
 res["bootstrap"]["seasons_p_top1_ge_half"] = int((boot["p_top1"] >= .5).sum())
 
 # 4. reliability --------------------------------------------------------------
@@ -220,6 +224,13 @@ res["vs_orange_cap"] = ph
 for nm, g in {"openers": T[(T["avg_pos"] <= 2) & (T["innings"] >= 7)], "movi_pool": Q}.items():
     res[f"opportunity_{nm}"] = {"n": len(g), "median_balls": float(g["balls"].median()),
                                 "powerplay_run_share": round(float(g["pp_runs"].sum() / g["runs"].sum()), 3)}
+# awards that can be checked in the data: most sixes, and the Super Striker rule
+# (highest strike rate, 100+ balls and 7+ matches; first awarded in 2018)
+T["sixes"] = inn.groupby(KEY)["sixes"].sum().reindex(pd.MultiIndex.from_frame(T[KEY])).to_numpy()
+fast = top(T[(T["balls"] >= 100) & (T["innings"] >= 7)], "sr")
+res["awards_in_data"] = {
+    "led_sixes": [int(s) for s in base.index if T[(T.season == s) & (T.batter == base[s])]["sixes"].iloc[0] == T[T.season == s]["sixes"].max()],
+    "led_super_striker_rule": [int(s) for s in base.index if fast[s] == base[s]]}
 res["max_oc_avg_pos"] = round(float(oc["avg_pos"].max()), 2)
 
 # 7. MOVI leader vs run leader on held-out innings ----------------------------

@@ -8,12 +8,24 @@
 <meta property="og:title" content="Who was the best batter from number five?">
 <meta property="og:description" content="The best middle-order batter of every IPL season, and how sure we can be.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="MOVI">
+<meta property="og:url" content="https://movi-cricket.netlify.app/">
 <meta property="og:image" content="https://movi-cricket.netlify.app/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who was the best batter from number five? A grid of 120 balls, with {{left5}} left when number five first faces.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who was the best batter from number five?">
+<meta name="twitter:description" content="The best middle-order batter of every IPL season, and how sure we can be.">
+<meta name="twitter:image" content="https://movi-cricket.netlify.app/share.png">
+<link rel="canonical" href="https://movi-cricket.netlify.app/">
 <meta name="theme-color" content="#0b4a33">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.picker,.pp,.overs,.balls,.explore{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +51,7 @@
     </div>
     <div class="pp" aria-hidden="true"><span>Powerplay</span></div>
     <div class="overs" id="overs" aria-hidden="true"></div>
+    <p class="key balls"><span><i class="gone"></i>Already bowled</span><span><i class="now"></i>First ball faced</span><span><i></i>Balls left</span></p>
     <p class="note">The typical (median) ball on which each position first faces, in innings where that position bats. Each column is an over.</p>
   </div>
 </section>
@@ -67,7 +80,7 @@
       <thead><tr><th scope="col">Season</th><th scope="col">Leader</th><th scope="col" class="n">Runs</th><th scope="col" class="n">Strike rate</th><th scope="col" class="n">MOVI</th><th scope="col" class="aw">Award that season</th></tr></thead>
       <tbody>{{board}}</tbody>
     </table></div>
-    <p class="note">Awards checked: Most Valuable Player, Emerging Player, Super Striker, best catch and most sixes, compiled from Wikipedia. {{last_season}} awards are provisional.</p>
+    <p class="note">Awards checked: Most Valuable Player, Emerging Player, Super Striker, best catch and most sixes, compiled from Wikipedia. Super Striker began in 2018. {{last_season}} awards are provisional.</p>
   </div>
 </section>
 

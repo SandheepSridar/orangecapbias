@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-PAPER_URL = ""          # set this when the paper is public, then rebuild and redeploy
+PAPER_URL = "movi_paper.pdf"   # the draft; change to the journal link and drop the draft label once published
 
 ROOT, HERE = Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent
 TAB, PUB = ROOT / "outputs/tables", HERE / "public"
@@ -46,7 +46,7 @@ esc = html.escape
 board = "".join(
     f'<tr data-season="{s}"><th scope="row">{s}</th><td class="who">{esc(names[r.batter])}<small>{esc(r.team)}</small></td>'
     f'<td class="n">{r.runs}</td><td class="n">{r.sr:.1f}</td><td class="n score">{r["index"]:.2f}</td>'
-    f'<td class="aw">{esc(rec.get(s, "")) or "<span>None</span>"}</td></tr>' for s, r in lead.iterrows())
+    f'<td class="aw">{esc(rec.get(s, "")) or "<span>None</span>"}{" <em>Provisional</em>" if s == lead.index.max() else ""}</td></tr>' for s, r in lead.iterrows())
 
 LO, HI = 120, 240                       # strike-rate axis
 pc = lambda v: round(100 * (v - LO) / (HI - LO), 2)
@@ -86,7 +86,7 @@ T = {
     "split_half": f"{res['split_half']['movi']:.2f}", "max_oc_pos": res["max_oc_avg_pos"],
     "board": board, "speed": speed, "sure": sure, "gaps": gaps,
     "options": "".join(f'<option value="{s}">{s}</option>' for s in lead.index[::-1]),
-    "paper": (f'<a class="btn" href="{esc(PAPER_URL)}">Read the paper</a>' if PAPER_URL
+    "paper": (f'<a class="btn" href="{esc(PAPER_URL)}">Read the draft (PDF)</a><p class="note">Working draft, December 2026. Not yet peer reviewed.</p>' if PAPER_URL
               else '<p class="status">The paper is in preparation. It will be linked here when it is public.</p>'),
 }
 page = re.sub(r"\{\{(\w+)\}\}", lambda k: str(T[k[1]]), (HERE / "template.html").read_text())

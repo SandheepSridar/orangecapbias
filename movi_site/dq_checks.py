@@ -98,7 +98,7 @@ for s, row in rows:
     check("leaders", f"{s} runs", int(c[1]), int(w.runs))
     check("leaders", f"{s} strike rate", num(c[2]), w.sr, .0501)
     check("leaders", f"{s} MOVI", num(c[3]), w.movi, .00501)
-    check("leaders", f"{s} award", strip(c[4]), ref.other_award.get(s, "None"))
+    check("leaders", f"{s} award", strip(c[4]), ref.other_award.get(s, "None") + (" Provisional" if s == max(seasons) else ""))
     if s in ref.index:
         check("leaders", f"{s} award row names the leader", ref.batter[s], w.batter)
 

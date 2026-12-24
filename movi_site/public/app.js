@@ -32,12 +32,13 @@ function showSeason(s) {
   const rows = D.seasons[s], max = rows[0][5]; $("season").value = s;
   $("top8").replaceChildren(...rows.map(r => {
     const li = el("li"), b = el("button"), name = el("span"), bar = el("span", "b"), i = el("i");
-    b.type = "button"; name.append(el("strong", null, r[0]), el("small", null, `${r[2]} runs, strike rate ${r[4].toFixed(1)}`));
+    b.type = "button"; const stats = el("small"); stats.append(el("span", null, `${r[2]} runs, `), el("span", null, `strike rate ${r[4].toFixed(1)}`));
+    name.append(el("strong", null, r[0]), stats);
     i.style.width = Math.max(r[5] / max * 100, 0) + "%"; bar.append(i);
     b.append(name, el("em", null, r[5].toFixed(2)), bar); b.onclick = () => showPlayer(r, b); li.append(b); return li;
   }));
   showPlayer(rows[0], document.querySelector("#top8 button"));
-  if (motion && window.gsap) gsap.from("#top8 .b i", { scaleX: 0, duration: .5, stagger: .03, ease: "power2.out" });
+  if (motion && window.gsap) gsap.from("#top8 .b i", { scaleX: 0, duration: .4, stagger: .02, ease: "power2.out" });
 }
 $("season").onchange = e => showSeason(e.target.value);
 document.querySelectorAll("tr[data-season]").forEach(r => {
@@ -53,14 +54,18 @@ if (motion && window.gsap && window.ScrollTrigger) {
   const steps = [1, 3, 5, 7];
   gsap.matchMedia().add("(min-width: 52rem) and (min-height: 48rem)", () => {
     let last;
-    ScrollTrigger.create({ trigger: ".wait", start: "top 3.5rem", end: "+=1400", pin: true,
+    ScrollTrigger.create({ trigger: ".wait", start: () => `top ${document.querySelector(".nav").offsetHeight}px`, end: "+=1400", pin: true,
       onUpdate: t => { const p = steps[Math.min(3, Math.floor(t.progress * 4))]; if (p !== last) { last = p; showPosition(p); } },
       onLeave: () => { last = null; showPosition(5); } });
   });
   gsap.from(".hero h1", { y: 40, duration: .8, ease: "power3.out" });
   const grow = (sel, trigger, vars) => gsap.from(sel, { ...vars, ease: "power2.out", scrollTrigger: { trigger, start: "top 80%", once: true } });
-  grow(".board tbody tr", ".board", { opacity: 0, duration: .4, stagger: .06 });
-  grow(".bar i", ".sure .rows", { scaleX: 0, duration: .7, stagger: .02 });
-  grow(".track .m", ".pairs", { left: (i, n) => n.previousElementSibling.style.left, duration: .8, stagger: .04 });
+  grow(".board tbody", ".board", { opacity: 0, duration: .5 });
+  /* overlapping marks move and fade as one group; only transform and opacity change, so nothing re-lays out */
+  grow(".sure .bar", ".sure .rows", { scaleX: 0, duration: .6 });
+  grow(".pairs", ".pairs", { opacity: 0, duration: .5 });
+  const at = n => parseFloat(n.style.left) / 100, track = document.querySelector(".track");
+  let width; const measure = () => { width = track.clientWidth; }; measure(); ScrollTrigger.addEventListener("refresh", measure);
+  grow(".track .m", ".pairs", { x: (i, n) => (at(n.previousElementSibling) - at(n)) * width, duration: .6 });
   addEventListener("load", () => ScrollTrigger.refresh());
 }

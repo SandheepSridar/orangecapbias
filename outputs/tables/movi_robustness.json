@@ -162,6 +162,18 @@
   "p_top5": 0.839,
   "seasons_p_top1_ge_half": 5
  },
+ "shortlist": {
+  "list3": {
+   "mean": 0.689,
+   "min": 0.483,
+   "max": 0.948
+  },
+  "list5": {
+   "mean": 0.819,
+   "min": 0.684,
+   "max": 0.988
+  }
+ },
  "split_half": {
   "movi": 0.132,
   "runs": 0.54,
@@ -539,6 +551,19 @@
   "n": 525,
   "median_balls": 144.0,
   "powerplay_run_share": 0.06
+ },
+ "awards_in_data": {
+  "led_sixes": [
+   2010,
+   2017,
+   2019
+  ],
+  "led_super_striker_rule": [
+   2013,
+   2015,
+   2016,
+   2019
+  ]
  },
  "max_oc_avg_pos": 2.85,
  "held_out": {
