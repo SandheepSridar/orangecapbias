@@ -237,10 +237,10 @@ columns = [
 
 ```csv
 season,winner,team,total_runs,matches_played,avg_batting_position,playoff_team
-2008,Shaun Marsh,Kings XI Punjab,616,11,1.0,No
+2008,Shaun Marsh,Kings XI Punjab,616,11,1.0,Yes
 2009,Matthew Hayden,Chennai Super Kings,572,12,1.0,Yes
 2010,Sachin Tendulkar,Mumbai Indians,618,15,1.0,Yes
-2011,Chris Gayle,Royal Challengers Bangalore,608,13,1.0,No
+2011,Chris Gayle,Royal Challengers Bangalore,608,13,1.0,Yes
 2012,Chris Gayle,Royal Challengers Bangalore,733,15,1.0,No
 2013,Michael Hussey,Chennai Super Kings,733,17,1.0,Yes
 2014,Robin Uthappa,Kolkata Knight Riders,660,16,1.5,Yes

@@ -290,7 +290,10 @@ function renderDumbbell(best) {
   $("dumbbell-caption").innerHTML =
     `In <strong>${faster} of ${rows.length}</strong> seasons the best middle-order batsman ` +
     `struck faster than the season's leading run-scorer — by an average of ` +
-    `<strong>${fmt(gap, 0)} runs per 100 balls</strong>. Hover the dots for names.`;
+    `<strong>${fmt(gap, 0)} runs per 100 balls</strong>. Hover the dots for names. ` +
+    `Strike rate is one of MOVI's own ingredients, so its leaders are partly picked for scoring fast. ` +
+    `At the standard settings, picking both players on half their innings and comparing them on the ` +
+    `other half cuts the gap from about 19 to about 4, too small to call.`;
 }
 
 /* ── Recognition (fixed at default thresholds) ──────────────────────── */

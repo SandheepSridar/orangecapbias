@@ -56,9 +56,10 @@ positions 4–7), 4+ matches to qualify. Outputs in `tables/middle_order_*.csv`.
   Sanjay Yadav (2022), Sunny Sandhu (2023).
 - **Shahrukh Khan is TNPL's AB de Villiers** — 3 MOVI titles. His 2024 season
   (z-consistency +3.30, death SR 251) is the index's best non-Yadav season.
-- **Strike rate:** the MOVI #1 out-struck the season's run leader in **7 of 9
-  seasons**, by an average of **+27 runs per 100 balls** (fig7) — larger than
-  the IPL's +19.
+- **Strike rate:** the MOVI #1 out-struck the season's run leader in **6 of 9
+  seasons** and was slower in two; in 2022 they were the same player. The average
+  gap is **+27 runs per 100 balls** (fig7) — larger than the IPL's +19. Strike rate
+  is part of MOVI, so leaders are partly picked for scoring fast.
 - **Recognition:** **7 of 9 MOVI #1s won no individual TNPL award** that
   season. The two exceptions are instructive: Sanjay Yadav 2022 won Player of
   the Series + Most Runs *because* he scored opener-volume runs from No. 4 —

@@ -650,7 +650,10 @@ elif tab == "G · Best Middle Order":
         f"Orange (left) = the season's Orange Cap winner; blue (right) = the best "
         f"middle-order batsman. In **{faster} of {len(dumb)}** seasons the middle-order "
         f"batsman struck faster — by an average of **{gap:.0f} runs per 100 balls**. "
-        "The two exceptions are themselves explosive openers (Gayle 2011, Suryavanshi 2026)."
+        "The two exceptions are themselves explosive openers (Gayle 2011, Suryavanshi 2026). "
+        "Strike rate is part of the index, so its leaders are partly picked for scoring "
+        "fast: when both players are picked on half their innings and compared on the "
+        "other half, the gap falls to about 4 and is not statistically significant."
     )
 
     st.info(

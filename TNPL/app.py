@@ -711,14 +711,16 @@ elif tab == "G · Best Middle Order":
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0))
     st.plotly_chart(fig_d, width="stretch")
 
-    faster = int((dumb["mo_sr"] > dumb["oc_sr"]).sum())
+    # a season led by the same player is not a win (rounding could make it look like one)
+    faster = int(((dumb["mo_sr"] > dumb["oc_sr"]) & (dumb["mo_name"] != dumb["oc_name"])).sum())
     gap = (dumb["mo_sr"] - dumb["oc_sr"]).mean()
     st.caption(
         f"Orange = the season's Most Runs winner; blue = the best middle-order batsman. "
         f"In **{faster} of {len(dumb)}** seasons the middle-order batsman struck faster — "
         f"by an average of **{gap:.0f} runs per 100 balls**. In 2022 the two dots nearly "
         "overlap because they are the same player: Sanjay Yadav won the Most Runs award "
-        "*from No. 4* and tops the index that season."
+        "*from No. 4* and tops the index that season. Strike rate is part of the index, "
+        "so its leaders are partly picked for scoring fast."
     )
 
     st.info(

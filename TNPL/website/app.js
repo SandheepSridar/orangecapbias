@@ -290,7 +290,8 @@ function renderDumbbell(best) {
   $("dumbbell-caption").innerHTML =
     `In <strong>${faster} of ${rows.length}</strong> seasons the best middle-order batsman ` +
     `struck faster than the season's leading run-scorer — by an average of ` +
-    `<strong>${fmt(gap, 0)} runs per 100 balls</strong>. Hover the dots for names.`;
+    `<strong>${fmt(gap, 0)} runs per 100 balls</strong>. Hover the dots for names. ` +
+    `Strike rate is one of MOVI's own ingredients, so its leaders are partly picked for scoring fast.`;
 }
 
 /* ── Recognition (fixed at default thresholds) ──────────────────────── */

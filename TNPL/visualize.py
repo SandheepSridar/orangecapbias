@@ -299,7 +299,8 @@ ax.set_title("TNPL: Who Struck Faster — Run Leader vs Best Middle Order?", pad
 ax.legend(fontsize=9, loc="lower right")
 ax.grid(axis="y", visible=False)
 
-faster = int((dumb["mo_sr"] > dumb["oc_sr"]).sum())
+# a season led by the same player is not a win (rounding could make it look like one)
+faster = int(((dumb["mo_sr"] > dumb["oc_sr"]) & (dumb["mo_name"] != dumb["oc_name"])).sum())
 gap = (dumb["mo_sr"] - dumb["oc_sr"]).mean()
 ax.text(0.03, 0.03,
         f"MOVI #1 struck faster in {faster} of {len(dumb)} seasons\n"

@@ -239,8 +239,10 @@ st.dataframe(rec_tbl, width="stretch", hide_index=True, height=430)
 st.caption(
     f"At the standard {DEFAULT_MIN_MATCHES}-match qualification, in **{unrec} of "
     f"{len(rec)}** seasons the best middle-order batsman won no individual IPL award "
-    "that season. Only Andre Russell (2015, 2019) was recognised — and through the "
-    "all-rounder MVP, not a batting award. (This panel is fixed at the standard "
+    "that season. The exceptions: Robin Uthappa (2010) and Glenn Maxwell (2017, tied) "
+    "hit the most sixes, and Andre Russell was MVP in 2015 and 2019, adding Super "
+    "Striker and most sixes in 2019. Awards checked: MVP, Emerging Player, Super "
+    "Striker, best catch, most sixes. (This panel is fixed at the standard "
     "threshold; 2026 awards provisional.)")
 st.divider()
 
@@ -276,7 +278,11 @@ gap = (dumb["mo_sr"] - dumb["oc_sr"]).mean()
 st.caption(
     f"Orange = the season's leading run-scorer; blue = the best middle-order "
     f"batsman. In **{faster} of {len(dumb)}** seasons the middle-order batsman "
-    f"struck faster, by an average of **{gap:.0f} runs per 100 balls**.")
+    f"struck faster, by an average of **{gap:.0f} runs per 100 balls**. "
+    "Strike rate is one of MOVI's own ingredients, so its leaders are partly picked "
+    "for scoring fast. At the standard settings, picking both players on half their "
+    "innings and comparing them on the other half cuts the gap from about 19 to "
+    "about 4, too small to call.")
 
 st.divider()
 st.caption("MOVI — Middle-Order Value Index · Data: Cricsheet IPL ball-by-ball (2008–2026).")
