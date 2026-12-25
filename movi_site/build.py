@@ -15,16 +15,30 @@ PAPER_URL = "movi_paper.pdf"   # the draft; change to the journal link and drop 
 ROOT, HERE = Path(__file__).resolve().parent.parent, Path(__file__).resolve().parent
 TAB, PUB = ROOT / "outputs/tables", HERE / "public"
 
-rank = pd.read_csv(TAB / "middle_order_index_all.csv")
-boot = pd.read_csv(TAB / "movi_bootstrap.csv").set_index("season")
-res = json.loads((TAB / "movi_robustness.json").read_text())
+# two-statistic MOVI, from src/movi_v2.py; teams come from the earlier table, which covers the same batters
+rank = pd.read_csv(TAB / "movi_v2_scores.csv").merge(pd.read_csv(TAB / "middle_order_index_all.csv")[["season", "batter", "team"]], on=["season", "batter"], validate="1:1")
+boot = pd.read_csv(TAB / "movi_v2_leaders.csv").set_index("season")
+res = json.loads((TAB / "movi_v2.json").read_text())
 rec = pd.read_csv(ROOT / "data/reference/movi_recognition.csv").set_index("season")["other_award"]
 bbb = pd.read_parquet(ROOT / "data/processed/ball_by_ball.parquet")
 # Punjab v Delhi, 8 May 2025: abandoned and replayed on 24 May, so not in the official records
 bbb = bbb[bbb["innings"].isin([1, 2]) & (bbb["match_id"] != "1473495")].reset_index(drop=True)
 
-lead = rank[rank["season_rank"] == 1].set_index("season")
-oc = pd.DataFrame(res["vs_orange_cap"]["table"]).set_index("season")
+bbb["ball"] = bbb["extras_type"] != "wide"
+bat = bbb.groupby(["season", "batter"]).agg(runs=("runs_batter", "sum"), balls=("ball", "sum")).reset_index()
+bat["sr"] = 100 * bat["runs"] / bat["balls"].clip(lower=1)
+
+# the scores table is rounded, so recompute both statistics in full: rounding twice can shift a printed score by 0.01
+rank = rank.drop(columns="sr").merge(bat[["season", "batter", "sr"]], on=["season", "batter"], validate="1:1")
+rank["rpi"] = rank["runs"] / rank["n"]
+for c in ("rpi", "sr"):
+    g = rank.groupby("season")[c]
+    rank["z_" + c] = (rank[c] - g.transform("mean")) / g.transform("std")
+rank["movi"] = (rank["z_rpi"] + rank["z_sr"]) / 2
+
+lead = rank[rank["rank"] == 1].set_index("season")
+oc = bat.sort_values(["runs", "sr"]).groupby("season").tail(1).set_index("season").sort_index().rename(columns={"batter": "oc", "sr": "oc_sr"})   # ties go to strike rate
+oc["movi"], oc["sr"], oc["oc_sr"] = lead["batter"], lead["sr"].round(1), oc["oc_sr"].round(1)
 
 # legal ball of the innings on which each position first faces (median over innings where it bats)
 legal = ~bbb["extras_type"].isin(["wide", "noball"])
@@ -36,7 +50,7 @@ names = {  # full names for the season leaders
     "RG Sharma": "Rohit Sharma", "A Symonds": "Andrew Symonds", "RV Uthappa": "Robin Uthappa", "MS Dhoni": "MS Dhoni",
     "AB de Villiers": "AB de Villiers", "DA Miller": "David Miller", "AD Russell": "Andre Russell",
     "KH Pandya": "Krunal Pandya", "GJ Maxwell": "Glenn Maxwell", "KD Karthik": "Dinesh Karthik",
-    "TH David": "Tim David", "H Klaasen": "Heinrich Klaasen", "T Stubbs": "Tristan Stubbs",
+    "TH David": "Tim David", "H Klaasen": "Heinrich Klaasen", "N Pooran": "Nicholas Pooran", "T Stubbs": "Tristan Stubbs",
     # Orange Cap winners
     "SE Marsh": "Shaun Marsh", "ML Hayden": "Matthew Hayden", "SR Tendulkar": "Sachin Tendulkar", "CH Gayle": "Chris Gayle",
     "MEK Hussey": "Michael Hussey", "DA Warner": "David Warner", "V Kohli": "Virat Kohli", "KS Williamson": "Kane Williamson",
@@ -46,8 +60,8 @@ esc = html.escape
 
 board = "".join(
     f'<tr data-season="{s}"><th scope="row">{s}</th><td class="who">{esc(names[r.batter])}<small>{esc(r.team)}</small></td>'
-    f'<td class="n">{r.runs}</td><td class="n">{r.sr:.1f}</td><td class="n score">{r["index"]:.2f}</td>'
-    f'<td class="aw">{esc(rec.get(s, "")) or "<span>None</span>"}{" <em>Provisional</em>" if s == lead.index.max() else ""}</td></tr>' for s, r in lead.iterrows())
+    f'<td class="n">{r.runs}</td><td class="n">{r.sr:.1f}</td><td class="n score">{r.movi:.2f}</td>'
+    f'<td class="aw">{esc(rec.get(s, "")) or "<span>None</span>"}</td></tr>' for s, r in lead.iterrows())
 
 LO, HI = 120, 240                       # strike-rate axis
 pc = lambda v: round(100 * (v - LO) / (HI - LO), 2)
@@ -61,42 +75,41 @@ sure = "".join(
     f'<i class="t3" style="width:{100 * r.p_top3:.1f}%"></i><i class="t1" style="width:{100 * r.p_top1:.1f}%"></i></span>'
     f'<span class="val">{100 * r.p_top1:.0f}%<small>{100 * r.p_top3:.0f}%</small></span></li>' for s, r in boot.iterrows())
 
-v, h = res["vs_orange_cap"], res["held_out"]
+v = res["vs_oc"]
 gx = lambda x: round(100 * (x + 20) / 60, 2)        # axis from -20 to +40
 sg = lambda x: f"{x:+.1f}".replace("-", "\u2212")
 gaps = "".join(
-    f'<li><span class="lab">{lab}<small>{sub}</small></span><span class="ci" aria-hidden="true"><u style="left:{gx(d["ci95"][0])}%;width:{gx(d["ci95"][1]) - gx(d["ci95"][0]):.2f}%"></u>'
-    f'<i style="left:{gx(d["mean_gap"])}%"></i></span><span class="val">{sg(d["mean_gap"])}<small>{sg(d["ci95"][0])} to {sg(d["ci95"][1])}</small></span></li>'
-    for lab, sub, d in [("Whole season", "Strike rate", v["sr"]), ("Whole season", "Adjusted for the over", v["over_adjusted_per100"]),
-                        ("Fair test", "Strike rate", h["sr"]), ("Fair test", "Adjusted for the over", h["rae100"])])
+    f'<li><span class="lab">{lab}<small>{sub}</small></span><span class="ci" aria-hidden="true"><u style="left:{gx(d["ci"][0])}%;width:{gx(d["ci"][1]) - gx(d["ci"][0]):.2f}%"></u>'
+    f'<i style="left:{gx(d["gap"])}%"></i></span><span class="val">{sg(d["gap"])}<small>{sg(d["ci"][0])} to {sg(d["ci"][1])}</small></span></li>'
+    for lab, sub, d in [("Whole season", "Strike rate", v["full sr"]), ("Whole season", "Adjusted for the over", v["full adj"]),
+                        ("Fair test", "Strike rate", v["held sr"]), ("Fair test", "Adjusted for the over", v["held adj"])])
 
-sens = [x["same_top"] for x in res["sensitivity"].values()]
-o, m = res["opportunity_openers"], res["opportunity_movi_pool"]
-best = lead["index"].idxmax()
+sens = [x["same"] for x in res["sens"].values()]
+o, m = res["opportunity"]["openers"], res["opportunity"]["pool"]     # median balls, powerplay share of runs
+best = lead["movi"].idxmax()
 T = {
     "seasons": len(lead), "first_season": lead.index.min(), "last_season": lead.index.max(),
     "matches": f"{bbb['match_id'].nunique():,}", "deliveries": f"{len(bbb):,}", "batter_seasons": len(rank),
     "arrive5": arrive[5], "left5": 121 - arrive[5],
-    "balls_open": f"{o['median_balls']:.0f}", "balls_mid": f"{m['median_balls']:.0f}",
-    "pp_open": f"{100 * o['powerplay_run_share']:.0f}", "pp_mid": f"{100 * m['powerplay_run_share']:.0f}",
+    "balls_open": f"{o[0]:.0f}", "balls_mid": f"{m[0]:.0f}",
+    "pp_open": f"{100 * o[1]:.0f}", "pp_mid": f"{100 * m[1]:.0f}",
     "no_award": len(lead) - len(rec), "best_name": names[lead.batter[best]], "best_season": best, "best_runs": lead.runs[best],
-    "best_sr": f"{lead.sr[best]:.1f}", "best_score": f"{lead['index'][best]:.2f}",
-    "p1": f"{100 * res['bootstrap']['p_top1']:.0f}", "p3": f"{100 * res['bootstrap']['p_top3']:.0f}",
-    "faster": v["sr"]["higher_in"], "gap": f"{v['sr']['mean_gap']}", "gap_fair": f"{h['sr']['mean_gap']}",
-    "faster_fair": h["sr"]["higher_in"], "sens_lo": min(sens), "sens_hi": max(sens), "sens_n": len(sens),
-    "split_half": f"{res['split_half']['movi']:.2f}", "max_oc_pos": res["max_oc_avg_pos"],
+    "best_sr": f"{lead.sr[best]:.1f}", "best_score": f"{lead['movi'][best]:.2f}",
+    "p1": f"{100 * res['boot']['p_top1'][0]:.0f}", "p3": f"{100 * res['boot']['p_top3'][0]:.0f}",
+    "faster": v["full sr"]["higher"], "gap": f"{v['full sr']['gap']}", "gap_fair": f"{v['held sr']['gap']}",
+    "faster_fair": v["held sr"]["higher"], "sens_lo": min(sens), "sens_hi": max(sens), "sens_n": len(sens),
+    "split_half": f"{res['split_half']['movi']:.2f}",
     "board": board, "speed": speed, "sure": sure, "gaps": gaps,
     "options": "".join(f'<option value="{s}">{s}</option>' for s in lead.index[::-1]),
-    "paper": (f'<a class="btn" href="{esc(PAPER_URL)}">Read the draft (PDF)</a><p class="note">Working draft, December 2026. Not yet peer reviewed. It still counts one abandoned 2025 match that this page now leaves out, so a few figures differ slightly.</p>' if PAPER_URL
+    "paper": (f'<a class="btn" href="{esc(PAPER_URL)}">Read the draft (PDF)</a><p class="note">Working draft, December 2026. Not yet peer reviewed.</p>' if PAPER_URL
               else '<p class="status">The paper is in preparation. It will be linked here when it is public.</p>'),
 }
 page = re.sub(r"\{\{(\w+)\}\}", lambda k: str(T[k[1]]), (HERE / "template.html").read_text())
 (PUB / "index.html").write_text(page)
 
-top = rank[rank["season_rank"] <= 8]
+top = rank[rank["rank"] <= 8]
 data = {"arrive": {int(p): int(b) for p, b in arrive.items() if p <= 7},
-        "seasons": {int(s): [[names.get(r.batter, r.batter), r.team, r.runs, r.innings, r.sr, r["index"],
-                              r.z_volume, r.z_efficiency, r.z_finishing, r.z_consistency]
-                             for _, r in g.sort_values("season_rank").iterrows()] for s, g in top.groupby("season")}}
+        "seasons": {int(s): [[names.get(r.batter, r.batter), r.team, r.runs, r.n, round(r.sr, 1), round(r.movi, 2), round(r.z_rpi, 2), round(r.z_sr, 2)]
+                             for _, r in g.sort_values("rank").iterrows()] for s, g in top.groupby("season")}}
 (PUB / "data.js").write_text("window.MOVI = " + json.dumps(data, separators=(",", ":")) + ";\n")
 print(f"Built {PUB / 'index.html'}; paper link: {PAPER_URL or 'not set'}")

@@ -73,7 +73,7 @@ q["pos"], q["sr"] = q.pw / q.deliv, 100 * q.runs / q.balls
 q["dsr"] = 100 * q.druns / q.dballs.where(q.dballs > 0)
 everyone = q
 q = q[q.pos.between(4, 7) & (q.innings >= 7)].copy()
-parts = ["mean", "sr", "dsr", "median"]
+parts = ["mean", "sr"]
 for c in parts:
     v = q[c].fillna(q.groupby("season")[c].transform("mean"))
     q["z" + c] = (v - v.groupby("season").transform("mean")) / v.groupby("season").transform("std")
@@ -99,9 +99,22 @@ for s, row in rows:
     check("leaders", f"{s} runs", int(c[1]), int(w.runs))
     check("leaders", f"{s} strike rate", num(c[2]), w.sr, .0501)
     check("leaders", f"{s} MOVI", num(c[3]), w.movi, .00501)
-    check("leaders", f"{s} award", strip(c[4]), ref.other_award.get(s, "None") + (" Provisional" if s == max(seasons) else ""))
+    check("leaders", f"{s} award", strip(c[4]), ref.other_award.get(s, "None"))
     if s in ref.index:
         check("leaders", f"{s} award row names the leader", ref.batter[s], w.batter)
+
+official = pd.read_csv(ROOT / "data/reference/ipl_official_awards.csv")
+won_any = {int(a.season) for a in official.itertuples() if surname(a.winner) == surname(top.batter[a.season])}
+check("leaders", "leaders with an official award", sorted(won_any), sorted(int(s) for s in ref.index))
+for s in ref.index:
+    kinds = {a.award for a in official[official.season == s].itertuples() if surname(a.winner) == surname(top.batter[s])}
+    shown = {{"MVP": "Most Valuable Player"}.get(x, x) for x in ref.other_award[s].split(" + ")}
+    check("leaders", f"{s} award names", sorted(shown), sorted(kinds))
+four = q.assign(four=sum(((q[c].fillna(q.groupby("season")[c].transform("mean")) - q.groupby("season")[c].transform("mean")) / q.groupby("season")[c].transform("std")) for c in ["mean", "sr", "dsr", "median"]))
+was = four.sort_values("four", ascending=False).groupby("season").head(1).set_index("season").batter
+check("leaders", "seasons where the older formula named someone else", sorted((s, surname(was[s]), surname(top.batter[s])) for s in top.index if was[s] != top.batter[s]), [(2018, "Karthik", "Russell"), (2024, "Stubbs", "Pooran")])
+change = re.search(r"The leader changed in 2018, from (.*?) to (.*?), and in 2024, from (.*?) to (.*?)\.", text)
+check("leaders", "change note", [surname(x) for x in change.groups()], ["Karthik", "Russell", "Stubbs", "Pooran"])
 
 # 4. Season explorer (data.js) --------------------------------------------------------------------
 js = json.loads((PUB / "data.js").read_text().removeprefix("window.MOVI = ").rstrip(";\n"))
@@ -140,8 +153,8 @@ for s, mn, ms, on, os_, ox, mx in pairs:
 gap = top.sr - cap.sr
 
 # 6. Certainty and fair test (simulation results: checked against the saved run) ----------------------
-res = json.loads((ROOT / "outputs/tables/movi_robustness.json").read_text())
-boot = pd.read_csv(ROOT / "outputs/tables/movi_bootstrap.csv").set_index("season")
+res = json.loads((ROOT / "outputs/tables/movi_v2.json").read_text())
+boot = pd.read_csv(ROOT / "outputs/tables/movi_v2_leaders.csv").set_index("season")
 sure = re.search(r'<section class="sure".*?</section>', page, re.S)[0]
 bars = re.findall(r'<b>(\d+)</b><span class="names">([^<]+)</span>.*?t3" style="width:([\d.]+)%.*?t1" style="width:([\d.]+)%.*?<span class="val">(\d+)%<small>(\d+)%', sure, re.S)
 check("certainty", "rows", len(bars), len(seasons))
@@ -152,40 +165,48 @@ for s, nm, w3, w1, p1, p3 in bars:
     for lab, got, exp, tol in [("first", p1, boot.p_top1[s], .501), ("top three", p3, boot.p_top3[s], .501), ("first bar", w1, boot.p_top1[s], .06), ("top three bar", w3, boot.p_top3[s], .06)]:
         check("certainty", f"{s} {lab}", float(got), 100 * exp, tol)
 gaps = re.findall(r'<li><span class="lab">.*?<u style="left:([\d.]+)%;width:([\d.]+)%"></u><i style="left:([\d.]+)%"></i></span><span class="val">([^<]+)<small>(\S+) to (\S+)</small>', page, re.S)
-wants = [res["vs_orange_cap"]["sr"], res["vs_orange_cap"]["over_adjusted_per100"], res["held_out"]["sr"], res["held_out"]["rae100"]]
+wants = [res["vs_oc"][k] for k in ("full sr", "full adj", "held sr", "held adj")]
 check("fair test", "rows", len(gaps), 4)
 for (l, w, x, mean, lo, hi), d in zip(gaps, wants):
-    check("fair test", "mean", num(mean), d["mean_gap"]); check("fair test", "low", num(lo), d["ci95"][0]); check("fair test", "high", num(hi), d["ci95"][1])
+    check("fair test", "mean", num(mean), d["gap"]); check("fair test", "low", num(lo), d["ci"][0]); check("fair test", "high", num(hi), d["ci"][1])
     check("fair test", "mark", .6 * float(x) - 20, num(mean), .02); check("fair test", "bar start", .6 * float(l) - 20, num(lo), .02)
     check("fair test", "bar end", .6 * (float(l) + float(w)) - 20, num(hi), .03)
 
 # 7. Every number in the prose -------------------------------------------------------------------------
 op, best = everyone[(everyone.pos <= 2) & (everyone.innings >= 7)], top.movi.idxmax()
-sens = [v["same_top"] for v in res["sensitivity"].values()]
+sens = [v["same"] for v in res["sens"].values()]
 b = top.loc[best]
 prose = [
     (r"In (\d+) seasons, no winner has averaged a batting position below number three", [19]),
     (r"Number (\d) first ball (\d+) balls left (\d+)", [5, js["arrive"]["5"], 121 - js["arrive"]["5"]]),
     (r"typical opener's season has (\d+) balls", [round(op.balls.median())]),
     (r"typical middle-order season has (\d+)", [round(q.balls.median())]),
-    (r"Openers make (\d+)% of their runs", [round(100 * res["opportunity_openers"]["powerplay_run_share"])]),
-    (r"batters make (\d+)% of theirs", [round(100 * res["opportunity_movi_pool"]["powerplay_run_share"])]),
+    (r"Openers make (\d+)% of their runs", [round(100 * res["opportunity"]["openers"][1])]),
+    (r"batters make (\d+)% of theirs", [round(100 * res["opportunity"]["pool"][1])]),
     (r"(\d+) of these (\d+) leaders won none", [19 - len(ref), 19]),
     (r"in (\d+): (\d+) runs at a strike rate of ([\d.]+)", [best, int(b.runs), round(b.sr, 1)]),
-    (r"replayed each season ([\d,]+) times", [int(re.search(r"^B = (\d+)", (ROOT / "src/movi_robustness.py").read_text(), re.M)[1])]),
+    (r"replayed each season ([\d,]+) times", [int(re.search(r"^SPLITS, B = \d+, (\d+)", (ROOT / "src/movi_v2.py").read_text(), re.M)[1])]),
     (r"first in (\d+)% of replays and in the top three in (\d+)%", [round(100 * boot.p_top1.mean()), round(100 * boot.p_top3.mean())]),
     (r"across (\d+) alternative definitions, the same player leads in (\d+) to (\d+) of the (\d+)", [len(sens), min(sens), max(sens), 19]),
     (r"correlation ([\d.]+)", [round(res["split_half"]["movi"], 2)]),
     (r"higher strike rate in (\d+) of (\d+) seasons, by ([\d.]+) runs", [int((gap > 0).sum()), 19, round(gap.mean(), 1)]),
-    (r"gap fell to ([\d.]+), and the middle-order leader was faster in only (\d+) of (\d+)", [res["held_out"]["sr"]["mean_gap"], res["held_out"]["sr"]["higher_in"], 19]),
+    (r"gap fell to ([\d.]+), and the middle-order leader was faster in (\d+) of (\d+)", [res["vs_oc"]["held sr"]["gap"], res["vs_oc"]["held sr"]["higher"], 19]),
     (r"([\d,]+) deliveries from ([\d,]+) IPL matches, (\d+) to (\d+), giving (\d+)", [n_balls, len(files), 2008, 2026, len(q)]),
 ]
 for pat, want in prose:
     m = re.search(pat, text)
     check("prose", pat[:45], [num(x) for x in m.groups()] if m else None, [float(x) for x in want])
+check("prose", "games finished is the largest change", min(res["sens"], key=lambda k: res["sens"][k]["same"]), "add games finished")
 check("prose", "highest scorer named", surname(re.search(r"highest score belongs to (.*?) in \d", text)[1]), surname(b.batter))
 cap_pos = max(everyone.loc[(s, cap.batter[s]), "pos"] for s in cap.index)
 check("prose", "no Orange Cap winner averages below number three", bool(cap_pos <= 3), True)
+
+import hashlib
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+check("prose", "linked paper is version 2", sha(PUB / "movi_paper.pdf"), sha(ROOT / "paper/movi_v2/movi_v2_paper.pdf"))
+title = re.search(r'<p class="title">(.*?)</p>', page)[1]
+check("prose", "paper title", title.split("?")[0] in re.sub(r"\\\\|\s+", " ", (ROOT / "paper/movi_v2/main.tex").read_text()), True)
+check("prose", "no four-statistic or shortlist wording", re.findall(r"(?i)shortlist|provisional|Finishing|Consistency", text), [])
 
 # 8. The page itself -------------------------------------------------------------------------------------
 check("page", "unfilled template fields", re.findall(r"\{\{|\bnan\b|undefined|None(?=%)", page), [])

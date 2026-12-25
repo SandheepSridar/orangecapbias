@@ -17,7 +17,7 @@ Object.keys(D.arrive).forEach(p => {
 showPosition(5);
 
 /* season explorer */
-const SKILLS = ["Volume", "Efficiency", "Finishing", "Consistency"], motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SKILLS = ["Runs", "Speed"], motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 const signed = v => (v < 0 ? "\u2212" : "+") + Math.abs(v).toFixed(2);
 function showPlayer(row, btn) {
   document.querySelectorAll("#top8 button").forEach(b => b.setAttribute("aria-pressed", b === btn));
