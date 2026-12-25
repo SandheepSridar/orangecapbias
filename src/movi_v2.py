@@ -179,7 +179,7 @@ mid = np.linspace(.4, .6, 401)[:, None]
 R["weights"]["stable_40_60"] = [int(s) for s, g in Q.groupby("season") if (g["batter"].to_numpy()[(mid * z(Q, "rpi")[g.index].to_numpy() + (1 - mid) * z(Q, "sr")[g.index].to_numpy()).argmax(1)] == base[s]).all()]
 
 # --- 4. resampling innings (pool held fixed) ---------------------------------------------
-STAT = ["movi", "four", "bk", "tg", "bk_nc", "tg_nc"]
+STAT = ["movi", "four", "bk", "tg", "bk_nc", "tg_nc", "et", "et_nc", "runs"]
 
 
 def resample(rng):
@@ -187,18 +187,18 @@ def resample(rng):
     for s, ds in P.groupby("season"):
         names, M = [], []
         for b, g in ds.groupby("batter"):
-            a = g[["runs", "balls", "druns", "dballs", "out", "runs_no", "no"]].to_numpy(float)[rng.integers(0, len(g), (B, len(g)))]
-            r, bl, dr, db, o, rn, no = a.sum(1).T
+            a = g[["runs", "balls", "druns", "dballs", "out", "runs_no", "no", "adj", "adj_no"]].to_numpy(float)[rng.integers(0, len(g), (B, len(g)))]
+            r, bl, dr, db, o, rn, no, ad, an = a.sum(1).T
             n, med = a.shape[1], np.median(a[..., 0], axis=1)
             with np.errstate(divide="ignore", invalid="ignore"):
                 sr, dsr = 100 * r / np.maximum(bl, 1), np.where(db > 0, 100 * dr / db, np.nan)
-            e = (r - rn + (2.1 - .005 * rn / np.maximum(no, 1)) * rn) / n
-            M.append([r / n, sr, dsr, med, np.sqrt(r / np.maximum(o, 1) * sr), e * np.sqrt(sr), np.sqrt(r / n * sr), r / n * np.sqrt(sr)])
+            e, et = [(x - y + (2.1 - .005 * y / np.maximum(no, 1)) * y) / n for x, y in ((r, rn), (ad, an))]
+            M.append([r / n, sr, dsr, med, np.sqrt(r / np.maximum(o, 1) * sr), e * np.sqrt(sr), np.sqrt(r / n * sr), r / n * np.sqrt(sr), et, ad / n, r])
             names.append(b)
         M = np.array(M).transpose(1, 2, 0)                              # statistic x resample x batter
         M[2] = np.where(np.isnan(M[2]), np.nanmean(M[2], axis=1, keepdims=True), M[2])
         Z = (M[:4] - M[:4].mean(2, keepdims=True)) / M[:4].std(2, ddof=1, keepdims=True)
-        V = {"movi": Z[:2].mean(0), "four": Z.mean(0), "bk": M[4], "tg": M[5], "bk_nc": M[6], "tg_nc": M[7]}
+        V = {"movi": Z[:2].mean(0), "four": Z.mean(0), "bk": M[4], "tg": M[5], "bk_nc": M[6], "tg_nc": M[7], "et": M[8], "et_nc": M[9], "runs": M[10]}
         q = Q[Q["season"] == s]
         for c, v in V.items():
             own[c].append((v.argmax(1) == names.index(top(q, c)[s])).mean())
@@ -209,7 +209,7 @@ def resample(rng):
         lo, hi = np.percentile(V["movi"][:, j], [2.5, 97.5])
         rows.append(dict(season=int(s), batter=base[s], movi=q["movi"].max(), ci_lo=lo, ci_hi=hi, p_top1=p1[j], p_top3=(rk[:, j] <= 3).mean(), p_top5=(rk[:, j] <= 5).mean(),
                          list3=p1[pub <= 3].sum(), list5=p1[pub <= 5].sum(), challenger=names[ru], p_challenger=p1[ru]))
-    return pd.DataFrame(rows), {c: round(float(np.mean(v)), 3) for c, v in own.items()}
+    return pd.DataFrame(rows), {c: round(float(np.mean(v)), 5) for c, v in own.items()}
 
 
 boot, own = resample(np.random.default_rng(2026))
