@@ -21,12 +21,13 @@ OUT = Path("outputs/tables")
 KEY = ["season", "batter"]
 TWO, FOUR = ["rpi", "sr"], ["rpi", "sr", "dsr", "med"]
 SPLITS, B = 500, 2000
+VOID = "1473495"      # Punjab v Delhi, 8 May 2025: abandoned and replayed on 24 May, so not in the official records
 
 
 # --- innings ---------------------------------------------------------------------
 def load():
     b = pd.read_parquet("data/processed/ball_by_ball.parquet")
-    b = b[b["innings"].isin([1, 2])].copy()
+    b = b[b["innings"].isin([1, 2]) & (b["match_id"] != VOID)].copy()
     b["balls"] = (b["extras_type"] != "wide").astype(int)
     b["dballs"] = b["balls"] * (b["phase"] == "death")
     b["druns"] = b["runs_batter"] * b["dballs"]

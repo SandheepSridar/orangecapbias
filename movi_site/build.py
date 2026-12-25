@@ -20,7 +20,8 @@ boot = pd.read_csv(TAB / "movi_bootstrap.csv").set_index("season")
 res = json.loads((TAB / "movi_robustness.json").read_text())
 rec = pd.read_csv(ROOT / "data/reference/movi_recognition.csv").set_index("season")["other_award"]
 bbb = pd.read_parquet(ROOT / "data/processed/ball_by_ball.parquet")
-bbb = bbb[bbb["innings"].isin([1, 2])].reset_index(drop=True)
+# Punjab v Delhi, 8 May 2025: abandoned and replayed on 24 May, so not in the official records
+bbb = bbb[bbb["innings"].isin([1, 2]) & (bbb["match_id"] != "1473495")].reset_index(drop=True)
 
 lead = rank[rank["season_rank"] == 1].set_index("season")
 oc = pd.DataFrame(res["vs_orange_cap"]["table"]).set_index("season")
@@ -86,7 +87,7 @@ T = {
     "split_half": f"{res['split_half']['movi']:.2f}", "max_oc_pos": res["max_oc_avg_pos"],
     "board": board, "speed": speed, "sure": sure, "gaps": gaps,
     "options": "".join(f'<option value="{s}">{s}</option>' for s in lead.index[::-1]),
-    "paper": (f'<a class="btn" href="{esc(PAPER_URL)}">Read the draft (PDF)</a><p class="note">Working draft, December 2026. Not yet peer reviewed.</p>' if PAPER_URL
+    "paper": (f'<a class="btn" href="{esc(PAPER_URL)}">Read the draft (PDF)</a><p class="note">Working draft, December 2026. Not yet peer reviewed. It still counts one abandoned 2025 match that this page now leaves out, so a few figures differ slightly.</p>' if PAPER_URL
               else '<p class="status">The paper is in preparation. It will be linked here when it is public.</p>'),
 }
 page = re.sub(r"\{\{(\w+)\}\}", lambda k: str(T[k[1]]), (HERE / "template.html").read_text())

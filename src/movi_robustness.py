@@ -45,7 +45,8 @@ def innings_table(bbb):
         pos=("batting_position", "first"), deliveries=("runs_batter", "size")).reset_index()
 
 
-inn = innings_table(pd.read_parquet("data/processed/ball_by_ball.parquet"))
+# Punjab v Delhi, 8 May 2025: abandoned and replayed on 24 May, so not in the official records
+inn = innings_table(pd.read_parquet("data/processed/ball_by_ball.parquet").query("match_id != '1473495'"))
 
 
 def season_table(d):

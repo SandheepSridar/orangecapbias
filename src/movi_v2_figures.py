@@ -24,7 +24,7 @@ def save(fig, name):
 
 # 1. opportunity: balls faced against batting position, Orange Cap winners marked
 b = pd.read_parquet("data/processed/ball_by_ball.parquet")
-b = b[b["innings"].isin([1, 2])]
+b = b[b["innings"].isin([1, 2]) & (b["match_id"] != "1473495")]      # abandoned and replayed; see movi_v2.py
 b = b.assign(balls=b["extras_type"] != "wide")
 K = ["season", "batter"]
 i = b.groupby(K + ["match_id"]).agg(runs=("runs_batter", "sum"), balls=("balls", "sum"), pos=("batting_position", "first"), n=("balls", "size")).reset_index()

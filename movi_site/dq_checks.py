@@ -25,7 +25,8 @@ def check(group, label, got, want, tol=0.0):
 
 
 # 1. Raw data ----------------------------------------------------------------------------------
-files = sorted((ROOT / "data/raw/ipl_json").glob("*.json"))
+# 1473495 (Punjab v Delhi, 8 May 2025) was abandoned and replayed, so it is not in the official records
+files = sorted(f for f in (ROOT / "data/raw/ipl_json").glob("*.json") if f.stem != "1473495")
 bi, firsts, innings_balls, n_balls, sums_bad, over_bad = [], defaultdict(list), [], 0, 0, 0
 seasons = Counter()
 for f in files:
