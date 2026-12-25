@@ -1,0 +1,816 @@
+{
+ "n": 525,
+ "innings": 5779,
+ "pool_sizes": [
+  20.0,
+  27.0,
+  37.0
+ ],
+ "deliveries": 295557,
+ "matches": 1243,
+ "leaders_run_rank": [
+  13.0,
+  5.0,
+  51.0
+ ],
+ "leaders_before_five": 13,
+ "leader_innings": [
+  8,
+  15
+ ],
+ "corr": {
+  "rpi-sr": 0.41,
+  "rpi-med": 0.86,
+  "sr-dsr": 0.65,
+  "fin_rate-rpi": 0.0,
+  "fin_rate-sr": 0.16,
+  "rpi-dsr": 0.4,
+  "sr-med": 0.32
+ },
+ "opportunity": {
+  "openers": [
+   280.0,
+   0.563
+  ],
+  "pool": [
+   144.0,
+   0.06
+  ]
+ },
+ "oc_pos": [
+  1.0,
+  2.9
+ ],
+ "not_outs": {
+  "share": 0.273,
+  "in_wins": 0.655,
+  "finished": 0.178,
+  "finished_under_6_balls": 0.218
+ },
+ "pos_rho": {
+  "movi": -0.25,
+  "four": -0.3,
+  "fin3": -0.12
+ },
+ "awards": {
+  "led_sixes": [
+   2010,
+   2017,
+   2019
+  ],
+  "super_striker_rule": [
+   2013,
+   2015,
+   2016,
+   2019
+  ]
+ },
+ "all_batters": {
+  "n": 1229,
+  "mid_share": 0.427,
+  "movi": [
+   "2015 AD Russell",
+   "2019 AD Russell",
+   "2020 KA Pollard",
+   "2022 TH David"
+  ],
+  "four": [
+   "2019 AD Russell"
+  ],
+  "bk": [
+   "2012 JP Duminy",
+   "2013 DA Miller",
+   "2014 MS Dhoni",
+   "2018 MS Dhoni",
+   "2019 AD Russell",
+   "2020 KA Pollard",
+   "2021 RA Jadeja",
+   "2022 KD Karthik",
+   "2025 TH David"
+  ],
+  "tg": [],
+  "et": [],
+  "bk_nc": [],
+  "tg_nc": [],
+  "et_nc": [],
+  "runs": []
+ },
+ "sens": {
+  "pos 3.5-7": {
+   "same": 13,
+   "rho": 0.9962,
+   "changed": [
+    "2008: RG Sharma -> YK Pathan",
+    "2009: A Symonds -> DR Smith",
+    "2012: AB de Villiers -> CL White",
+    "2018: AD Russell -> RR Pant",
+    "2025: H Klaasen -> SA Yadav",
+    "2026: H Klaasen -> RM Patidar"
+   ],
+   "n": 603
+  },
+  "pos 3.75-7": {
+   "same": 15,
+   "rho": 0.99792,
+   "changed": [
+    "2008: RG Sharma -> YK Pathan",
+    "2009: A Symonds -> DR Smith",
+    "2018: AD Russell -> RR Pant",
+    "2026: H Klaasen -> RM Patidar"
+   ],
+   "n": 571
+  },
+  "pos 4-6": {
+   "same": 18,
+   "rho": 0.99718,
+   "changed": [
+    "2018: AD Russell -> MS Dhoni"
+   ],
+   "n": 422
+  },
+  "pos over innings": {
+   "same": 19,
+   "rho": 0.99869,
+   "changed": [],
+   "n": 557
+  },
+  "min 5": {
+   "same": 17,
+   "rho": 0.99698,
+   "changed": [
+    "2025: H Klaasen -> D Brevis",
+    "2026: H Klaasen -> VR Iyer"
+   ],
+   "n": 634
+  },
+  "min 8": {
+   "same": 18,
+   "rho": 0.99839,
+   "changed": [
+    "2009: A Symonds -> DR Smith"
+   ],
+   "n": 458
+  },
+  "min 10": {
+   "same": 16,
+   "rho": 0.99104,
+   "changed": [
+    "2009: A Symonds -> LRPL Taylor",
+    "2016: KH Pandya -> YK Pathan",
+    "2022: TH David -> LS Livingstone"
+   ],
+   "n": 359
+  },
+  "league only": {
+   "same": 16,
+   "rho": 0.97843,
+   "changed": [
+    "2009: A Symonds -> DR Smith",
+    "2018: AD Russell -> MS Dhoni",
+    "2020: AB de Villiers -> KA Pollard"
+   ],
+   "n": 495
+  },
+  "ignore short": {
+   "same": 13,
+   "rho": 0.92747,
+   "changed": [
+    "2014: AB de Villiers -> YK Pathan",
+    "2016: KH Pandya -> AD Russell",
+    "2017: GJ Maxwell -> RR Pant",
+    "2020: AB de Villiers -> KA Pollard",
+    "2022: TH David -> LS Livingstone",
+    "2024: N Pooran -> T Stubbs"
+   ],
+   "n": 367
+  },
+  "require 7 long": {
+   "same": 18,
+   "rho": 0.99375,
+   "changed": [
+    "2016: KH Pandya -> AD Russell"
+   ],
+   "n": 368
+  },
+  "four statistics": {
+   "same": 17,
+   "rho": 0.93913,
+   "changed": [
+    "2018: AD Russell -> KD Karthik",
+    "2024: N Pooran -> T Stubbs"
+   ]
+  },
+  "over-adjusted speed": {
+   "same": 18,
+   "rho": 0.97062,
+   "changed": [
+    "2022: TH David -> LS Livingstone"
+   ]
+  },
+  "median volume": {
+   "same": 15,
+   "rho": 0.92868,
+   "changed": [
+    "2009: A Symonds -> DR Smith",
+    "2010: RV Uthappa -> KA Pollard",
+    "2012: AB de Villiers -> SPD Smith",
+    "2018: AD Russell -> KD Karthik"
+   ]
+  },
+  "add games finished": {
+   "same": 10,
+   "rho": 0.83501,
+   "changed": [
+    "2008: RG Sharma -> JA Morkel",
+    "2009: A Symonds -> KD Karthik",
+    "2014: AB de Villiers -> MS Dhoni",
+    "2016: KH Pandya -> YK Pathan",
+    "2017: GJ Maxwell -> HH Pandya",
+    "2018: AD Russell -> MS Dhoni",
+    "2020: AB de Villiers -> KA Pollard",
+    "2021: GJ Maxwell -> SO Hetmyer",
+    "2025: H Klaasen -> TH David"
+   ]
+  }
+ },
+ "short_share": 0.239,
+ "weights": {
+  "mean": 0.722,
+  "by_season": {
+   "2008": 0.714,
+   "2009": 0.505,
+   "2010": 0.488,
+   "2011": 1.0,
+   "2012": 0.83,
+   "2013": 1.0,
+   "2014": 0.838,
+   "2015": 0.963,
+   "2016": 1.0,
+   "2017": 0.519,
+   "2018": 0.339,
+   "2019": 1.0,
+   "2020": 0.54,
+   "2021": 0.683,
+   "2022": 0.539,
+   "2023": 1.0,
+   "2024": 0.252,
+   "2025": 0.812,
+   "2026": 0.703
+  },
+  "stable_40_60": [
+   2008,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2019,
+   2021,
+   2023,
+   2025,
+   2026
+  ]
+ },
+ "boot": {
+  "p_top1": [
+   0.436,
+   0.228,
+   0.808
+  ],
+  "p_top3": [
+   0.746,
+   0.554,
+   0.974
+  ],
+  "p_top5": [
+   0.864,
+   0.736,
+   0.996
+  ],
+  "list3": [
+   0.733,
+   0.484,
+   0.941
+  ],
+  "list5": [
+   0.836,
+   0.651,
+   0.969
+  ],
+  "half_or_more": [
+   2011,
+   2013,
+   2015,
+   2019,
+   2021,
+   2023,
+   2025
+  ],
+  "challenger_ahead": [
+   "2009: DR Smith 0.40 v A Symonds 0.36",
+   "2017: RR Pant 0.28 v GJ Maxwell 0.23"
+  ]
+ },
+ "own_first": {
+  "movi": 0.436,
+  "four": 0.414,
+  "bk": 0.32,
+  "tg": 0.342,
+  "bk_nc": 0.445,
+  "tg_nc": 0.441
+ },
+ "split_half": {
+  "movi": 0.12303,
+  "four": 0.13111,
+  "adj2": 0.17244,
+  "runs": 0.54044,
+  "rpi": 0.25699,
+  "sr": 0.11036,
+  "dsr": 0.02996,
+  "med": 0.19233,
+  "fin_rate": 0.05193,
+  "rae": 0.1281,
+  "bk": 0.0702,
+  "tg": 0.1485,
+  "et": 0.1442,
+  "bk_nc": 0.18324,
+  "tg_nc": 0.21721,
+  "et_nc": 0.2165
+ },
+ "split_half_ci": [
+  0.054,
+  0.188
+ ],
+ "spearman_brown": 0.219,
+ "year_to_year": {
+  "n": 278,
+  "movi": 0.16194,
+  "four": 0.16473,
+  "adj2": 0.21149,
+  "runs": 0.33127,
+  "rpi": 0.32093,
+  "sr": 0.19603,
+  "dsr": 0.08571,
+  "med": 0.15778,
+  "fin_rate": 0.09304,
+  "rae": 0.1588,
+  "bk": 0.11292,
+  "tg": 0.22268,
+  "et": 0.1849,
+  "bk_nc": 0.20132,
+  "tg_nc": 0.25455,
+  "et_nc": 0.24547
+ },
+ "held_out": {
+  "movi": 0.47,
+  "four": 0.41,
+  "runs": 0.22,
+  "bk": -0.08,
+  "tg": 0.1,
+  "et": 0.07,
+  "bk_nc": 0.44,
+  "tg_nc": 0.37,
+  "et_nc": 0.36
+ },
+ "held_out_diff": {
+  "four": [
+   0.06,
+   -0.04,
+   0.16
+  ],
+  "runs": [
+   0.25,
+   -0.05,
+   0.56
+  ],
+  "bk": [
+   0.56,
+   0.3,
+   0.82
+  ],
+  "tg": [
+   0.37,
+   0.2,
+   0.55
+  ],
+  "et": [
+   0.4,
+   0.19,
+   0.6
+  ],
+  "bk_nc": [
+   0.03,
+   -0.04,
+   0.1
+  ],
+  "tg_nc": [
+   0.1,
+   -0.03,
+   0.24
+  ],
+  "et_nc": [
+   0.11,
+   -0.05,
+   0.27
+  ]
+ },
+ "pom_held_out": {
+  "movi": {
+   "top5": 0.055,
+   "rest": 0.042,
+   "diff_ci": [
+    -0.004,
+    0.03
+   ],
+   "seasons_higher": 11
+  },
+  "runs": {
+   "top5": 0.056,
+   "rest": 0.041,
+   "diff_ci": [
+    -0.004,
+    0.035
+   ],
+   "seasons_higher": 9
+  },
+  "four": {
+   "top5": 0.053,
+   "rest": 0.042,
+   "diff_ci": [
+    -0.004,
+    0.026
+   ],
+   "seasons_higher": 11
+  }
+ },
+ "pom_full": {
+  "leader": 0.129,
+  "top5": 0.082,
+  "rest": 0.034
+ },
+ "top_order": {
+  "n": 605,
+  "split_half": 0.189
+ },
+ "vs_oc": {
+  "full sr": {
+   "gap": 20.0,
+   "ci": [
+    4.7,
+    35.4
+   ],
+   "higher": 17,
+   "p": 0.005,
+   "holm": 0.021
+  },
+  "full adj": {
+   "gap": 8.6,
+   "ci": [
+    -5.3,
+    22.6
+   ],
+   "higher": 14,
+   "p": 0.055,
+   "holm": 0.164
+  },
+  "held sr": {
+   "gap": 5.6,
+   "ci": [
+    -4.1,
+    15.3
+   ],
+   "higher": 13,
+   "p": 0.241,
+   "holm": 0.241
+  },
+  "held adj": {
+   "gap": -6.6,
+   "ci": [
+    -15.2,
+    2.0
+   ],
+   "higher": 8,
+   "p": 0.113,
+   "holm": 0.227
+  },
+  "balls": [
+   249.0,
+   479.0
+  ],
+  "pool_median_faster": 1,
+  "pairs": [
+   [
+    2008,
+    "SE Marsh",
+    139.7,
+    "RG Sharma",
+    148.0
+   ],
+   [
+    2009,
+    "ML Hayden",
+    144.8,
+    "A Symonds",
+    150.0
+   ],
+   [
+    2010,
+    "SR Tendulkar",
+    132.6,
+    "RV Uthappa",
+    171.6
+   ],
+   [
+    2011,
+    "CH Gayle",
+    183.1,
+    "MS Dhoni",
+    158.7
+   ],
+   [
+    2012,
+    "CH Gayle",
+    160.7,
+    "AB de Villiers",
+    161.1
+   ],
+   [
+    2013,
+    "MEK Hussey",
+    129.5,
+    "DA Miller",
+    164.6
+   ],
+   [
+    2014,
+    "RV Uthappa",
+    137.8,
+    "AB de Villiers",
+    158.6
+   ],
+   [
+    2015,
+    "DA Warner",
+    156.5,
+    "AD Russell",
+    192.9
+   ],
+   [
+    2016,
+    "V Kohli",
+    152.0,
+    "KH Pandya",
+    191.1
+   ],
+   [
+    2017,
+    "DA Warner",
+    141.8,
+    "GJ Maxwell",
+    173.2
+   ],
+   [
+    2018,
+    "KS Williamson",
+    142.4,
+    "AD Russell",
+    184.8
+   ],
+   [
+    2019,
+    "DA Warner",
+    143.9,
+    "AD Russell",
+    204.8
+   ],
+   [
+    2020,
+    "KL Rahul",
+    129.3,
+    "AB de Villiers",
+    158.7
+   ],
+   [
+    2021,
+    "RD Gaikwad",
+    136.3,
+    "GJ Maxwell",
+    144.1
+   ],
+   [
+    2022,
+    "JC Buttler",
+    149.1,
+    "TH David",
+    216.3
+   ],
+   [
+    2023,
+    "Shubman Gill",
+    157.8,
+    "H Klaasen",
+    177.1
+   ],
+   [
+    2024,
+    "V Kohli",
+    154.7,
+    "N Pooran",
+    178.2
+   ],
+   [
+    2025,
+    "B Sai Sudharsan",
+    156.2,
+    "H Klaasen",
+    172.7
+   ],
+   [
+    2026,
+    "V Suryavanshi",
+    237.3,
+    "H Klaasen",
+    160.0
+   ]
+  ]
+ },
+ "published": {
+  "bk": {
+   "same": 6,
+   "rho": 0.84734,
+   "changed": [
+    "2008: RG Sharma -> MS Dhoni",
+    "2010: RV Uthappa -> AC Voges",
+    "2012: AB de Villiers -> JP Duminy",
+    "2014: AB de Villiers -> MS Dhoni",
+    "2016: KH Pandya -> CH Morris",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> MS Dhoni",
+    "2020: AB de Villiers -> KA Pollard",
+    "2021: GJ Maxwell -> RA Jadeja",
+    "2022: TH David -> KD Karthik",
+    "2023: H Klaasen -> RK Singh",
+    "2025: H Klaasen -> TH David",
+    "2026: H Klaasen -> RA Jadeja"
+   ]
+  },
+  "bk25": {
+   "same": 2,
+   "rho": 0.77555,
+   "changed": [
+    "2008: RG Sharma -> MS Dhoni",
+    "2009: A Symonds -> MS Dhoni",
+    "2010: RV Uthappa -> AC Voges",
+    "2011: MS Dhoni -> MK Tiwary",
+    "2012: AB de Villiers -> JP Duminy",
+    "2014: AB de Villiers -> MS Dhoni",
+    "2015: AD Russell -> YK Pathan",
+    "2016: KH Pandya -> YK Pathan",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> MS Dhoni",
+    "2019: AD Russell -> MS Dhoni",
+    "2020: AB de Villiers -> KA Pollard",
+    "2021: GJ Maxwell -> RA Jadeja",
+    "2022: TH David -> DA Miller",
+    "2023: H Klaasen -> RK Singh",
+    "2025: H Klaasen -> TH David",
+    "2026: H Klaasen -> RA Jadeja"
+   ]
+  },
+  "bk75": {
+   "same": 9,
+   "rho": 0.92371,
+   "changed": [
+    "2009: A Symonds -> WP Saha",
+    "2012: AB de Villiers -> JP Duminy",
+    "2014: AB de Villiers -> MS Dhoni",
+    "2016: KH Pandya -> CH Morris",
+    "2018: AD Russell -> MS Dhoni",
+    "2020: AB de Villiers -> KA Pollard",
+    "2021: GJ Maxwell -> RA Jadeja",
+    "2024: N Pooran -> T Stubbs",
+    "2025: H Klaasen -> TH David",
+    "2026: H Klaasen -> TH David"
+   ]
+  },
+  "tg": {
+   "same": 12,
+   "rho": 0.84482,
+   "changed": [
+    "2008: RG Sharma -> MS Dhoni",
+    "2010: RV Uthappa -> PD Collingwood",
+    "2014: AB de Villiers -> JP Duminy",
+    "2016: KH Pandya -> CH Morris",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> MS Dhoni",
+    "2022: TH David -> DA Miller"
+   ]
+  },
+  "et": {
+   "same": 10,
+   "rho": 0.82702,
+   "changed": [
+    "2008: RG Sharma -> MS Dhoni",
+    "2010: RV Uthappa -> PD Collingwood",
+    "2014: AB de Villiers -> JP Duminy",
+    "2016: KH Pandya -> CH Morris",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> MS Dhoni",
+    "2022: TH David -> DA Miller",
+    "2023: H Klaasen -> RK Singh",
+    "2026: H Klaasen -> RK Singh"
+   ]
+  },
+  "bk_nc": {
+   "same": 16,
+   "rho": 0.92952,
+   "changed": [
+    "2017: GJ Maxwell -> RR Pant",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> LS Livingstone"
+   ]
+  },
+  "tg_nc": {
+   "same": 15,
+   "rho": 0.88001,
+   "changed": [
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> LS Livingstone",
+    "2024: N Pooran -> R Parag"
+   ]
+  },
+  "et_nc": {
+   "same": 14,
+   "rho": 0.87108,
+   "changed": [
+    "2012: AB de Villiers -> JP Duminy",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> LS Livingstone",
+    "2024: N Pooran -> R Parag"
+   ]
+  },
+  "runs": {
+   "same": 6,
+   "rho": 0.71798,
+   "changed": [
+    "2008: RG Sharma -> MS Dhoni",
+    "2009: A Symonds -> RG Sharma",
+    "2010: RV Uthappa -> A Symonds",
+    "2012: AB de Villiers -> DJ Hussey",
+    "2013: DA Miller -> RG Sharma",
+    "2014: AB de Villiers -> DA Miller",
+    "2015: AD Russell -> KA Pollard",
+    "2016: KH Pandya -> YK Pathan",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> DA Miller",
+    "2023: H Klaasen -> RK Singh",
+    "2024: N Pooran -> R Parag"
+   ]
+  },
+  "rpi": {
+   "same": 12,
+   "rho": 0.80527,
+   "changed": [
+    "2010: RV Uthappa -> PD Collingwood",
+    "2012: AB de Villiers -> JP Duminy",
+    "2015: AD Russell -> KA Pollard",
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> DJ Hooda",
+    "2024: N Pooran -> R Parag"
+   ]
+  },
+  "sr": {
+   "same": 9,
+   "rho": 0.82746,
+   "changed": [
+    "2008: RG Sharma -> Shahid Afridi",
+    "2009: A Symonds -> WP Saha",
+    "2010: RV Uthappa -> KA Pollard",
+    "2014: AB de Villiers -> YK Pathan",
+    "2018: AD Russell -> K Gowtham",
+    "2020: AB de Villiers -> KA Pollard",
+    "2021: GJ Maxwell -> SO Hetmyer",
+    "2024: N Pooran -> T Stubbs",
+    "2025: H Klaasen -> MP Stoinis",
+    "2026: H Klaasen -> Shashank Singh"
+   ]
+  },
+  "rae": {
+   "same": 14,
+   "rho": 0.79352,
+   "changed": [
+    "2008: RG Sharma -> Yuvraj Singh",
+    "2009: A Symonds -> DR Smith",
+    "2022: TH David -> LS Livingstone",
+    "2024: N Pooran -> T Stubbs",
+    "2026: H Klaasen -> TH David"
+   ]
+  }
+ }
+}

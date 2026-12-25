@@ -5,7 +5,8 @@ Rebuilds MOVI from ball_by_ball.parquet (must match middle_order_index.py), then
 tests: component redundancy, sensitivity to weights / thresholds / definitions,
 bootstrap uncertainty of the #1 rank, split-half and year-to-year reliability,
 agreement with simpler metrics, strike-rate comparison with the run leader (also
-on held-out innings), and alternative designs.
+on held-out innings), alternative designs, a minimum-balls rule, and published
+batting measures.
 
 Writes outputs/tables/movi_robustness.json and movi_bootstrap.csv.
 
@@ -332,6 +333,105 @@ for nm, d, q in [("ignore_short", long, ignore), ("require_7_long", inn, require
     c = compare(q)
     res["min_balls"][nm] = {"n": len(q), "same_top": c["same_top"], "changed": c["changed"], "p_top1": p_first(d, q),
                             "split_half": reliability(d, q[KEY], rng3, {"movi": COMPS})["movi"]}
+
+# 10. overlapping components and published batting measures ------------------------
+# Do the overlapping components distort
+# equal weights, and does MOVI add anything to measures that already exist?
+rng4 = np.random.default_rng(10)
+ones, C4 = np.ones(4), C.to_numpy()
+themes = Q[KEY].assign(many=(Q["z_mean_rpi"] + Q["z_median_rpi"]) / 2, fast=(Q["z_sr"] + Q["z_death_sr"]) / 2)
+mv_w = np.linalg.solve(C4, ones) / (ones @ np.linalg.solve(C4, ones))   # discounts overlap
+pc_w = np.abs(np.linalg.eigh(C4)[1][:, -1])
+ov = {f"{a} + {b}": compare(score(pool(T), [a, b])) for a in ("mean_rpi", "median_rpi") for b in ("sr", "death_sr")}
+ov["two themes"] = compare(score(themes, ["many", "fast"]))
+ov["min-variance weights"] = compare(score(pool(T), w=mv_w)) | {"weights": mv_w.round(3).tolist()}
+ov["first principal component"] = compare(score(pool(T), w=pc_w / pc_w.sum())) | {"weights": (pc_w / pc_w.sum()).round(3).tolist()}
+res["overlap"] = ov
+
+# Barr & Kantor (2004): AVE^(1-a) SR^a. Lemmer: TG = e26 (SR/GSR)^.5 (2008, series rate as
+# revised in 2011) and ET (2011) = e26 of runs scaled by (match SR / all players' match SR)^.5
+inn["out"] = [(str(m), b) in outs for m, b in zip(inn["match_id"], inn["batter"])]
+mt = inn.groupby("match_id")[["runs", "balls"]].transform("sum")
+inn["adj"] = inn["runs"] * np.sqrt((inn["runs"] / inn["balls"].clip(lower=1)) / (mt["runs"] / mt["balls"]))
+gsr = 100 * inn.groupby("season")["runs"].sum() / inn.groupby("season")["balls"].sum()
+
+
+SUMS = ["n", "runs", "balls", "out", "no", "runs_no", "adj", "adj_no"]
+inn["n"], inn["no"] = 1, ~inn["out"]
+inn["runs_no"], inn["adj_no"] = inn["runs"] * inn["no"], inn["adj"] * inn["no"]
+
+
+def measures(a, season):                     # a: SUMS over a batter's innings, on the last axis
+    n, r, b, o, no, rno, t, tno = np.moveaxis(np.asarray(a, float), -1, 0)
+    sr = 100 * r / np.maximum(b, 1)
+    ave = r / np.maximum(o, 1)                        # never out: counted as out once
+    e26 = lambda tot, unb: (tot - unb + (2.1 - .005 * unb / np.maximum(no, 1)) * unb) / n    # Lemmer (2008)
+    rate = np.sqrt(sr / np.asarray(gsr.loc[season]))
+    return {"bk50": np.sqrt(ave * sr), "bk25": ave ** .75 * sr ** .25, "bk75": ave ** .25 * sr ** .75,
+            "tg": e26(r, rno) * rate, "et": e26(t, tno),
+            "bk50_no_credit": np.sqrt(r / n * sr), "tg_no_credit": r / n * rate, "et_no_credit": t / n}
+
+
+def published(d):
+    g = d.groupby(KEY)[SUMS].sum()
+    return g[["out"]].rename(columns={"out": "outs"}).assign(**measures(g.to_numpy(), g.index.get_level_values("season"))).reset_index()
+
+
+pt = inn[(inn["season"] == 2009) & inn["batter"].isin(["MK Pandey", "AB de Villiers", "KC Sangakkara", "YK Pathan"])]
+assert np.allclose(published(pt).set_index("batter")["et"].loc[["MK Pandey", "AB de Villiers", "KC Sangakkara", "YK Pathan"]],
+                   [69.92, 55.60, 32.11, 26.24], atol=.02)      # Lemmer (2011), Table 1
+PUB = ["bk50", "bk25", "bk75", "tg", "et", "bk50_no_credit", "tg_no_credit", "et_no_credit"]
+HELD = ["movi", "bk50", "tg", "et", "runs", "bk50_no_credit", "tg_no_credit", "et_no_credit"]
+mine = inn.merge(Q[KEY], on=KEY)
+P = Q.merge(published(mine), on=KEY)
+pr = {c: [] for c in ["movi"] + PUB}
+held = []
+for i in range(500):
+    h = halve(mine, rng4)
+    t = [score(season_table(mine[h == k])).merge(published(mine[h == k]), on=KEY) for k in (0, 1)]
+    m = t[0].merge(t[1], on=KEY, suffixes=("_a", "_b"))
+    for c in pr:
+        pr[c].append(wcorr(m, c + "_a", c + "_b", "season")[0])
+    # season leader picked on one half, scored on the other against the same pool
+    v = t[1].assign(rae_inn=t[1]["rae"] / t[1]["innings"]).set_index(KEY)
+    cols = ["mean_rpi", "sr", "death_sr", "rae_inn"]
+    v = v[cols].groupby("season").transform(z)
+    for c in HELD:
+        held.append(v.loc[list(zip(top(t[0], c).index, top(t[0], c)))].reset_index().assign(by=c, i=i))
+held = pd.concat(held).groupby(["by", "season"])[cols].mean()
+py = P.assign(season=P["season"] + 1).merge(P, on=KEY, suffixes=("_a", "_b"))
+
+
+def p_first_pub(c):                          # as section 3, for a published measure
+    lead, out = top(P, c), []
+    for s, ds in mine.groupby("season"):
+        names, V = zip(*[(b, measures(g[SUMS].to_numpy(float)[rng4.integers(0, len(g), (B, len(g)))].sum(1), s)[c]) for b, g in ds.groupby("batter")])
+        out.append((np.stack(V, 1).argmax(1) == names.index(lead[s])).mean())
+    return round(float(np.mean(out)), 3)
+
+
+Pr = lambda a, b: round(float(P.groupby("season").apply(lambda g: stats.spearmanr(g[a], g[b], nan_policy="omit")[0], include_groups=False).mean()), 4)
+P["rae_inn"] = P["rae"] / P["innings"]
+res["published"] = {"never_out": int((P["outs"] == 0).sum())}
+for c in ["movi"] + PUB:
+    t = top(P, c)
+    res["published"][c] = {"same_top": int((t == base).sum()), "rho": Pr("movi", c), "changed": [f"{s}: {t[s]}" for s in base.index if t[s] != base[s]],
+                           "split_half": round(float(np.mean(pr[c])), 3), "year_to_year": round(float(wcorr(py, c + "_a", c + "_b", "season")[0]), 4),
+                           "rho_with": {k: Pr(c, k) for k in ["avg_pos", "death_sr", "rae_inn", "sr", "mean_rpi"]}}
+for c in [c for c in HELD if c not in ("movi", "runs")]:
+    res["published"][c]["p_top1"] = p_first_pub(c)
+res["published"]["held_out_z"] = {c: held.loc[c].mean().round(2).to_dict() for c in HELD}
+d = {(c, k): held.loc["movi"][k] - held.loc[c][k] for c in HELD[1:] for k in cols}
+res["published"]["held_out_movi_minus"] = {f"{c} {k}": {"mean": round(float(x.mean()), 2), "ci95": [round(float(y), 2) for y in stats.t.interval(.95, 18, x.mean(), stats.sem(x))]} for (c, k), x in d.items()}
+# the same measures over every batter with 7+ innings: does the middle order ever lead?
+A = published(inn.merge(T.loc[T["innings"] >= 7, KEY], on=KEY)).merge(T[KEY + ["avg_pos"]], on=KEY)
+mid = pd.MultiIndex.from_frame(A[KEY]).isin(pd.MultiIndex.from_frame(Q[KEY]))
+res["published"]["all_batters"] = {}
+for c in ["bk50", "tg", "et"]:
+    rk = A.groupby("season")[c].rank(ascending=False, method="min")
+    res["published"]["all_batters"][c] = {"mid_leads": [f"{s} {b}" for s, b in A.loc[(rk == 1) & mid, KEY].to_numpy()],
+                                         "best_mid_rank_median": float(rk[mid].groupby(A["season"]).min().median()), "mid_in_top10": round(float(mid[rk <= 10].mean()), 3)}
+res["published"]["all_batters"]["mid_share"] = round(float(mid.mean()), 3)
 
 (OUT / "movi_robustness.json").write_text(json.dumps(res, indent=1))
 print(json.dumps({k: v for k, v in res.items()}, indent=None))
