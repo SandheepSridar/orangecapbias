@@ -83,6 +83,17 @@ button,.btn,.nav a,select{white-space:nowrap}
 .skills{margin:0;display:grid;gap:var(--s5);align-content:center}.skills div{display:grid;grid-template-columns:9rem 1fr;gap:var(--s4);align-items:baseline}
 .skills dt{font:700 var(--t2)/1 var(--disp)}.skills dd{margin:0}
 
+/* formula and worked example */
+.work{margin-top:var(--band)}.work h2{margin-bottom:var(--s5)}.work h3{margin-top:var(--s6)}
+.formulas{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s7);margin-bottom:var(--s5)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font:600 var(--t2)/1.2 var(--disp);margin:0;max-width:none}
+.frac{display:inline-grid;text-align:center}.frac span+span{border-top:2px solid currentColor;margin-top:var(--s1);padding-top:var(--s1)}
+.steps{width:calc(100% + 2*var(--s3));max-width:44rem;margin:var(--s5) calc(-1*var(--s3))}.steps th,.steps td{padding:.55rem var(--s3);text-align:right;font-weight:500}
+.steps th:first-child{text-align:left;border-radius:var(--r1) 0 0 var(--r1)}.steps td:last-child{border-radius:0 var(--r1) var(--r1) 0}
+.steps thead th{font-size:var(--small);line-height:1.3;color:var(--soft);vertical-align:bottom}
+.steps tbody tr:nth-child(odd){background:var(--tint)}.steps tbody tr:last-child{background:var(--tint-2)}.steps tbody tr:last-child>*{font-weight:600}
+.work .total{margin-bottom:var(--s5)}.total b{font-size:var(--t3)}
+
 /* scoreboard */
 .honours,.sure{background:var(--page-2)}
 .board{background:var(--board);color:var(--gilt);padding:var(--s4) clamp(.5rem,2vw,1.5rem) var(--s5);margin-top:1.75rem;border-radius:var(--r2);box-shadow:var(--lift)}
@@ -141,5 +152,5 @@ footer{background:var(--turf-deep);color:var(--chalk-2);padding:var(--s5) 0}
 .skills div{grid-template-columns:7rem 1fr}.nav nav a:nth-child(2){display:none}}
 @media(max-width:30rem){.score{gap:var(--s1) .9rem;font-size:1.1rem;justify-content:space-between}.score b{font-size:2.1rem;margin-left:.2rem}.picker{justify-content:space-between;gap:0}.picker button{width:2.4rem;height:2.4rem}}
 /* very large text on a small screen: stack instead of wrapping or scrolling sideways */
-@media(max-width:18rem){.btn{padding-inline:.6rem}#top8 small span{display:block}#top8 button{grid-template-columns:1fr}#parts li{grid-template-columns:1fr auto}#parts .d{grid-column:1/-1;grid-row:2}.rows li{grid-template-columns:2.8rem 1fr}.rows .bar,.rows .val{grid-column:1/-1;grid-row:auto}.key span,.score span{white-space:normal}.gaps li,.skills div{grid-template-columns:1fr}.gaps .ci{grid-row:auto}.val{text-align:left}.board tr{grid-template-columns:auto 1fr auto}.board th:nth-child(2),.board .who{grid-column:2/-1}.board th:nth-child(4),.board td:nth-child(4){grid-column:2}}
+@media(max-width:18rem){.steps tr{display:grid;grid-template-columns:1fr 1fr}.steps th:first-child{grid-column:1/-1}.steps thead th:first-child{display:none}.steps th,.steps td{padding-block:var(--s1)}.formula{font-size:var(--t1)}.frac{max-width:100%}.btn{padding-inline:.6rem}#top8 small span{display:block}#top8 button{grid-template-columns:1fr}#parts li{grid-template-columns:1fr auto}#parts .d{grid-column:1/-1;grid-row:2}.rows li{grid-template-columns:2.8rem 1fr}.rows .bar,.rows .val{grid-column:1/-1;grid-row:auto}.key span,.score span{white-space:normal}.gaps li,.skills div{grid-template-columns:1fr}.gaps .ci{grid-row:auto}.val{text-align:left}.board tr{grid-template-columns:auto 1fr auto}.board th:nth-child(2),.board .who{grid-column:2/-1}.board th:nth-child(4),.board td:nth-child(4){grid-column:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

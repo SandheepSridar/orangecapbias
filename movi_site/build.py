@@ -84,6 +84,18 @@ gaps = "".join(
     for lab, sub, d in [("Whole season", "Strike rate", v["full sr"]), ("Whole season", "Adjusted for the over", v["full adj"]),
                         ("Fair test", "Strike rate", v["held sr"]), ("Fair test", "Adjusted for the over", v["held adj"])])
 
+# worked example: the latest season's leader
+xs, x = lead.index.max(), lead.loc[lead.index.max()]
+xp = rank[rank["season"] == xs]
+xr, xz = xp[["rpi", "sr"]].rank(ascending=False).loc[xp["rank"] == 1].iloc[0].astype(int), (x["z_rpi"], x["z_sr"])
+nth = lambda n: {1: "first", 2: "second", 3: "third"}.get(n) or f"{n}" + ("th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th"))
+ex_steps = "".join(f'<tr><th scope="row">{lab}</th>' + "".join(f"<td>{t}</td>" for t in cells) + "</tr>" for lab, cells in [
+    (names[x.batter].split()[-1], [f"{x[c]:.2f}" for c in ("rpi", "sr")]),
+    ("Middle-order average", [f"{xp[c].mean():.2f}" for c in ("rpi", "sr")]),
+    ("Difference", [f"{x[c] - xp[c].mean():+.2f}".replace("-", "\u2212") for c in ("rpi", "sr")]),
+    ("Standard deviation", [f"{xp[c].std():.2f}" for c in ("rpi", "sr")]),
+    ("Score", [f"{z:.2f}".replace("-", "\u2212") for z in xz])])
+
 sens = [x["same"] for x in res["sens"].values()]
 o, m = res["opportunity"]["openers"], res["opportunity"]["pool"]     # median balls, powerplay share of runs
 best = lead["movi"].idxmax()
@@ -98,6 +110,9 @@ T = {
     "p1": f"{100 * res['boot']['p_top1'][0]:.0f}", "p3": f"{100 * res['boot']['p_top3'][0]:.0f}",
     "faster": v["full sr"]["higher"], "gap": f"{v['full sr']['gap']}", "gap_fair": f"{v['held sr']['gap']}",
     "faster_fair": v["held sr"]["higher"], "sens_lo": min(sens), "sens_hi": max(sens), "sens_n": len(sens),
+    "ex_name": names[x.batter], "ex_last": names[x.batter].split()[-1], "ex_season": xs, "ex_runs": x.runs, "ex_inns": x.n, "ex_pool": len(xp),
+    "ex_balls": bat.set_index(["season", "batter"]).balls[xs, x.batter], "ex_steps": ex_steps, "ex_rr": nth(xr.rpi), "ex_rs": nth(xr.sr),
+    "ex_zr": f"{xz[0]:.2f}", "ex_zs": f"{xz[1]:.2f}", "ex_movi": f"{x.movi:.2f}",
     "split_half": f"{res['split_half']['movi']:.2f}",
     "board": board, "speed": speed, "sure": sure, "gaps": gaps,
     "options": "".join(f'<option value="{s}">{s}</option>' for s in lead.index[::-1]),

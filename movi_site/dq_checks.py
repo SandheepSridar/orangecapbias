@@ -208,6 +208,31 @@ title = re.search(r'<p class="title">(.*?)</p>', page)[1]
 check("prose", "paper title", title.split("?")[0] in re.sub(r"\\\\|\s+", " ", (ROOT / "paper/movi_v2/main.tex").read_text()), True)
 check("prose", "no four-statistic or shortlist wording", re.findall(r"(?i)shortlist|provisional|Finishing|Consistency", text), [])
 
+# worked example, from the raw files, and again as a reader with a calculator would do it
+work = re.search(r'<div class="wrap work".*?</section>', page, re.S)[0]
+wt, last = strip(work), max(seasons)
+pool = q[q.season == last]
+k = top.loc[last]
+check("example", "player and season", re.search(r"Example: (.*?), (\d+) ", wt).groups()[1:] + (surname(re.search(r"Example: (.*?),", wt)[1]),), (str(last), surname(k.batter)))
+check("example", "runs, innings, balls, pool", [int(v) for v in re.search(r"made (\d+) runs in (\d+) innings, from (\d+) balls\. That season (\d+) middle", wt).groups()], [int(k.runs), int(k.innings), int(k.balls), len(pool)])
+steps = [[num(c) for c in re.findall(r"<td>(.*?)</td>", r)] for r in re.findall(r"<tr>(.*?)</tr>", work) if "<td>" in r]
+check("example", "steps", len(steps), 5)
+shown = [num(v) for v in re.search(r"MOVI = ([\d.]+) \+ ([\d.]+) 2 = ([\d.]+)", wt).groups()]
+for j, c in enumerate(parts):
+    avg, sd = pool[c].mean(), pool[c].std()
+    for lab, got, exp in zip(("batter", "average", "difference", "deviation", "score"), [r[j] for r in steps], (k[c], avg, k[c] - avg, sd, (k[c] - avg) / sd)):
+        check("example", f"{c} {lab}", got, exp, .00501)
+    v = [r[j] for r in steps]
+    check("example", f"{c} by calculator", [round(v[0] - v[1], 2), round(v[2] / v[3], 2)], [v[2], v[4]])
+    check("example", f"{c} score in formula", shown[j], v[4])
+check("example", "total by calculator", round(sum(shown[:2]) / 2, 2), shown[2])
+check("example", "total from raw data", shown[2], k.movi, .00501)
+check("example", "total on leaderboard", shown[2], num(re.findall(r'<td class="n score">([^<]+)', page)[-1]))
+place = lambda s: 1 if s == "first" else int(re.match(r"\d+", s)[0])
+rk = re.search(r"ranked (\w+) of the (\d+) for runs per innings and (\w+) for strike rate", wt).groups()
+check("example", "ranks", [place(rk[0]), int(rk[1]), place(rk[2])], [int((pool["mean"] > k["mean"] + 1e-9).sum()) + 1, len(pool), int((pool.sr > k.sr + 1e-9).sum()) + 1])
+check("example", "lead came mainly from runs", bool(k.zmean > k.zsr), True)
+
 # 8. The page itself -------------------------------------------------------------------------------------
 check("page", "unfilled template fields", re.findall(r"\{\{|\bnan\b|undefined|None(?=%)", page), [])
 ids = re.findall(r'\bid="([^"]+)"', page)

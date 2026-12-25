@@ -69,6 +69,22 @@
       <div><dt>MOVI</dt><dd>The average of the two, each measured against that season's middle-order average, with nothing extra for staying not out</dd></div>
     </dl>
   </div>
+  <div class="wrap work" id="formula">
+    <h2>How the score is worked out</h2>
+    <div class="formulas">
+      <p class="formula" role="math" aria-label="Each statistic's score equals the batter's figure minus the middle-order average, divided by the standard deviation">Score = <span class="frac"><span>batter &minus; middle-order average</span><span>standard deviation</span></span></p>
+      <p class="formula" role="math" aria-label="MOVI equals the runs score plus the speed score, divided by two">MOVI = <span class="frac"><span>runs score + speed score</span><span>2</span></span></p>
+    </div>
+    <p>The standard deviation is the typical distance between a batter and the average. Dividing by it puts runs and speed on the same scale, so each counts equally.</p>
+    <h3>Example: Heinrich Klaasen, 2026</h3>
+    <p>Klaasen made 624 runs in 15 innings, from 390 balls. That season 34 middle-order batters qualified, and the averages below include all of them.</p>
+    <table class="steps">
+      <thead><tr><th scope="col">Step</th><th scope="col">Runs per innings</th><th scope="col">Strike rate</th></tr></thead>
+      <tbody><tr><th scope="row">Klaasen</th><td>41.60</td><td>160.00</td></tr><tr><th scope="row">Middle-order average</th><td>20.59</td><td>151.83</td></tr><tr><th scope="row">Difference</th><td>+21.01</td><td>+8.17</td></tr><tr><th scope="row">Standard deviation</th><td>6.56</td><td>20.66</td></tr><tr><th scope="row">Score</th><td>3.20</td><td>0.40</td></tr></tbody>
+    </table>
+    <p class="formula total">MOVI = <span class="frac"><span>3.20 + 0.40</span><span>2</span></span> = <b>1.80</b></p>
+    <p>Klaasen ranked first of the 34 for runs per innings and 11th for strike rate, so the lead came mainly from runs. A score of zero would be an average middle-order season.</p>
+  </div>
 </section>
 
 <section class="honours" id="board">
