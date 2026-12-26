@@ -1,0 +1,134 @@
+{
+ "single": {
+  "ranks": {
+   "same": 12,
+   "rho": 0.97631,
+   "changed": [
+    "2009: A Symonds -> DR Smith",
+    "2017: GJ Maxwell -> RR Pant",
+    "2018: AD Russell -> AD Russell = KD Karthik = MS Dhoni",
+    "2020: AB de Villiers -> AB de Villiers = KA Pollard",
+    "2021: GJ Maxwell -> AD Russell",
+    "2022: TH David -> LS Livingstone",
+    "2024: N Pooran -> N Pooran = T Stubbs"
+   ]
+  },
+  "min-max": {
+   "same": 18,
+   "rho": 0.99421,
+   "changed": [
+    "2017: GJ Maxwell -> RR Pant"
+   ]
+  },
+  "median and IQR": {
+   "same": 17,
+   "rho": 0.9908,
+   "changed": [
+    "2009: A Symonds -> DR Smith",
+    "2020: AB de Villiers -> KA Pollard"
+   ]
+  },
+  "ratio to mean": {
+   "same": 15,
+   "rho": 0.9427,
+   "changed": [
+    "2017: GJ Maxwell -> MK Pandey",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> LS Livingstone",
+    "2024: N Pooran -> R Parag"
+   ]
+  },
+  "product": {
+   "same": 16,
+   "rho": 0.92952,
+   "changed": [
+    "2017: GJ Maxwell -> RR Pant",
+    "2018: AD Russell -> KD Karthik",
+    "2022: TH David -> LS Livingstone"
+   ]
+  },
+  "lower z-score": {
+   "same": 14,
+   "rho": 0.8818,
+   "changed": [
+    "2009: A Symonds -> DR Smith",
+    "2017: GJ Maxwell -> RR Pant",
+    "2021: GJ Maxwell -> AD Russell",
+    "2022: TH David -> LS Livingstone",
+    "2026: H Klaasen -> D Ferreira"
+   ]
+  }
+ },
+ "grid": {
+  "definitions": 864,
+  "same_mean": 13.15,
+  "same_median": 13.0,
+  "same_range": [
+   7,
+   19
+  ],
+  "at_least_10": 0.959,
+  "at_least_13": 0.63,
+  "ties": 207,
+  "season_share": {
+   "2008": 0.634,
+   "2009": 0.291,
+   "2010": 0.998,
+   "2011": 0.963,
+   "2012": 0.667,
+   "2013": 1.0,
+   "2014": 0.997,
+   "2015": 0.986,
+   "2016": 0.748,
+   "2017": 0.375,
+   "2018": 0.057,
+   "2019": 1.0,
+   "2020": 0.762,
+   "2021": 0.898,
+   "2022": 0.284,
+   "2023": 0.883,
+   "2024": 0.485,
+   "2025": 0.528,
+   "2026": 0.596
+  },
+  "most_often_first": {
+   "2009": "DR Smith (0.42)",
+   "2018": "RR Pant (0.65)",
+   "2022": "LS Livingstone (0.63)"
+  },
+  "by_option": {
+   "lo": {
+    "3.5": 11.52,
+    "3.75": 13.44,
+    "4.0": 14.48
+   },
+   "hi": {
+    "6": 13.4,
+    "7": 12.9
+   },
+   "min": {
+    "5": 13.12,
+    "7": 13.71,
+    "8": 13.76,
+    "10": 12.0
+   },
+   "games": {
+    "all": 13.08,
+    "league": 13.22
+   },
+   "scale": {
+    "median and IQR": 13.73,
+    "min-max": 13.5,
+    "product": 13.32,
+    "ranks": 11.53,
+    "ratio to mean": 13.18,
+    "z-scores": 13.63
+   },
+   "w": {
+    "0.4": 12.6,
+    "0.5": 13.5,
+    "0.6": 13.34
+   }
+  }
+ }
+}
