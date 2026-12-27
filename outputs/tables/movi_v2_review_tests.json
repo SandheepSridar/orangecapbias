@@ -1,0 +1,344 @@
+{
+ "batters": {
+  "all": 1229,
+  "before_4": 605,
+  "pool": 525,
+  "after_7": 99
+ },
+ "2008-2022": {
+  "seasons": 15,
+  "batter_seasons": 392,
+  "pool_share": 0.426,
+  "median_balls": 143.0,
+  "median_innings": 11.0,
+  "mean_rpi": 18.3,
+  "mean_sr": 132.5,
+  "split_half": 0.149,
+  "split_half_ci": [
+   0.073,
+   0.228
+  ],
+  "leader_first": 0.44,
+  "not_out_share": 0.251,
+  "not_out_model": {
+   "n": 3192,
+   "matches": 905,
+   "not_outs": 802,
+   "raw_win": [
+    0.396,
+    0.512
+   ],
+   "win_gap": -0.0129,
+   "win_ci": [
+    -0.0568,
+    0.0323
+   ],
+   "p": 0.5725,
+   "ten_runs": 0.1081,
+   "total_gap": -3.33,
+   "total_ci": [
+    -4.93,
+    -1.73
+   ],
+   "total_p": 0.0
+  }
+ },
+ "2023-2026": {
+  "seasons": 4,
+  "batter_seasons": 133,
+  "pool_share": 0.43,
+  "median_balls": 146.0,
+  "median_innings": 11.0,
+  "mean_rpi": 20.8,
+  "mean_sr": 150.9,
+  "split_half": 0.036,
+  "split_half_ci": [
+   -0.104,
+   0.159
+  ],
+  "leader_first": 0.421,
+  "not_out_share": 0.231,
+  "not_out_model": {
+   "n": 1013,
+   "matches": 282,
+   "not_outs": 234,
+   "raw_win": [
+    0.409,
+    0.59
+   ],
+   "win_gap": 0.0158,
+   "win_ci": [
+    -0.0567,
+    0.0899
+   ],
+   "p": 0.6745,
+   "ten_runs": 0.1356,
+   "total_gap": -2.49,
+   "total_ci": [
+    -5.66,
+    0.69
+   ],
+   "total_p": 0.1246
+  }
+ },
+ "split_half_all": 0.12,
+ "period_interaction": {
+  "coef": 0.197,
+  "ci": [
+   -0.175,
+   0.57
+  ],
+  "p": 0.299
+ },
+ "arrival": {
+  "before over 16": {
+   "n": 2887,
+   "matches": 1103,
+   "not_outs": 418,
+   "raw_win": [
+    0.369,
+    0.493
+   ],
+   "win_gap": -0.0094,
+   "win_ci": [
+    -0.0601,
+    0.044
+   ],
+   "p": 0.7267,
+   "ten_runs": 0.1143,
+   "total_gap": -5.72,
+   "total_ci": [
+    -8.18,
+    -3.26
+   ],
+   "total_p": 0.0
+  },
+  "from over 16": {
+   "n": 1318,
+   "matches": 805,
+   "not_outs": 618,
+   "raw_win": [
+    0.507,
+    0.555
+   ],
+   "win_gap": 0.0256,
+   "win_ci": [
+    -0.0346,
+    0.0849
+   ],
+   "p": 0.4041,
+   "ten_runs": 0.1192,
+   "total_gap": 2.4,
+   "total_ci": [
+    1.22,
+    3.58
+   ],
+   "total_p": 0.0001
+  }
+ },
+ "dismissal_stage": {
+  "early": {
+   "n": 1329,
+   "gap_v_not_out": -0.0249,
+   "ci": [
+    -0.0861,
+    0.039
+   ],
+   "p": 0.441
+  },
+  "late": {
+   "n": 1840,
+   "gap_v_not_out": 0.0045,
+   "ci": [
+    -0.034,
+    0.0437
+   ],
+   "p": 0.82
+  }
+ },
+ "role": {
+  "upper": {
+   "n": 316,
+   "sizes": [
+    11.0,
+    16.0,
+    25.0
+   ],
+   "same_as_movi": 16,
+   "leaders": {
+    "2008": [
+     "RG Sharma",
+     1
+    ],
+    "2009": [
+     "A Symonds",
+     1
+    ],
+    "2010": [
+     "RV Uthappa",
+     1
+    ],
+    "2011": [
+     "MS Dhoni",
+     1
+    ],
+    "2012": [
+     "AB de Villiers",
+     1
+    ],
+    "2013": [
+     "DA Miller",
+     1
+    ],
+    "2014": [
+     "AB de Villiers",
+     1
+    ],
+    "2015": [
+     "AD Russell",
+     1
+    ],
+    "2016": [
+     "KH Pandya",
+     1
+    ],
+    "2017": [
+     "RR Pant",
+     2
+    ],
+    "2018": [
+     "MS Dhoni",
+     2
+    ],
+    "2019": [
+     "AD Russell",
+     1
+    ],
+    "2020": [
+     "AB de Villiers",
+     1
+    ],
+    "2021": [
+     "GJ Maxwell",
+     1
+    ],
+    "2022": [
+     "LS Livingstone",
+     2
+    ],
+    "2023": [
+     "H Klaasen",
+     1
+    ],
+    "2024": [
+     "N Pooran",
+     1
+    ],
+    "2025": [
+     "H Klaasen",
+     1
+    ],
+    "2026": [
+     "H Klaasen",
+     1
+    ]
+   }
+  },
+  "lower": {
+   "n": 209,
+   "sizes": [
+    5.0,
+    11.0,
+    21.0
+   ],
+   "same_as_movi": 2,
+   "leaders": {
+    "2008": [
+     "KD Karthik",
+     13
+    ],
+    "2009": [
+     "AM Nayar",
+     13
+    ],
+    "2010": [
+     "KA Pollard",
+     2
+    ],
+    "2011": [
+     "JA Morkel",
+     17
+    ],
+    "2012": [
+     "KA Pollard",
+     8
+    ],
+    "2013": [
+     "BJ Hodge",
+     10
+    ],
+    "2014": [
+     "SPD Smith",
+     9
+    ],
+    "2015": [
+     "HH Pandya",
+     5
+    ],
+    "2016": [
+     "CH Morris",
+     2
+    ],
+    "2017": [
+     "KH Pandya",
+     12
+    ],
+    "2018": [
+     "AD Russell",
+     1
+    ],
+    "2019": [
+     "HH Pandya",
+     2
+    ],
+    "2020": [
+     "KA Pollard",
+     2
+    ],
+    "2021": [
+     "SO Hetmyer",
+     2
+    ],
+    "2022": [
+     "TH David",
+     1
+    ],
+    "2023": [
+     "N Pooran",
+     4
+    ],
+    "2024": [
+     "KD Karthik",
+     5
+    ],
+    "2025": [
+     "JM Sharma",
+     2
+    ],
+    "2026": [
+     "D Ferreira",
+     2
+    ]
+   }
+  },
+  "position_removed": {
+   "same": 17,
+   "changed": [
+    "2009: A Symonds -> DR Smith",
+    "2010: RV Uthappa -> KA Pollard"
+   ],
+   "rho": 0.931,
+   "leaders_before_five": 12
+  }
+ }
+}

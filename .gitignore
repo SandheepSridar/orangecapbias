@@ -44,3 +44,10 @@ ipl_dbt/target/
 ipl_dbt/logs/
 ipl_dbt/dbt_packages/
 
+
+# private paper notes
+raw_materials/
+working_notes.md
+paper/movi/reading_notes.md
+paper/movi_ijssc/
+paper/MOVI Cricket Paper Critique.pdf

@@ -1,0 +1,1264 @@
+\begin{thebibliography}{}
+
+\bibitem [\protect \citeauthoryear {%
+Akhtar%
+, Scarf%
+\BCBL {}\ \BBA {} Rasool%
+}{%
+Akhtar%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+Akhtar2015}
+\APACinsertmetastar {%
+Akhtar2015}%
+\begin{APACrefauthors}%
+Akhtar, S.%
+, Scarf, P.%
+\BCBL {}\ \BBA {} Rasool, Z.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Rating players in test match cricket} {Rating players in
+  test match cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Operational Research
+  Society}{66}{4}{684--695}.
+\newblock
+\begin{APACrefDOI} \doi{10.1057/jors.2014.30} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Andrews%
+, Kitagawa%
+\BCBL {}\ \BBA {} McCloskey%
+}{%
+Andrews%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+Andrews2024}
+\APACinsertmetastar {%
+Andrews2024}%
+\begin{APACrefauthors}%
+Andrews, I.%
+, Kitagawa, T.%
+\BCBL {}\ \BBA {} McCloskey, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Inference on winners} {Inference on winners}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The Quarterly Journal of Economics}{139}{1}{305--358}.
+\newblock
+\begin{APACrefDOI} \doi{10.1093/qje/qjad043} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Ayub%
+\ \protect \BOthers {.}}{%
+Ayub%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+Ayub2023}
+\APACinsertmetastar {%
+Ayub2023}%
+\begin{APACrefauthors}%
+Ayub, M\BPBI S.%
+, Ullah, N.%
+, Ali, S.%
+, Khan, I\BPBI U.%
+, Awais, M\BPBI M.%
+, Khan, M\BPBI A.%
+\BCBL {}\ \BBA {} Faizullah, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{CAMP}: {A} context-aware cricket players performance
+  metric} {{CAMP}: {A} context-aware cricket players performance
+  metric}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Operational Research
+  Society}{75}{6}{1140--1156}.
+\newblock
+\begin{APACrefDOI} \doi{10.1080/01605682.2023.2237530} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Bandyopadhyay%
+}{%
+Bandyopadhyay%
+}{%
+{\protect \APACyear {2026}}%
+}]{%
+Bandyopadhyay2026}
+\APACinsertmetastar {%
+Bandyopadhyay2026}%
+\begin{APACrefauthors}%
+Bandyopadhyay, R.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Context-adjusted player evaluation for {Twenty20} cricket.}
+  {Context-adjusted player evaluation for {Twenty20} cricket.}
+\newblock
+\APAChowpublished {arXiv preprint arXiv:2608.18020}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Barr%
+\ \BBA {} Kantor%
+}{%
+Barr%
+\ \BBA {} Kantor%
+}{%
+{\protect \APACyear {2004}}%
+}]{%
+BarrKantor2004}
+\APACinsertmetastar {%
+BarrKantor2004}%
+\begin{APACrefauthors}%
+Barr, G\BPBI D\BPBI I.%
+\BCBT {}\ \BBA {} Kantor, B\BPBI S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2004}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A criterion for comparing and selecting batsmen in
+  limited overs cricket} {A criterion for comparing and selecting batsmen in
+  limited overs cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Operational Research
+  Society}{55}{12}{1266--1274}.
+\newblock
+\begin{APACrefDOI} \doi{10.1057/palgrave.jors.2601800} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Baumer%
+, Jensen%
+\BCBL {}\ \BBA {} Matthews%
+}{%
+Baumer%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+Baumer2015}
+\APACinsertmetastar {%
+Baumer2015}%
+\begin{APACrefauthors}%
+Baumer, B\BPBI S.%
+, Jensen, S\BPBI T.%
+\BCBL {}\ \BBA {} Matthews, G\BPBI J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{openWAR}: {A}n open source system for evaluating
+  overall player performance in major league baseball} {{openWAR}: {A}n open
+  source system for evaluating overall player performance in major league
+  baseball}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Quantitative Analysis in
+  Sports}{11}{2}{69--84}.
+\newblock
+\begin{APACrefDOI} \doi{10.1515/jqas-2014-0098} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Bhattacharjee%
+, Saikia%
+\BCBL {}\ \BBA {} Das%
+}{%
+Bhattacharjee%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+Bhattacharjee2025}
+\APACinsertmetastar {%
+Bhattacharjee2025}%
+\begin{APACrefauthors}%
+Bhattacharjee, D.%
+, Saikia, H.%
+\BCBL {}\ \BBA {} Das, D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Redefining a format-specific batting performance measure
+  in cricket} {Redefining a format-specific batting performance measure in
+  cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Operational Research
+  Society}{76}{11}{2201--2209}.
+\newblock
+\begin{APACrefDOI} \doi{10.1080/01605682.2025.2462199} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Big Bash League}%
+}{%
+{Big Bash League}%
+}{%
+{\protect \APACyear {2026}}%
+}]{%
+BBLHistory}
+\APACinsertmetastar {%
+BBLHistory}%
+\begin{APACrefauthors}%
+{Big Bash League}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {{BBL} history: Season pages, {BBL|01} to {BBL|15}.} {{BBL}
+  history: Season pages, {BBL|01} to {BBL|15}.}
+\newblock
+\begin{APACrefURL} [{December 26,
+  2026}]\url{https://www.bigbash.com.au/history/bbl15} \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Chathurangi%
+, Silva%
+, Withanage%
+\BCBL {}\ \BBA {} Jayasinghe%
+}{%
+Chathurangi%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+Chathurangi2025}
+\APACinsertmetastar {%
+Chathurangi2025}%
+\begin{APACrefauthors}%
+Chathurangi, A\BPBI K\BPBI D\BPBI K.%
+, Silva, R\BPBI M.%
+, Withanage, N.%
+\BCBL {}\ \BBA {} Jayasinghe, C\BPBI L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Impact ranking methodologies in limited-overs cricket:
+  {A} systematic review of performance metrics} {Impact ranking methodologies
+  in limited-overs cricket: {A} systematic review of performance
+  metrics}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{International Journal of Sports Science \&
+  Coaching}{20}{}{1307--1319}.
+\newblock
+\begin{APACrefDOI} \doi{10.1177/17479541251321477} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Chathurangi%
+, Silva%
+, Withanage%
+\BCBL {}\ \BBA {} Jayasinghe%
+}{%
+Chathurangi%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+Chathurangi2026}
+\APACinsertmetastar {%
+Chathurangi2026}%
+\begin{APACrefauthors}%
+Chathurangi, A\BPBI K\BPBI D\BPBI K.%
+, Silva, R\BPBI M.%
+, Withanage, N.%
+\BCBL {}\ \BBA {} Jayasinghe, C\BPBI L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Modeling the joint influence of key factors on score
+  contribution and ball utilization in limited-overs cricket for ranking player
+  and team batting performance} {Modeling the joint influence of key factors on
+  score contribution and ball utilization in limited-overs cricket for ranking
+  player and team batting performance}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{International Journal of Sports Science \&
+  Coaching}{}{}{}.
+\newblock
+\APACrefnote{Advance online publication}
+\newblock
+\begin{APACrefDOI} \doi{10.1177/17479541261451123} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Cricsheet}%
+}{%
+{Cricsheet}%
+}{%
+{\protect \APACyear {2026}}%
+{\protect \APACexlab {{\protect \BCnt {1}}}}}]{%
+CricsheetLeagues}
+\APACinsertmetastar {%
+CricsheetLeagues}%
+\begin{APACrefauthors}%
+{Cricsheet}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026{\protect \BCnt {1}}}{}{}.
+\newblock
+\APACrefbtitle {{Big Bash League} and {Caribbean Premier League} ball-by-ball
+  match data ({JSON}).} {{Big Bash League} and {Caribbean Premier League}
+  ball-by-ball match data ({JSON}).}
+\newblock
+\begin{APACrefURL} [{December 26, 2026}]\url{https://cricsheet.org/downloads/}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Cricsheet}%
+}{%
+{Cricsheet}%
+}{%
+{\protect \APACyear {2026}}%
+{\protect \APACexlab {{\protect \BCnt {2}}}}}]{%
+Cricsheet}
+\APACinsertmetastar {%
+Cricsheet}%
+\begin{APACrefauthors}%
+{Cricsheet}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026{\protect \BCnt {2}}}{}{}.
+\newblock
+\APACrefbtitle {{Indian Premier League} ball-by-ball match data ({JSON}).}
+  {{Indian Premier League} ball-by-ball match data ({JSON}).}
+\newblock
+\begin{APACrefURL} [{June 2, 2026}]\url{https://cricsheet.org/downloads/}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Davis%
+, Perera%
+\BCBL {}\ \BBA {} Swartz%
+}{%
+Davis%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+Davis2015}
+\APACinsertmetastar {%
+Davis2015}%
+\begin{APACrefauthors}%
+Davis, J.%
+, Perera, H.%
+\BCBL {}\ \BBA {} Swartz, T\BPBI B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Player evaluation in {Twenty20} cricket} {Player
+  evaluation in {Twenty20} cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Sports Analytics}{1}{1}{19--31}.
+\newblock
+\begin{APACrefDOI} \doi{10.3233/JSA-150002} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Dawes%
+}{%
+Dawes%
+}{%
+{\protect \APACyear {1979}}%
+}]{%
+Dawes1979}
+\APACinsertmetastar {%
+Dawes1979}%
+\begin{APACrefauthors}%
+Dawes, R\BPBI M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1979}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The robust beauty of improper linear models in decision
+  making} {The robust beauty of improper linear models in decision
+  making}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{American Psychologist}{34}{7}{571--582}.
+\newblock
+\begin{APACrefDOI} \doi{10.1037/0003-066X.34.7.571} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Deep Prakash}%
+\ \BBA {} Verma%
+}{%
+{Deep Prakash}%
+\ \BBA {} Verma%
+}{%
+{\protect \APACyear {2022}}%
+}]{%
+Prakash2022}
+\APACinsertmetastar {%
+Prakash2022}%
+\begin{APACrefauthors}%
+{Deep Prakash}, C.%
+\BCBT {}\ \BBA {} Verma, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A new in-form and role-based {Deep Player Performance
+  Index} for player evaluation in {T20} cricket} {A new in-form and role-based
+  {Deep Player Performance Index} for player evaluation in {T20}
+  cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Decision Analytics Journal}{2}{}{100025}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.dajour.2022.100025} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Efron%
+}{%
+Efron%
+}{%
+{\protect \APACyear {1979}}%
+}]{%
+Efron1979}
+\APACinsertmetastar {%
+Efron1979}%
+\begin{APACrefauthors}%
+Efron, B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1979}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Bootstrap methods: {A}nother look at the jackknife}
+  {Bootstrap methods: {A}nother look at the jackknife}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The Annals of Statistics}{7}{1}{1--26}.
+\newblock
+\begin{APACrefDOI} \doi{10.1214/aos/1176344552} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Franks%
+, D'Amour%
+, Cervone%
+\BCBL {}\ \BBA {} Bornn%
+}{%
+Franks%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+Franks2016}
+\APACinsertmetastar {%
+Franks2016}%
+\begin{APACrefauthors}%
+Franks, A\BPBI M.%
+, D'Amour, A.%
+, Cervone, D.%
+\BCBL {}\ \BBA {} Bornn, L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Meta-analytics: {T}ools for understanding the
+  statistical properties of sports metrics} {Meta-analytics: {T}ools for
+  understanding the statistical properties of sports metrics}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Quantitative Analysis in
+  Sports}{12}{4}{151--165}.
+\newblock
+\begin{APACrefDOI} \doi{10.1515/jqas-2016-0098} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Goldstein%
+\ \BBA {} Spiegelhalter%
+}{%
+Goldstein%
+\ \BBA {} Spiegelhalter%
+}{%
+{\protect \APACyear {1996}}%
+}]{%
+Goldstein1996}
+\APACinsertmetastar {%
+Goldstein1996}%
+\begin{APACrefauthors}%
+Goldstein, H.%
+\BCBT {}\ \BBA {} Spiegelhalter, D\BPBI J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1996}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {League tables and their limitations: {S}tatistical
+  issues in comparisons of institutional performance} {League tables and their
+  limitations: {S}tatistical issues in comparisons of institutional
+  performance}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Royal Statistical Society. Series
+  A}{159}{3}{385--443}.
+\newblock
+\begin{APACrefDOI} \doi{10.2307/2983325} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Greco%
+, Ishizaka%
+, Tasiou%
+\BCBL {}\ \BBA {} Torrisi%
+}{%
+Greco%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2019}}%
+}]{%
+Greco2018}
+\APACinsertmetastar {%
+Greco2018}%
+\begin{APACrefauthors}%
+Greco, S.%
+, Ishizaka, A.%
+, Tasiou, M.%
+\BCBL {}\ \BBA {} Torrisi, G.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {On the methodological framework of composite indices:
+  {A} review of the issues of weighting, aggregation, and robustness} {On the
+  methodological framework of composite indices: {A} review of the issues of
+  weighting, aggregation, and robustness}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Social Indicators Research}{141}{1}{61--94}.
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s11205-017-1832-9} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Holm%
+}{%
+Holm%
+}{%
+{\protect \APACyear {1979}}%
+}]{%
+Holm1979}
+\APACinsertmetastar {%
+Holm1979}%
+\begin{APACrefauthors}%
+Holm, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1979}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A simple sequentially rejective multiple test procedure}
+  {A simple sequentially rejective multiple test procedure}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Scandinavian Journal of Statistics}{6}{2}{65--70}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Indian Premier League}%
+}{%
+{Indian Premier League}%
+}{%
+{\protect \APACyear {2017}}%
+}]{%
+IPLAwards}
+\APACinsertmetastar {%
+IPLAwards}%
+\begin{APACrefauthors}%
+{Indian Premier League}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+\APACrefbtitle {{IPL} awards -- 2017.} {{IPL} awards -- 2017.}
+\newblock
+\begin{APACrefURL} [{December 25,
+  2026}]\url{https://www.iplt20.com/news/article/ipl-awards-2017}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Indian Premier League}%
+}{%
+{Indian Premier League}%
+}{%
+{\protect \APACyear {2026}}%
+}]{%
+IPLStats}
+\APACinsertmetastar {%
+IPLStats}%
+\begin{APACrefauthors}%
+{Indian Premier League}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Stats.} {Stats.}
+\newblock
+\begin{APACrefURL} [{December 25, 2026}]\url{https://www.iplt20.com/stats}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Karnik%
+}{%
+Karnik%
+}{%
+{\protect \APACyear {2013}}%
+}]{%
+Karnik2013}
+\APACinsertmetastar {%
+Karnik2013}%
+\begin{APACrefauthors}%
+Karnik, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2013}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Pricing of cricketers: {The} experience of two {IPL}
+  auctions} {Pricing of cricketers: {The} experience of two {IPL}
+  auctions}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{International Journal of Sport Finance}{8}{1}{3--20}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Kimber%
+\ \BBA {} Hansford%
+}{%
+Kimber%
+\ \BBA {} Hansford%
+}{%
+{\protect \APACyear {1993}}%
+}]{%
+KimberHansford1993}
+\APACinsertmetastar {%
+KimberHansford1993}%
+\begin{APACrefauthors}%
+Kimber, A\BPBI C.%
+\BCBT {}\ \BBA {} Hansford, A\BPBI R.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1993}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A statistical analysis of batting in cricket} {A
+  statistical analysis of batting in cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Royal Statistical Society. Series
+  A}{156}{3}{443--455}.
+\newblock
+\begin{APACrefDOI} \doi{10.2307/2983068} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Koulis%
+, Muthukumarana%
+\BCBL {}\ \BBA {} Briercliffe%
+}{%
+Koulis%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2014}}%
+}]{%
+Koulis2014}
+\APACinsertmetastar {%
+Koulis2014}%
+\begin{APACrefauthors}%
+Koulis, T.%
+, Muthukumarana, S.%
+\BCBL {}\ \BBA {} Briercliffe, C\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2014}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A {Bayesian} stochastic model for batting performance
+  evaluation in one-day cricket} {A {Bayesian} stochastic model for batting
+  performance evaluation in one-day cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Quantitative Analysis in
+  Sports}{10}{1}{1--13}.
+\newblock
+\begin{APACrefDOI} \doi{10.1515/jqas-2013-0057} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Lemmer%
+}{%
+Lemmer%
+}{%
+{\protect \APACyear {2004}}%
+}]{%
+Lemmer2004}
+\APACinsertmetastar {%
+Lemmer2004}%
+\begin{APACrefauthors}%
+Lemmer, H\BPBI H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2004}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A measure for the batting performance of cricket
+  players} {A measure for the batting performance of cricket players}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{South African Journal for Research in Sport, Physical
+  Education and Recreation}{26}{1}{55--64}.
+\newblock
+\begin{APACrefDOI} \doi{10.4314/sajrs.v26i1.25876} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Lemmer%
+}{%
+Lemmer%
+}{%
+{\protect \APACyear {2008}}%
+}]{%
+Lemmer2008}
+\APACinsertmetastar {%
+Lemmer2008}%
+\begin{APACrefauthors}%
+Lemmer, H\BPBI H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2008}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {An analysis of players' performances in the first
+  cricket {Twenty20} {World Cup} series} {An analysis of players' performances
+  in the first cricket {Twenty20} {World Cup} series}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{South African Journal for Research in Sport, Physical
+  Education and Recreation}{30}{2}{71--77}.
+\newblock
+\begin{APACrefDOI} \doi{10.4314/sajrs.v30i2.25990} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Lemmer%
+}{%
+Lemmer%
+}{%
+{\protect \APACyear {2011}}%
+}]{%
+Lemmer2011}
+\APACinsertmetastar {%
+Lemmer2011}%
+\begin{APACrefauthors}%
+Lemmer, H\BPBI H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2011}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The single match approach to strike rate adjustments in
+  batting performance measures in cricket} {The single match approach to strike
+  rate adjustments in batting performance measures in cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Sports Science and
+  Medicine}{10}{4}{630--634}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Lewis%
+}{%
+Lewis%
+}{%
+{\protect \APACyear {2005}}%
+}]{%
+Lewis2005}
+\APACinsertmetastar {%
+Lewis2005}%
+\begin{APACrefauthors}%
+Lewis, A\BPBI J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2005}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Towards fairer measures of player performance in one-day
+  cricket} {Towards fairer measures of player performance in one-day
+  cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Operational Research
+  Society}{56}{7}{804--815}.
+\newblock
+\begin{APACrefDOI} \doi{10.1057/palgrave.jors.2601876} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Mogstad%
+, Romano%
+, Shaikh%
+\BCBL {}\ \BBA {} Wilhelm%
+}{%
+Mogstad%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+Mogstad2024}
+\APACinsertmetastar {%
+Mogstad2024}%
+\begin{APACrefauthors}%
+Mogstad, M.%
+, Romano, J\BPBI P.%
+, Shaikh, A\BPBI M.%
+\BCBL {}\ \BBA {} Wilhelm, D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Inference for ranks with applications to mobility across
+  neighbourhoods and academic achievement across countries} {Inference for
+  ranks with applications to mobility across neighbourhoods and academic
+  achievement across countries}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Review of Economic Studies}{91}{1}{476--518}.
+\newblock
+\begin{APACrefDOI} \doi{10.1093/restud/rdad006} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Nair Ramanan}%
+\ \protect \BOthers {.}}{%
+{Nair Ramanan}%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+Ramanan2026}
+\APACinsertmetastar {%
+Ramanan2026}%
+\begin{APACrefauthors}%
+{Nair Ramanan}, A\BPBI G.%
+, Phatak, A.%
+, Mehta, S.%
+, Memmert, D.%
+, McRobert, A.%
+\BCBL {}\ \BBA {} Jamil, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Match analysis trends in limited overs professional
+  cricket: {A} systematic review of technical and tactical performance} {Match
+  analysis trends in limited overs professional cricket: {A} systematic review
+  of technical and tactical performance}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{International Journal of Sports Science \&
+  Coaching}{21}{4}{2564--2586}.
+\newblock
+\begin{APACrefDOI} \doi{10.1177/17479541261439184} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Nardo%
+\ \protect \BOthers {.}}{%
+Nardo%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2005}}%
+}]{%
+Nardo2005}
+\APACinsertmetastar {%
+Nardo2005}%
+\begin{APACrefauthors}%
+Nardo, M.%
+, Saisana, M.%
+, Saltelli, A.%
+, Tarantola, S.%
+, Hoffmann, A.%
+\BCBL {}\ \BBA {} Giovannini, E.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2005}{}{}.
+\newblock
+\APACrefbtitle {Handbook on constructing composite indicators} {Handbook on
+  constructing composite indicators}\ \APACbVolEdTR{}{\BTR{}}.
+\newblock
+\APACaddressInstitution{}{OECD Statistics Working Papers}.
+\newblock
+\begin{APACrefDOI} \doi{10.1787/533411815016} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Pandey%
+\ \BBA {} Tolani%
+}{%
+Pandey%
+\ \BBA {} Tolani%
+}{%
+{\protect \APACyear {2023}}%
+}]{%
+Pandey2023}
+\APACinsertmetastar {%
+Pandey2023}%
+\begin{APACrefauthors}%
+Pandey, R.%
+\BCBT {}\ \BBA {} Tolani, H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A {Bayesian} perspective of middle-batting position in
+  {ODI} cricket} {A {Bayesian} perspective of middle-batting position in {ODI}
+  cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Sports Analytics}{9}{1}{99--108}.
+\newblock
+\begin{APACrefDOI} \doi{10.3233/JSA-220640} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Perera%
+, Davis%
+\BCBL {}\ \BBA {} Swartz%
+}{%
+Perera%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+Perera2016}
+\APACinsertmetastar {%
+Perera2016}%
+\begin{APACrefauthors}%
+Perera, H.%
+, Davis, J.%
+\BCBL {}\ \BBA {} Swartz, T\BPBI B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Optimal lineups in {Twenty20} cricket} {Optimal lineups
+  in {Twenty20} cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Statistical Computation and
+  Simulation}{86}{14}{2888--2900}.
+\newblock
+\begin{APACrefDOI} \doi{10.1080/00949655.2015.1136629} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Rastogi%
+\ \BBA {} Deodhar%
+}{%
+Rastogi%
+\ \BBA {} Deodhar%
+}{%
+{\protect \APACyear {2009}}%
+}]{%
+Rastogi2009}
+\APACinsertmetastar {%
+Rastogi2009}%
+\begin{APACrefauthors}%
+Rastogi, S\BPBI K.%
+\BCBT {}\ \BBA {} Deodhar, S\BPBI Y.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2009}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Player pricing and valuation of cricketing attributes:
+  {Exploring} the {IPL} {Twenty20} vision} {Player pricing and valuation of
+  cricketing attributes: {Exploring} the {IPL} {Twenty20} vision}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Vikalpa: The Journal for Decision
+  Makers}{34}{2}{15--24}.
+\newblock
+\begin{APACrefDOI} \doi{10.1177/0256090920090202} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Saisana%
+, Saltelli%
+\BCBL {}\ \BBA {} Tarantola%
+}{%
+Saisana%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2005}}%
+}]{%
+Saisana2005}
+\APACinsertmetastar {%
+Saisana2005}%
+\begin{APACrefauthors}%
+Saisana, M.%
+, Saltelli, A.%
+\BCBL {}\ \BBA {} Tarantola, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2005}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Uncertainty and sensitivity analysis techniques as tools
+  for the quality assessment of composite indicators} {Uncertainty and
+  sensitivity analysis techniques as tools for the quality assessment of
+  composite indicators}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Royal Statistical Society Series
+  A}{168}{2}{307--323}.
+\newblock
+\begin{APACrefDOI} \doi{10.1111/j.1467-985X.2005.00350.x} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Sarkar%
+\ \BBA {} Banerjee%
+}{%
+Sarkar%
+\ \BBA {} Banerjee%
+}{%
+{\protect \APACyear {2016}}%
+}]{%
+SarkarBanerjee2016}
+\APACinsertmetastar {%
+SarkarBanerjee2016}%
+\begin{APACrefauthors}%
+Sarkar, S.%
+\BCBT {}\ \BBA {} Banerjee, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Measuring batting consistency and comparing batting
+  greats in test cricket: {I}nnovative applications of statistical tools}
+  {Measuring batting consistency and comparing batting greats in test cricket:
+  {I}nnovative applications of statistical tools}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Decision}{43}{4}{365--400}.
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s40622-016-0135-3} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Song%
+, Song%
+, Pfister%
+\BCBL {}\ \BBA {} Yoon%
+}{%
+Song%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+Song2026}
+\APACinsertmetastar {%
+Song2026}%
+\begin{APACrefauthors}%
+Song, Y.%
+, Song, Y.%
+, Pfister, T.%
+\BCBL {}\ \BBA {} Yoon, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {{PaperOrchestra}: {A} multi-agent framework for automated {AI}
+  research paper writing.} {{PaperOrchestra}: {A} multi-agent framework for
+  automated {AI} research paper writing.}
+\newblock
+\APAChowpublished {arXiv preprint arXiv:2604.05018}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Stevenson%
+\ \BBA {} Brewer%
+}{%
+Stevenson%
+\ \BBA {} Brewer%
+}{%
+{\protect \APACyear {2017}}%
+}]{%
+StevensonBrewer2017}
+\APACinsertmetastar {%
+StevensonBrewer2017}%
+\begin{APACrefauthors}%
+Stevenson, O\BPBI G.%
+\BCBT {}\ \BBA {} Brewer, B\BPBI J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{Bayesian} survival analysis of batsmen in {Test}
+  cricket} {{Bayesian} survival analysis of batsmen in {Test} cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Quantitative Analysis in
+  Sports}{13}{1}{25--36}.
+\newblock
+\begin{APACrefDOI} \doi{10.1515/jqas-2016-0090} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Swartz%
+, Gill%
+, Beaudoin%
+\BCBL {}\ \BBA {} {deSilva}%
+}{%
+Swartz%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2006}}%
+}]{%
+Swartz2006}
+\APACinsertmetastar {%
+Swartz2006}%
+\begin{APACrefauthors}%
+Swartz, T\BPBI B.%
+, Gill, P\BPBI S.%
+, Beaudoin, D.%
+\BCBL {}\ \BBA {} {deSilva}, B\BPBI M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2006}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Optimal batting orders in one-day cricket} {Optimal
+  batting orders in one-day cricket}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Computers \& Operations Research}{33}{7}{1939--1950}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.cor.2004.09.031} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Wikipedia}%
+}{%
+{Wikipedia}%
+}{%
+{\protect \APACyear {2026}}%
+{\protect \APACexlab {{\protect \BCnt {1}}}}}]{%
+WikiCPL}
+\APACinsertmetastar {%
+WikiCPL}%
+\begin{APACrefauthors}%
+{Wikipedia}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026{\protect \BCnt {1}}}{}{}.
+\newblock
+\APACrefbtitle {{Caribbean Premier League} season pages, 2013 to 2026.}
+  {{Caribbean Premier League} season pages, 2013 to 2026.}
+\newblock
+\begin{APACrefURL} [{December 26,
+  2026}]\url{https://en.wikipedia.org/wiki/Caribbean_Premier_League}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Wikipedia}%
+}{%
+{Wikipedia}%
+}{%
+{\protect \APACyear {2026}}%
+{\protect \APACexlab {{\protect \BCnt {2}}}}}]{%
+WikiAwards}
+\APACinsertmetastar {%
+WikiAwards}%
+\begin{APACrefauthors}%
+{Wikipedia}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026{\protect \BCnt {2}}}{}{}.
+\newblock
+\APACrefbtitle {List of {Indian Premier League} awards.} {List of {Indian
+  Premier League} awards.}
+\newblock
+\begin{APACrefURL} [{December 23,
+  2026}]\url{https://en.wikipedia.org/wiki/List_of_Indian_Premier_League_awards}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{Wisden}%
+}{%
+{Wisden}%
+}{%
+{\protect \APACyear {2021}}%
+}]{%
+Wisden2021}
+\APACinsertmetastar {%
+Wisden2021}%
+\begin{APACrefauthors}%
+{Wisden}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+\APACrefbtitle {{IPL} 2021 {Orange Cap}: Highest run-getter and list of past
+  winners.} {{IPL} 2021 {Orange Cap}: Highest run-getter and list of past
+  winners.}
+\newblock
+\begin{APACrefURL} [{December 26,
+  2026}]\url{https://www.wisden.com/series/indian-premier-league-2021/cricket-news/ipl-2021-orange-cap-highest-run-getter-list-of-past-winners-indian-premier-league}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Yurko%
+, Ventura%
+\BCBL {}\ \BBA {} Horowitz%
+}{%
+Yurko%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2019}}%
+}]{%
+Yurko2019}
+\APACinsertmetastar {%
+Yurko2019}%
+\begin{APACrefauthors}%
+Yurko, R.%
+, Ventura, S.%
+\BCBL {}\ \BBA {} Horowitz, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{nflWAR}: {A} reproducible method for offensive player
+  evaluation in football} {{nflWAR}: {A} reproducible method for offensive
+  player evaluation in football}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Quantitative Analysis in
+  Sports}{15}{3}{163--183}.
+\newblock
+\begin{APACrefDOI} \doi{10.1515/jqas-2018-0010} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\end{thebibliography}

@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,graphicx,amsmath,natbib,caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize]{cleveref}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+\setlength{\bibsep}{1.5pt}
+
+\title{Who Was the Best Batter from Number Five?\\ A Middle-Order Value Index for Twenty20 Cricket}
+% Double-anonymous review copy:  latexmk -pdf -jobname=movi_anonymous -usepretex='\def\anonymous{}' main.tex
+\ifdefined\anonymous\author{}\else\author{Sandheep Sridar}\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The Indian Premier League (IPL) gives its Orange Cap to the season's highest run-scorer, and in 19 seasons no winner has had an average batting position below number three. We propose the Middle-Order Value Index (MOVI) to identify the best middle-order season: the mean of within-season standardised runs per innings, strike rate, death-over strike rate and median score, among batters whose average position is between four and seven. We apply it to 295,557 deliveries from 2008 to 2026 (525 batter-seasons). The leader is the same in 13 to 19 seasons under eleven alternative definitions, but sampling noise is large: when innings are resampled, the leader ranks first 42\% of the time, and split-half reliability is 0.13. Two published batting measures for short T20 series pick the same leader in 9 and 11 seasons; without their credit for not-outs they agree in 15 and 16 and choose equally well. Leaders out-struck the Orange Cap winner by 18.8 runs per 100 balls, but the gap falls to 3.8 (95\% interval $-5.6$ to $13.2$) when leaders are chosen on half of the innings and judged on the rest. MOVI can recognise what a batter did in a season, but does not measure ability or show that middle-order batters are better than run leaders. We recommend a published shortlist of five.
+
+\medskip\noindent\textbf{Keywords:} cricket; Twenty20; player evaluation; composite indicators; batting position; sports awards
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In Twenty20 (T20) cricket each side has 120 legal balls, and batters receive them in order of arrival. An opener can face any of them. A batter at number five waits for three wickets to fall, usually bats after the fielding restrictions of the first six overs (the powerplay) have ended, and often has only a few overs left. Research treats batting position as a decision about how a team uses its resources \citep{Swartz2006,Perera2016}. Season awards mostly ignore it.
+
+The Indian Premier League's (IPL) best-known batting award, the Orange Cap, goes to the player with the most runs, with no adjustment for position, balls faced or matches played. The opportunity gap is large. Among batters with at least seven innings in a season, openers (average position of two or less) faced a median of 280 balls and made 56\% of their runs in the powerplay. Batters with an average position between four and seven faced 144 balls and made 6\% of their runs there. From 2008 to 2026, every Orange Cap winner had an average position between 1.0 and 2.9.
+
+The award does what it says, but it cannot say who had the best \emph{middle-order} season. We make two contributions. The first is an index simple enough to be published as an award, the Middle-Order Value Index (MOVI), with a leader for each of the 19 IPL seasons. The second is a test of how far such names can be trusted. We vary the definition, resample innings, measure reliability, compare MOVI with published batting measures, and compare leaders with run leaders on innings not used to select them. The last step matters for any award built on a performance index: the winner is partly chosen for good fortune, so its own statistics overstate it.
+
+\section{Related Work}\label{sec:related}
+
+\paragraph{Batting measures.} The batting average ignores scoring speed and is unstable when a batter has few innings and many not-outs \citep{KimberHansford1993,Lemmer2011}. Several measures therefore combine it with strike rate, using a weight chosen by the analyst \citep{BarrKantor2004} or estimated by format \citep{Bhattacharjee2025}, and later work adjusts for short series and match conditions \citep{Lemmer2008,Lemmer2011}. Consistency has been studied in Test cricket \citep{SarkarBanerjee2016}. The closest precedent to MOVI is \citet{Lemmer2004}, who joins average, strike rate and consistency. MOVI differs by comparing within one batting role, standardising within the season and adding a component for the closing overs.
+
+\paragraph{Context and role.} A second approach values performance against a modelled expectation, through match simulation \citep{Davis2015}, opposition strength and match circumstances \citep{Ayub2023}, a contextual run expectation \citep{Bandyopadhyay2026} or contributions to match outcomes \citep{Akhtar2015}. Wins-above-replacement systems in other sports share this idea \citep{Baumer2015,Yurko2019}. These methods control for context better than MOVI does, but a fitted model is harder to explain to an award's audience. Other work compares like with like, by clustering T20 players into roles \citep{Prakash2022} or modelling middle-order candidates in one-day internationals \citep{Pandey2023}. Neither is designed as a season award.
+
+\paragraph{Composite indicators and rankings.} An index depends on choices about normalisation, weighting and aggregation, and good practice is to show how rankings respond to them \citep{Nardo2005,Saisana2005,Greco2018}. Equal weights are a defensible default when there is no outcome to fit against \citep{Dawes1979}. Rankings also carry sampling uncertainty that a league table hides \citep{Goldstein1996,Mogstad2024}, and an option chosen because its estimate is highest tends to be overestimated, the winner's curse \citep{Andrews2024}. \citet{Franks2016} propose judging a sports metric by how well it separates players, how stable it is and whether it adds information. We apply these tests to MOVI.
+
+\paragraph{Why a new index?} Batting measures already exist, so a new one needs a reason. Ours is the purpose. The measures above rank all batters on one scale, and most do not consider when in the innings a batter plays. A middle-order award needs three things: a comparison among batters with a similar role, scores relative to the same season, and attention to the closing overs, where much of the middle order's work is done. It should also be simple enough for followers of the game to check. We do not claim that MOVI measures batting more accurately, and \cref{sec:published} compares it with existing measures.
+
+\section{Data and Method}\label{sec:method}
+
+\paragraph{Data.} We use Cricsheet ball-by-ball records for the 19 completed IPL seasons from 2008 to 2026 \citep{Cricsheet}: 1,243 matches and 295,557 deliveries, excluding super overs and including rain-shortened matches. A batter's position in an innings is their order of arrival at the crease, and their season position is the mean over the deliveries they faced. Balls faced exclude wides. An innings counts if the batter faced at least one delivery. Overs 16 to 20 are the death overs.
+
+\paragraph{Index.} For season $s$, the pool $P_s$ contains batters with average position in $[4,7]$ and at least seven innings, about half of a 14-match league stage. Number three is regarded as top order. Batter $i\in P_s$ has four components: \textbf{Volume}, mean runs per innings; \textbf{Efficiency}, strike rate (runs per 100 balls faced); \textbf{Finishing}, strike rate in the death overs; and \textbf{Consistency}, median runs per innings. Each is standardised over the pool and the four are averaged:
+\begin{equation}
+\mathrm{MOVI}_{is}=\frac{1}{4}\sum_{k=1}^{4}\frac{x_{kis}-\bar{x}_{ks}}{\mathrm{sd}_{ks}}.
+\label{eq:movi}
+\end{equation}
+Zero is the average middle-order season of that year. Because standardisation removes league-wide changes in scoring, scores express dominance over contemporaries and not absolute quality. Volume uses runs per innings because the average is erratic when dismissals are few \citep{Lemmer2011}; the price is that a short not-out innings earns no credit for being unfinished. The median is used because one large score does not move it.
+
+\paragraph{Evaluation.} \emph{Sensitivity}: we recompute leaders under eleven alternative specifications and 10,000 weight vectors drawn uniformly from the simplex. \emph{Sampling uncertainty}: we resample each batter's innings 2,000 times with replacement \citep{Efron1979}, holding the pool fixed, and record who ranks first. The shares describe how fragile a ranking is. They are not probabilities that a batter was truly the best, nor formal confidence sets for ranks \citep{Mogstad2024}. \emph{Reliability}: we split each batter's innings at random into halves, score both, and correlate within-season percentile ranks, averaging over 100 splits; intervals resample batter-seasons. We also correlate consecutive seasons ($n=278$ pairs). \emph{Context}: runs above expectation (RAE) are a batter's runs minus those the average batter would score from the same number of balls in the same overs of that season.
+
+\emph{Published measures}: we apply three existing measures to the same pool. \citet{BarrKantor2004} combine average and strike rate as $\mathrm{AVE}^{1-\alpha}\,\mathrm{SR}^{\alpha}$. We use $\alpha=0.5$ and also report $0.25$ and $0.75$, since the choice is subjective \citep{Lemmer2011}. \citet{Lemmer2008} multiplies $e_{26}$, an estimate of the average that avoids inflation by not-outs, by the square root of relative strike rate. We use the revised form of \citet{Lemmer2011}, $T_G=e_{26}\,(\mathrm{SR}/\mathrm{GSR})^{0.5}$, where GSR is the strike rate of all batters that season. The third, $E_T$ \citep{Lemmer2011}, makes the strike-rate adjustment match by match before computing $e_{26}$. Our code reproduces the $E_T$ values published for IPL 2009 to within 0.02 for the four batters we test. We use these and not the measure of \citet{Lemmer2004} because they were designed for short T20 series. To compare how well each measure chooses, we pick its leader on a random half of each batter's innings and score that batter's RAE per innings on the other half, in standard deviations of the pool, over 500 splits per season. We repeat the comparison with the not-out credit removed, replacing the average, or $e_{26}$, by mean runs per innings.
+
+\emph{Held-out comparison}: MOVI contains strike rate, so its leader is partly selected for scoring fast, and comparing that same strike rate with the Orange Cap winner's favours the leader. We therefore choose both the MOVI leader and the leading run-scorer on a random half of each batter's innings, compare them on the other half, and average over 300 splits per season. Intervals for mean gaps are $t$ intervals over the 19 seasons.
+
+\section{Results}\label{sec:results}
+
+\subsection{Season leaders and recognition}\label{sec:leaders}
+
+\Cref{tab:leaders} lists the leaders. Pools contain 20 to 37 players. AB de Villiers and Heinrich Klaasen each lead three times, and Andre Russell and Glenn Maxwell twice. Russell's 2019 season scores highest (2.54), with 510 runs at a strike rate of 204.8. Leaders get there in different ways. Klaasen in 2026 is carried by Volume and Consistency ($z=3.20$ and $2.95$), with Finishing just below average ($-0.09$). De Villiers in 2012 is the reverse, with strong Efficiency and Finishing ($2.48$ and $2.68$) and a below-average median ($-0.20$). Run totals would not have surfaced them: their median rank among all run-scorers was 13th, ranging from 5th to 51st.
+
+\begin{table}[t]
+\centering\small
+\caption{MOVI leader in each IPL season. Pos is average batting position, RPI mean runs per innings, Med median runs per innings, SR strike rate and DSR death-over strike rate. The last column gives individual awards won that season.}
+\label{tab:leaders}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrrrrrl}
+\toprule
+Season & Batter & Pos & Inns & Runs & RPI & Med & SR & DSR & MOVI & Award\\
+\midrule
+2008 & RG Sharma & 4.1 & 12 & 404 & 33.7 & 34.0 & 148.0 & 219.7 & 1.65 & --\\
+2009 & A Symonds & 4.4 & 8 & 249 & 31.1 & 27.5 & 150.0 & 181.2 & 1.59 & --\\
+2010 & RV Uthappa & 4.0 & 14 & 374 & 26.7 & 22.5 & 171.6 & 260.0 & 1.43 & Most sixes\\
+2011 & MS Dhoni & 4.7 & 13 & 392 & 30.2 & 26.0 & 158.7 & 205.4 & 2.01 & --\\
+2012 & AB de Villiers & 4.7 & 13 & 319 & 24.5 & 14.0 & 161.1 & 215.7 & 1.55 & --\\
+2013 & DA Miller & 4.7 & 12 & 418 & 34.8 & 27.0 & 164.6 & 210.6 & 2.03 & --\\
+2014 & AB de Villiers & 4.8 & 13 & 395 & 30.4 & 28.0 & 158.6 & 208.9 & 1.63 & --\\
+2015 & AD Russell & 5.5 & 11 & 326 & 29.6 & 37.0 & 192.9 & 198.3 & 2.20 & MVP\\
+2016 & KH Pandya & 4.8 & 8 & 237 & 29.6 & 19.5 & 191.1 & 181.8 & 1.39 & --\\
+2017 & GJ Maxwell & 4.3 & 13 & 310 & 23.8 & 25.0 & 173.2 & 192.0 & 1.33 & Most sixes\\
+2018 & KD Karthik & 5.0 & 16 & 498 & 31.1 & 32.0 & 147.8 & 175.0 & 1.33 & --\\
+2019 & AD Russell & 5.5 & 13 & 510 & 39.2 & 48.0 & 204.8 & 248.9 & 2.54 & MVP, SS, sixes\\
+2020 & AB de Villiers & 4.1 & 14 & 454 & 32.4 & 31.5 & 158.7 & 222.4 & 1.74 & --\\
+2021 & GJ Maxwell & 4.2 & 14 & 513 & 36.6 & 39.5 & 144.1 & 166.3 & 2.09 & --\\
+2022 & TH David & 5.6 & 8 & 186 & 23.2 & 18.0 & 216.3 & 237.1 & 1.34 & --\\
+2023 & H Klaasen & 5.0 & 11 & 448 & 40.7 & 36.0 & 177.1 & 187.4 & 1.80 & --\\
+2024 & T Stubbs & 5.3 & 13 & 378 & 29.1 & 26.0 & 190.9 & 262.5 & 1.41 & --\\
+2025 & H Klaasen & 4.5 & 13 & 487 & 37.5 & 32.0 & 172.7 & 214.3 & 1.60 & --\\
+2026 & H Klaasen & 4.2 & 15 & 624 & 41.6 & 40.0 & 160.0 & 177.9 & 1.61 & --\\
+\bottomrule
+\end{tabular}
+
+\smallskip\footnotesize MVP: Most Valuable Player. SS: Super Striker (highest strike rate).
+\end{table}
+
+We checked each leader against the IPL's Most Valuable Player, Emerging Player, most sixes, best catch (from 2013) and Super Striker (from 2018) awards \citep{WikiAwards}. The listed winners for most sixes and Super Striker all agree with our ball-by-ball data. Fifteen of the 19 leaders won none of these awards. The exceptions are Uthappa in 2010, Maxwell in 2017 (level on sixes with David Warner in our data) and Russell in 2015 and 2019.
+
+This count depends partly on which awards existed. Super Striker goes to the highest strike rate from at least 100 balls and seven matches. Under that rule Miller in 2013 and Pandya in 2016 would also have won it, which would leave 13 leaders without an award. Nor does it reliably reach the middle order: since it began, only Russell has won it as MOVI leader. Tim David, the 2022 leader, had a strike rate of 216.3 but faced 86 balls; the award went to a strike rate of 183.3.
+
+\subsection{Comparison with the Orange Cap}\label{sec:oc}
+
+The leader had a higher strike rate than the Orange Cap winner in 17 of 19 seasons (\cref{fig:sr}), from a median of 249 balls against 479. \Cref{tab:oc} shows that most of this advantage disappears under closer comparison. Late overs are faster-scoring for everyone, and comparing each ball with the norm for its over cuts the gap from 18.8 to 7.5. Judging both players on innings not used to choose them cuts it to 3.8 on raw strike rate, and with both adjustments the point estimate favours the run leader. Not all of that fall is selection bias, because half a season also identifies a leader less well than a whole one. Even so, the data do not show that the best middle-order season is better, ball for ball, than the run leader's. Nor is the typical middle-order batter faster: the pool's median strike rate exceeded the Orange Cap winner's in one season only. The case for a middle-order award rests on role and opportunity, not on superiority.
+
+\begin{table}[t]
+\centering\small
+\caption{Scoring rate of the MOVI leader minus that of the run leader, in runs per 100 balls, over 19 seasons. Over-adjusted rates are RAE per 100 balls. Held-out rows choose both players on half of the innings and compare them on the rest. $p$ is from a Wilcoxon signed-rank test, unadjusted for the four comparisons.}
+\label{tab:oc}
+\begin{tabular}{llrrrr}
+\toprule
+Innings used & Rate & Mean gap & 95\% interval & Seasons higher & $p$\\
+\midrule
+Full season & Strike rate & 18.8 & 3.5 to 34.1 & 17 & 0.005\\
+ & Over-adjusted & 7.5 & $-6.4$ to 21.4 & 13 & 0.087\\
+Held-out & Strike rate & 3.8 & $-5.6$ to 13.2 & 9 & 0.465\\
+ & Over-adjusted & $-7.8$ & $-16.4$ to 0.7 & 7 & 0.049\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\linewidth]{fig_strike_rates.pdf}
+\caption{Full-season strike rate of the Orange Cap winner (first name) and the MOVI leader (second name).}
+\label{fig:sr}
+\end{figure}
+
+\subsection{Sensitivity to the definition}\label{sec:robust}
+
+The components form two pairs. Volume and Consistency correlate at $0.86$, Efficiency and Finishing at $0.65$, and two principal components explain 88\% of the variance. MOVI is best read as two equally weighted themes, how many runs a batter makes and how fast, and not as four separate skills. In particular, the Consistency component mostly repeats Volume.
+
+Overlap can distort an equally weighted index, because a skill measured twice counts twice. Here it is balanced, since each theme is measured twice. Three checks, made after the index had been fixed, support this. Standardising each theme before averaging the two keeps all 19 leaders. Weights that discount overlap (proportional to $R^{-1}\mathbf{1}$, where $R$ is the correlation matrix of the components) almost remove Volume (0.01) and raise Consistency to 0.42, yet keep 18 leaders, as do weights from the first principal component. Using one component from each pair keeps 17 leaders with Volume and Efficiency, but only 12 to 15 with the other three combinations. The weights therefore matter less than which statistics are included. A reader who prefers the simplest index could use runs per innings and strike rate alone and would usually name the same batter.
+
+\Cref{tab:sens} shows how often the leader survives a change in definition. The choice that matters most is the upper edge of the middle order. Lowering the bound from 4 to 3.5 admits players who mostly bat at three or four and changes six leaders, including Klaasen in 2025 and 2026. Under random weights the leader keeps first place in 75\% of draws on average: always for Russell in 2019, but in fewer than half for Maxwell in 2017 (44\%), Stubbs in 2024 (47\%), David in 2022 (49\%) and Karthik in 2018 (just under 50\%).
+
+\begin{table}[t]
+\centering\small
+\caption{Agreement of alternative specifications with the published index: seasons (of 19) with the same leader, and mean within-season Spearman correlation over batters common to both.}
+\label{tab:sens}
+\begin{tabular}{lrr@{\hspace{2.5em}}lrr}
+\toprule
+Specification & Same & $\rho$ & Specification & Same & $\rho$\\
+\midrule
+Drop Volume & 15 & 0.96 & Position 4--6 & 18 & 1.00\\
+Drop Efficiency & 15 & 0.95 & Minimum 5 innings & 18 & 1.00\\
+Drop Finishing & 16 & 0.95 & Minimum 8 innings & 19 & 1.00\\
+Drop Consistency & 15 & 0.95 & Minimum 10 innings & 16 & 1.00\\
+Position 3.5--7 & 13 & 1.00 & Position averaged over innings & 19 & 1.00\\
+Position 3.75--7 & 16 & 1.00 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sampling uncertainty}\label{sec:uncertainty}
+
+A leader's season contains 8 to 16 innings, and resampling shows how much rests on a few (\cref{fig:boot}). On average the leader ranks first in 42\% of resamples, in the top three in 72\% and in the top five in 84\%. Only in 2008, 2011, 2015, 2019 and 2021 does the leader rank first at least half the time. Russell in 2019 is the clearest case (85\%). In 2018 the runner-up, MS Dhoni, comes first about as often as Karthik (30\% against 29\%).
+
+A shortlist absorbs much of this noise. The batter who ranks first in a resample is among the published top three 69\% of the time on average (48\% to 95\% across seasons) and among the top five 82\% of the time (68\% to 99\%).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.8\linewidth]{fig_bootstrap.pdf}
+\caption{Bootstrap uncertainty for each season's leader (2,000 resamples of innings). Left: MOVI and its 95\% percentile interval. Right: share of resamples in which the leader ranks first.}
+\label{fig:boot}
+\end{figure}
+
+\paragraph{Would a minimum number of balls help?} Many of the pool's innings (24\%) last fewer than six balls, so they are an obvious suspect for the noise. We tested two rules, both after the index had been fixed. The first ignores these innings. It changes five leaders but leaves the uncertainty as it was: the leader ranks first in 42\% of resamples and split-half reliability (\cref{sec:reliability}) is 0.14. It also hides failures, since 75\% of the ignored innings ended in the batter's dismissal. The second rule counts every innings but requires seven of at least six balls to qualify. It changes two leaders, to Russell in 2016 and Liam Livingstone in 2022, and the leader then ranks first in 44\% of resamples. A smaller pool alone would do as much: removing the same number of rivals at random gives 49\%. Neither rule makes the leader more secure, so we keep the simpler definition.
+
+\subsection{Reliability}\label{sec:reliability}
+
+MOVI's split-half correlation is $0.13$ (95\% interval 0.06 to 0.18), or $0.23$ after the Spearman--Brown correction to full-season length, and its year-to-year correlation is $0.16$ (\cref{tab:rel}). The weakness is not peculiar to the middle order. The same four components applied to the 605 batter-seasons with an average position earlier than four give $0.17$.
+
+Redesigning the index helps little. Dropping Finishing, whose own reliability is close to zero, or replacing both speed components with an over-adjusted rate raises split-half reliability only to $0.15$ and $0.17$, within sampling error of the original. Mean runs per innings alone does better ($0.26$), but ignores scoring speed. Total runs look more reliable still, partly because a batter's two halves contain nearly the same number of innings by construction. The main constraint appears to be the length of a T20 season.
+
+\begin{table}[t]
+\centering\small
+\caption{Reliability of MOVI, two redesigned versions and simpler measures in the middle-order pool, and their agreement with MOVI: mean within-season Spearman correlation and seasons (of 19) with the same leader.}
+\label{tab:rel}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Reliability} & \multicolumn{2}{c}{Agreement with MOVI}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Measure & Split-half & Year-to-year & Spearman & Same leader\\
+\midrule
+MOVI & 0.13 & 0.16 & -- & --\\
+MOVI without Finishing & 0.15 & 0.15 & 0.95 & 16\\
+Volume + over-adjusted rate & 0.17 & 0.21 & 0.93 & 16\\
+\midrule
+Total runs & 0.54 & 0.33 & 0.74 & 7\\
+Mean runs per innings & 0.26 & 0.32 & 0.83 & 13\\
+Strike rate & 0.11 & 0.20 & 0.73 & 10\\
+Death-over strike rate & 0.03 & 0.09 & -- & --\\
+Runs above expectation & 0.13 & 0.16 & 0.71 & 14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MOVI is not a restatement of any simpler measure: it picks the same leader as total runs in 7 seasons and as strike rate in 10. It agrees on the leader most often with RAE (14), which uses neither a median nor a separate death-over term. One bias remains. Within the pool, scores fall as batters move down the order (mean within-season Spearman $-0.30$), and 13 of 19 leaders have an average position earlier than five. Volume and Consistency reward time at the crease, so MOVI narrows the opportunity gap without closing it.
+
+\subsection{Comparison with published measures}\label{sec:published}
+
+\begin{table}[t]
+\centering\small
+\caption{MOVI and published measures in the middle-order pool. Spearman and Same leader show agreement with MOVI. First is the mean share of resamples in which a measure's own leader ranks first. Held-out is the RAE per innings, in standard deviations of the pool, of leaders chosen on the other half of the innings.}
+\label{tab:published}
+\begin{tabular}{lrrrrrr}
+\toprule
+Measure & Spearman & Same leader & Split-half & Year-to-year & First & Held-out\\
+\midrule
+MOVI & -- & -- & 0.13 & 0.16 & 42\% & 0.36\\
+Barr--Kantor, $\alpha=0.5$ & 0.84 & 5 & 0.07 & 0.11 & 32\% & $-0.12$\\
+Lemmer $T_G$ & 0.86 & 11 & 0.15 & 0.22 & 34\% & 0.06\\
+Lemmer $E_T$ & 0.85 & 9 & 0.14 & 0.18 & 35\% & 0.04\\
+\midrule
+\multicolumn{7}{l}{\emph{Without credit for not-outs}}\\
+Barr--Kantor, $\alpha=0.5$ & 0.92 & 16 & 0.18 & 0.20 & 44\% & 0.38\\
+Lemmer $T_G$ & 0.89 & 16 & 0.22 & 0.25 & 44\% & 0.32\\
+Lemmer $E_T$ & 0.88 & 15 & 0.22 & 0.25 & 44\% & 0.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The published measures rank the pool much as MOVI does but often name a different leader (\cref{tab:published}). The reason is the treatment of not-outs. Batting averages reward a finisher for remaining unbeaten, and the Barr--Kantor measure picks MS Dhoni in 2008, 2014 and 2018 and Ravindra Jadeja in 2021 and 2026. Its choice also depends on $\alpha$: it agrees with MOVI in 1 season at $0.25$ and in 10 at $0.75$. Once the credit for not-outs is removed, all three measures agree with MOVI in 15 or 16 seasons.
+
+MOVI's leaders do better on held-out innings than those of $T_G$, by 0.30 standard deviations (95\% interval 0.12 to 0.48), and of $E_T$, by 0.32 (0.12 to 0.52). This is not evidence of a better formula. RAE, like MOVI, gives no credit for being not out, so the test favours measures that share that choice, and without the credit the published measures do as well as MOVI. They are also at least as reliable. We find no measurable gain from adding the death-over and median components. Total runs do nearly as well on this test (difference 0.17, $-0.09$ to 0.42).
+
+Restricting the pool matters more. When Lemmer's measures are applied to every batter with at least seven innings, no batter from the middle-order pool ranks first in any season, although the pool supplies 43\% of those batters. The Barr--Kantor measure does place one first in 9 seasons, helped by not-outs. The case for MOVI is therefore its purpose and not its accuracy: it compares batters within one role and season, uses four statistics that followers already know, and shows separately how a leader scored in the closing overs. An established measure applied to the same pool would be a reasonable alternative, and the better choice if unbeaten innings should be rewarded.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Description, not ability.} MOVI describes a season transparently, is mostly stable to reasonable changes in definition and usually agrees with a ball-level measure. As an estimate of ability it is weak, and teams should not use one season's score to forecast performance. An award needs only the description. The Orange Cap claims only that its winner scored the most runs; a middle-order award would claim only the best middle-order season on stated criteria.
+
+\paragraph{Using it for an award.} We suggest publishing the top five, each with the share of resamples in which it ranks first; a top three misses the resampled leader almost a third of the time. A panel could choose from the list, or the top score could win with its share reported. The position boundary should be fixed before the season, since moving it can change the winner. Eligibility should count innings and not balls, because a balls-faced threshold penalises batters for where they bat. Even the mild rule of seven innings of at least six balls (\cref{sec:uncertainty}) keeps 82\% of batters with an average position earlier than five but only 62\% of those batting later.
+
+\paragraph{Limitations.} MOVI does not adjust for venue, opposition, match situation or chasing, and RAE adjusts only for season and over. It gives no credit for not-outs, which some published measures reward. Average position is a rough proxy for role. The Impact Player rule, in force since 2023, may have changed how middle orders are used. The bootstrap treats innings as independent and omits uncertainty about who qualifies. The definition was settled with the IPL data in view, so the results are not an independent test, and this paper does not test the index in another league. Winners of the Most Valuable Player, Emerging Player and best catch awards come from a secondary source, other sponsor awards are not covered, and the 2026 entries may change.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The Orange Cap has never gone to a middle-order batter. MOVI names the outstanding middle-order season of each year from four familiar statistics, and the names mostly survive changes in how the index is built, including weights that allow for overlap between the statistics. Published measures often name someone else because they reward not-outs; without that credit they mostly agree and choose equally well. MOVI's leaders are less secure against chance: a season of 8 to 16 innings cannot separate the best from the second best with confidence, and the leaders' apparent speed advantage largely disappears on innings not used to select them. An award based on MOVI should therefore publish a shortlist with its uncertainty, and should claim recognition of a role, not superiority over the run leader.
+
+\section*{Declarations}
+\textbf{Data and code.} The match data are available from Cricsheet under the Open Data Commons Attribution License. The scripts that regenerate the results and figures are at \ifdefined\anonymous[link withheld for review]\else\url{https://github.com/SandheepSridar/orangecapbias}\fi.
+\textbf{Use of AI tools.} An AI assistant (Claude, Anthropic) was used to write analysis code, search the literature and draft the manuscript, following the staged workflow of the PaperOrchestra framework. The author conceived the study and designed the index, reviewed the analysis and text, and takes full responsibility for the content.
+\textbf{Competing interests.} None.
+\textbf{Funding.} This research received no funding.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+\end{document}

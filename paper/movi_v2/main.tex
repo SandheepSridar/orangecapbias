@@ -18,9 +18,9 @@
 \maketitle
 
 \begin{abstract}
-\noindent The Indian Premier League (IPL) gives its Orange Cap to the season's highest run-scorer. In 19 seasons, no winner has had an average batting position below number three. We propose the Middle-Order Value Index (MOVI) as the basis for a middle-order award, and ask how much one season can tell us about its winner. MOVI averages a batter's runs per innings and strike rate, each standardised within the season, among batters whose average position is between four and seven. It differs from existing batting measures in comparing batters within one role and in giving no credit for not-outs. First-innings data support that choice: among middle-order innings with similar runs, balls and circumstances, staying not out had no clear association with winning. Applied to 295,494 deliveries from 2008 to 2026 (525 batter-seasons), MOVI names 19 season leaders, 15 of whom won none of five other season awards. These leaders scored more, relative to expectation, on innings not used to choose them than the leaders of three published measures did, and kept first place more often when innings were resampled. The advantage comes from the treatment of not-outs and not from the formula. No measure escapes the shortness of a season: MOVI's leader comes first in 44\% of resamples. One season is enough to give an award by a clear rule, as the Orange Cap does, but not to prove that its winner is the best middle-order batter.
+\noindent The Indian Premier League (IPL) gives its Orange Cap to the season's highest run-scorer. In 19 seasons, no winner has had an average batting position below number three. We propose the Middle-Order Value Index (MOVI) for a middle-order award, and ask how much one season can tell us about its winner. MOVI averages a batter's runs per innings and strike rate, each standardised within the season, among batters whose average position is between four and seven. Unlike existing batting measures, it compares batters within one role and gives no credit for not-outs. First-innings data support that choice: among similar middle-order innings, staying not out had no clear association with winning. Applied to 295,494 deliveries from 2008 to 2026 (525 batter-seasons), MOVI names 19 season leaders, 15 of whom won none of five other season awards. These leaders scored more, relative to expectation, on innings not used to choose them than the leaders of three published measures did, and kept first place more often when innings were resampled. The advantage comes from ignoring not-outs, not from the formula. In a sensitivity analysis, 18 of 20 single changes to the definition kept the leader in at least 13 of 19 seasons; combined changes kept 13 on average. No measure escapes the shortness of a season: MOVI's leader comes first in 44\% of resamples. One season is enough to give an award by a clear rule, as the Orange Cap does, but not to prove that its winner is the best middle-order batter.
 
-\medskip\noindent\textbf{Keywords:} cricket; Twenty20; batting position; player evaluation; ranking uncertainty; sports awards
+\medskip\noindent\textbf{Keywords:} cricket; Twenty20; batting position; player evaluation; ranking uncertainty; sensitivity analysis; sports awards
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -42,7 +42,7 @@ A natural remedy is a separate award for the middle order. We propose an index f
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{An index built for the role.} MOVI compares middle-order batters only with each other and only within a season. It needs two familiar statistics and has no constant to estimate.
 \item \emph{A tested position on not-outs.} Existing measures reward them. We give a cricketing reason not to, test it on match results, and show that this decision matters more than the choice of formula.
-\item \emph{A measured level of certainty.} We report how often each season's leader stays first when innings are resampled, for MOVI and for the published measures, and when MOVI's own definition changes.
+\item \emph{A measured level of certainty.} We report how often each season's leader stays first when innings are resampled, for MOVI and for the published measures, and use a sensitivity analysis to show how far the leaders depend on MOVI's own definition.
 \end{itemize}
 The short answer is that one season can name a deserving winner under a clear rule, but can seldom prove that the winner was better than the next few.
 
@@ -89,7 +89,7 @@ MOVI builds on existing measures, which also combine how much a batter scores wi
 
 \paragraph{Why no credit for not-outs.} What helps a T20 side is the runs a batter makes and how quickly they come, and with ten wickets available for 20 overs, keeping one's own is worth less than in longer formats. Being not out often reflects when the innings ended: in the pool, 27\% of innings were not-outs, and about a third of those came in matches the batter's side did not win. \Cref{sec:notout} tests the argument. We also considered crediting only batters who were unbeaten at the end of a win. This is a fairer reward for finishing, and it is almost unrelated to runs per innings (correlation 0.00) and strike rate (0.16). But it depends heavily on team-mates, it says little about how the batter will do in other matches (\cref{sec:reliability}), and 22\% of such innings lasted fewer than six balls. We therefore show games finished beside the score and do not include them in it.
 
-\paragraph{Evaluation.} We use four tests. \emph{Changing the definition}: we recompute the leaders under 14 alternatives and under every weighting of the two statistics. \emph{Resampling}: we redraw each batter's innings 2,000 times with replacement \citep{Efron1979}, keeping the pool fixed, and record who ranks first. The resulting shares show how fragile a ranking is; they are not probabilities that a batter was truly the best \citep{Mogstad2024}. \emph{Split halves}: we divide each batter's innings at random into two halves, rank the pool on each, and correlate the two rankings, averaging over 500 splits. A value near one would mean that the two halves of a season tell the same story. We also correlate consecutive seasons ($n=278$ pairs). \emph{Held-out innings}: we choose leaders on one half of the innings and judge them on the other, so that luck in the first half does not help them in the second. The yardstick is runs above expectation (RAE), a batter's runs minus those the average batter would score from the same number of balls in the same overs of that season.
+\paragraph{Evaluation.} We use four tests. \emph{Sensitivity analysis}: because an index depends on its designer's choices \citep{Saisana2005}, we change MOVI's definition and recompute the leaders. Twenty alternatives each change one choice: eight change who is compared, six what is counted, and six how the two statistics are scaled and combined. Separately, we vary the weight on runs per innings from 0 to 1 over 2,001 evenly spaced values. Finally, we change several choices at once, using every combination of a lower position bound of 3.5, 3.75 or 4, an upper bound of 6 or 7, a minimum of 5, 7, 8 or 10 innings, all or league matches, a weight of 40\%, 50\% or 60\% on runs per innings, and MOVI's scaling or five of the six others: 864 definitions, including MOVI. We count the seasons that keep the same leader, treating a tie for first as a change. The scaling changes and the combinations were added after the other results were known, but were fixed before their own results were seen. \emph{Resampling}: we redraw each batter's innings 2,000 times with replacement \citep{Efron1979}, keeping the pool fixed, and record who ranks first. The resulting shares show how fragile a ranking is; they are not probabilities that a batter was truly the best \citep{Mogstad2024}. \emph{Split halves}: we divide each batter's innings at random into two halves, rank the pool on each, and correlate the two rankings, averaging over 500 splits. We also correlate consecutive seasons ($n=278$ pairs). \emph{Held-out innings}: we choose leaders on one half of the innings and judge them on the other, so that luck in the first half does not help them in the second. The yardstick is runs above expectation (RAE), a batter's runs minus those the average batter would score from the same number of balls in the same overs of that season.
 
 \paragraph{Published measures.} We apply three existing measures to the same pool. The Barr--Kantor measure is $\mathrm{AVE}^{1-\alpha}\,\mathrm{SR}^{\alpha}$ \citep{BarrKantor2004}. The choice of $\alpha$ is subjective \citep{Lemmer2011}, and we use 0.5. Lemmer's $T_G=e_{26}\,(\mathrm{SR}/\mathrm{GSR})^{0.5}$ uses $e_{26}$, an estimate of the average that limits the inflation caused by not-outs \citep{Lemmer2008}, and GSR, the strike rate of all batters that season. His $E_T$ makes the strike-rate adjustment match by match \citep{Lemmer2011}. We take the formulas from \citet{Lemmer2011}, and our code reproduces the $E_T$ values published there for IPL 2009 to within 0.02 for the four batters we test. We repeat the comparison with the credit for not-outs removed, by replacing the average or $e_{26}$ with runs per innings.
 
@@ -152,13 +152,13 @@ The leading group is much more stable than the order within it. The batter who c
 \label{fig:first}
 \end{figure}
 
-\subsection{Does the definition matter?}\label{sec:robust}
+\subsection{Sensitivity analysis}\label{sec:robust}
 
-MOVI is fairly robust to its definition. The leader is unchanged in 13 to 19 seasons under 13 of the 14 alternatives in \cref{tab:sens}. The four-statistic version changes two leaders, to Dinesh Karthik in 2018 and Tristan Stubbs in 2024. Using league matches only, so that playoff teams gain nothing from extra games, changes three. Across all weightings of the two statistics the published leader stays first for 72\% of them on average, and in 13 seasons no weighting between 40:60 and 60:40 changes the leader. The names for 2018 and 2024 are the least settled.
+MOVI is fairly robust to single changes: the leader is unchanged in 13 to 19 of the 19 seasons under 18 of the 20 alternatives in \cref{tab:sens}. It is less robust when several choices change at once.
 
 \begin{table}[t]
 \centering\small
-\caption{Agreement of 14 alternative definitions with MOVI: seasons (of 19) with the same leader, and mean within-season Spearman correlation ($\rho$) over batters common to both.}
+\caption{Agreement of 20 alternative definitions with MOVI: seasons (of 19) with the same leader, and mean within-season Spearman correlation ($\rho$) over batters common to both.}
 \label{tab:sens}
 \begin{tabular}{lrr@{\hspace{2.2em}}lrr}
 \toprule
@@ -172,13 +172,27 @@ Minimum 5 innings & 17 & 1.00 & League matches only & 16 & 0.98\\
 Minimum 8 innings & 18 & 1.00 & Innings under 6 balls ignored & 13 & 0.93\\
 Minimum 10 innings & 16 & 0.99 & & & \\
 7 innings of 6 or more balls & 18 & 0.99 & & & \\
+\midrule
+\multicolumn{6}{l}{How the two statistics are scaled and combined}\\
+\midrule
+Ranks & 12 & 0.98 & Ratio to the pool mean & 15 & 0.94\\
+Min--max scaling & 18 & 0.99 & Product of the two & 16 & 0.93\\
+Median and interquartile range & 17 & 0.99 & Lower of the two $z$-scores & 14 & 0.88\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Two results matter for an award. First, the boundary of the middle order must be fixed in advance: admitting batters with an average position from 3.5 changes six leaders. Second, a minimum number of balls is hard to justify. Many of the pool's innings (24\%) last fewer than six balls, but ignoring them changes six leaders and hides quick dismissals, and requiring seven innings of at least six balls changes only one.
+\paragraph{Who is compared.} The lower position boundary matters most: admitting batters with an average position from 3.5 changes six leaders, so an award must fix the boundary in advance. The minimum number of innings matters less, with one to three changes.
 
-Adding games finished as a third statistic is the one choice that changes the picture. It replaces 9 of the 19 leaders, mostly with batters who arrive later in the innings.
+\paragraph{What is counted.} The four-statistic version changes two leaders, to Dinesh Karthik in 2018 and Tristan Stubbs in 2024. Using league matches only, so that playoff teams gain nothing from extra games, changes three. A minimum number of balls is hard to justify. Many of the pool's innings (24\%) last fewer than six balls, but ignoring them changes six leaders and hides quick dismissals, and requiring seven innings of at least six balls changes only one. Adding games finished as a third statistic changes the most. It replaces 9 of the 19 leaders, mostly with batters who arrive later in the innings.
+
+\paragraph{How they are scaled and combined.} Five of the six alternatives change one to five leaders. Ranks change seven, three of them by producing a tie for first, because they discard the size of a batter's lead.
+
+\paragraph{Weights.} On average over seasons, the leader stays first for 72\% of all weightings. In 13 seasons no weighting between 40:60 and 60:40 changes the leader.
+
+\paragraph{Several choices at once.} Over the 864 combinations the leader is unchanged in 13 of 19 seasons on average, with a range of 7 to 19. In 37\% of combinations fewer than 13 leaders survive. The lower position boundary again matters most: the average is 14.5 seasons when it is 4 and 11.5 when it is 3.5.
+
+\paragraph{Which leaders are most secure.} In five seasons the leader is the same under all 20 single changes: MS Dhoni in 2011, David Miller in 2013, Russell in 2015 and 2019, and Klaasen in 2023. Each of these also stays first for at least 96\% of weightings and 88\% of combinations. The least settled is Russell in 2018, first in only 6\% of combinations, followed by the leaders of 2022 (28\%), 2009 (29\%) and 2017 (38\%). In 2009, 2018 and 2022 another batter comes first more often than MOVI's leader.
 
 \subsection{Does staying not out help to win?}\label{sec:notout}
 
@@ -250,17 +264,17 @@ These awards are given by people who watched the match, so they offer an outside
 \paragraph{Using it for an award.} An award in a commercial tournament needs one winner and a rule that spectators can follow during the season. We suggest the following.
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item The award goes to the batter with the highest MOVI at the end of the season.
-\item Only middle-order batters are compared, and the position boundary and minimum number of innings are fixed before the season starts.
+\item Only middle-order batters are compared, and the position boundary, minimum number of innings and formula are fixed before the season starts.
 \item Eligibility is set by innings and not by balls faced, because a balls threshold penalises batters for where they bat.
 \item Death-over strike rate, median score and games finished can be shown beside the score to describe how the leader played, but do not affect the result.
 \end{itemize}
-An organiser who believes that unbeaten innings should be rewarded can apply a published measure to the same pool. That would be a reasonable award, with different winners.
+An organiser who believes that unbeaten innings should be rewarded can apply a published measure to the same pool.
 
-\paragraph{Limitations.} MOVI does not adjust for venue, opposition, match situation or chasing, and RAE adjusts only for season and over. The test of not-outs covers first innings and is observational. Average position is a rough proxy for role, and some bias remains within the pool: scores fall as batters move down the order (mean within-season Spearman $-0.25$), and 13 of the 19 leaders had an average position earlier than five. The Impact Player rule, in force since 2023, may have changed how middle orders are used. The resampling treats innings as independent and does not allow for uncertainty about who qualifies. The definition was settled with these data in view, and we have not tested it in another league. Award winners were checked on the IPL's official website, except for the Emerging Player award in 2008 to 2014 and 2016 and the best catch in 2013 and 2014, which come from a secondary source. We found no best catch winner for 2020 in either source.
+\paragraph{Limitations.} MOVI does not adjust for venue, opposition, match situation or chasing, and RAE adjusts only for season and over. The test of not-outs covers first innings and is observational. Average position is a rough proxy for role, and some bias remains within the pool: scores fall as batters move down the order (mean within-season Spearman $-0.25$), and 13 of the 19 leaders had an average position earlier than five. The Impact Player rule, in force since 2023, may have changed how middle orders are used. The resampling treats innings as independent and does not allow for uncertainty about who qualifies. Some leaders, above all in 2018, depend on the exact combination of choices. The definition was settled with these data in view, and we have not tested it in another league. Award winners were checked on the IPL's official website, except for the Emerging Player award in 2008 to 2014 and 2016 and the best catch in 2013 and 2014, which come from a secondary source. We found no best catch winner for 2020 in either source.
 
 \section{Conclusion}\label{sec:conclusion}
 
-The Orange Cap has never gone to a middle-order batter, and runs and speed alone seldom put one first when everyone is ranked together. In 15 of 19 seasons, the leading middle-order batter won none of the other season awards we checked. MOVI gives the role its own list, using runs per innings and strike rate. It leaves out not-outs, which existing measures reward, and we found no clear sign that staying not out helps a side to win beyond the runs made and balls used. With that choice MOVI's leaders do better on unseen innings, and keep first place more often, than those of the published measures. The two decisions that matter most are whom to compare and whether to reward not-outs; the exact formula matters less.
+The Orange Cap has never gone to a middle-order batter, and runs and speed alone seldom put one first when everyone is ranked together. In 15 of 19 seasons, the leading middle-order batter won none of the other season awards we checked. MOVI gives the role its own list, using runs per innings and strike rate. It leaves out not-outs, which existing measures reward, and we found no clear sign that staying not out helps a side to win beyond the runs made and balls used. With that choice MOVI's leaders do better on unseen innings, and keep first place more often, than those of the published measures. The two decisions that matter most are whom to compare and whether to reward not-outs; the exact formula matters less. Single changes to the definition left most leaders in place, but several at once changed about six of the 19 on average.
 
 A season of 8 to 15 innings cannot prove who the best batter is, whichever measure is used. It does not need to. The Orange Cap rewards the most runs, and a middle-order award can reward the highest MOVI in the same way, recognising an outstanding season in a role that the Orange Cap has never reached.
 
